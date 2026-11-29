@@ -51,7 +51,7 @@ describe("firm-aware interviews", () => {
 
   it("asks the marker to judge listed indicators with quoted evidence, ignoring delivery, and for three next steps", () => {
     const sys = scoreSystem();
-    expect(sys).toMatch(/exact words from the answer/);
+    expect(sys).toMatch(/exact words from the work/);
     expect(sys).toMatch(/never delivery/);
     expect(sys).toContain('"indicators"');
     expect(sys).toMatch(/exactly 3/);

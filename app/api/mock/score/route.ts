@@ -1,4 +1,6 @@
 import { askJson } from "@/lib/ai";
+import { applyMockIndicators } from "@/lib/mockprocess/anchors";
+import type { RawIndicator } from "@/lib/marking";
 import { mockMockScore, mockScoreInput, mockScoreOutput, mockScoreSystem, mockScoreUser } from "@/lib/mockprocess/score";
 import { guardAi } from "@/lib/server/guard";
 import { screenText } from "@/lib/server/safety";
@@ -37,7 +39,9 @@ export async function POST(req: Request) {
       mock: () => mockMockScore(input),
     });
     if (out.turns.length !== input.turns.length) throw new Error("Turn count mismatch");
-    return Response.json(pass ? { ...out, ...pass } : out);
+    // The marks come from the quoted evidence, not from the model's own numbers.
+    const marked = applyMockIndicators(out, input, input.turns.map((t) => t.answer), out.turns.map((t) => t.indicators as RawIndicator[] | undefined));
+    return Response.json(pass ? { ...marked, ...pass } : marked);
   } catch (e) {
     console.error(e, input.stageName);
     return Response.json({ error: "Could not score this stage." }, { status: 500 });

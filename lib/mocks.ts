@@ -2,8 +2,9 @@
 
 import type { Stage, Turn } from "@/lib/interview";
 import { anchorsFor } from "@/lib/interview-anchors";
+import { anchorsForWritten, type WrittenContext, type WrittenKind } from "@/lib/review-anchors";
 
-export const mockScore = (turns: Turn[], stage: Stage = "competency") => ({
+export const mockScore = (turns: Turn[], stage: Stage = "competency", ctx: { values?: string[] } = {}) => ({
   overall: 64,
   summary: "A solid start. Your motivation comes through, but your examples need more specific detail and measurable results.",
   strengths: ["Clear, positive tone", "Relevant examples chosen", "Good link to the role"],
@@ -20,7 +21,7 @@ export const mockScore = (turns: Turn[], stage: Stage = "competency") => ({
         ? "No answer was given. In a real recorded interview this would score zero, so always say something."
         : "Good start and easy to follow. Make the result more concrete: what changed because of what you did?",
     star: { situation: true, task: i % 2 === 0, action: true, result: i % 3 === 0 },
-    indicators: anchorsFor(stage, i).map((a, k) => ({ id: a.id, status: k === 0 ? ("shown" as const) : k === 1 ? ("partly" as const) : ("not" as const), evidence: k < 2 ? t.answer.split(" ").slice(0, 4).join(" ") : "" })),
+    indicators: anchorsFor(stage, i, ctx).map((a, k) => ({ id: a.id, status: k === 0 ? ("shown" as const) : k === 1 ? ("partly" as const) : ("not" as const), evidence: k < 2 ? t.answer.split(" ").slice(0, 4).join(" ") : "" })),
     betterAnswer:
       "In my Year 12 project I led a team of four. We were behind schedule, so I split the work by strengths [add detail: how?]. We finished two days early and got top marks [add detail: what mark?].",
   })),
@@ -34,12 +35,17 @@ export const mockStar = () => ({
   tip: "Add one number showing the impact, such as time saved or your final ranking.",
 });
 
-export const mockReview = () => ({
+/** Canned indicator judgements for local development: the first two shown with a quotation from the text, the rest not. */
+const mockIndicators = (kind: WrittenKind, text: string, ctx: WrittenContext) =>
+  anchorsForWritten(kind, ctx).map((a, k) => ({ id: a.id, status: k === 0 ? ("shown" as const) : k === 1 ? ("partly" as const) : ("not" as const), evidence: k < 2 ? text.split(" ").slice(0, 4).join(" ") : "" }));
+
+export const mockReview = (kind: "statement" | "answer" | "cover" = "statement", text = "", ctx: WrittenContext = {}) => ({
   score: 60,
   summary: "Enthusiastic and readable, but it reads generally. Tie your experience to this specific role and employer.",
   strengths: ["Genuine motivation", "Clear structure"],
   improvements: ["Name the employer and role", "Replace claims like 'hard-working' with an example", "Finish with what you will contribute"],
-  criteria: { answersQuestion: 3, evidence: 2, tailoring: 2, values: 2, structure: 4 },
   rewrittenOpening:
     "I want to combine real engineering work with a degree, which is why the Mechanical Engineering Degree Apprenticeship at your company is my first choice [add detail: why this employer?].",
+  indicators: mockIndicators(kind, text, ctx),
 });
+

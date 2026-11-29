@@ -73,8 +73,10 @@ describe("scores out of 100 and cover letters", () => {
     expect(reviewOutput.safeParse({ ...mockReview(), score: 101 }).success).toBe(false);
   });
 
-  it("asks the model for a 0 to 100 score", () => {
-    expect(reviewSystem("statement")).toContain("Score 0-100");
+  it("asks the model to judge indicators with quoted evidence, not to set the score", () => {
+    const s = reviewSystem("statement");
+    expect(s).toContain("worked out from what you report");
+    expect(s).toMatch(/exact words from the work/);
   });
 
   it("reviews a cover letter as its own kind", () => {

@@ -1,6 +1,9 @@
 import { askJson } from "@/lib/ai";
 import { countWords } from "@/lib/application-questions";
+import { getFirm } from "@/lib/firms";
 import { firmBriefing } from "@/lib/firms/context";
+import { markWritten } from "@/lib/review-anchors";
+import type { RawIndicator } from "@/lib/marking";
 import { mockReview } from "@/lib/mocks";
 import { reviewInput, reviewOutput, reviewSystem, reviewUser } from "@/lib/writing";
 import { guardAi } from "@/lib/server/guard";
@@ -17,6 +20,7 @@ export async function POST(req: Request) {
   const { kind, text, jobAd, firm, programme, question, wordLimit } = parsed.data;
   const profile = firmBriefing(firm, programme, "motivation");
   const wordCount = countWords(text);
+  const wctx = { values: firm ? (getFirm(firm)?.values ?? []).slice(0, 4) : [], hasQuestion: Boolean(question), wordLimit, wordCount };
   const blocked = await screenText(text, jobAd, question);
   if (blocked) return blocked;
   // Free accounts get a couple of reviews in total; Pro has fair-use limits only. Counted after the safety check so blocked text is free.
@@ -25,13 +29,15 @@ export async function POST(req: Request) {
   try {
     const out = await askJson({
       system: reviewSystem(kind, { hasProfile: Boolean(profile), question, wordLimit, wordCount }),
-      user: reviewUser(text, jobAd, profile, question),
+      user: reviewUser(text, jobAd, profile, question, kind, wctx),
       schema: reviewOutput,
       tier: "smart",
       maxTokens: 6000,
-      mock: mockReview,
+      mock: () => mockReview(kind, text, wctx),
     });
-    return Response.json({ ...out, wordCount, wordLimit: wordLimit ?? null });
+    // The score comes from the verified indicators, not from the model.
+    const marked = markWritten(kind, text, out.indicators as RawIndicator[] | undefined, wctx);
+    return Response.json({ ...out, ...marked, wordCount, wordLimit: wordLimit ?? null });
   } catch (e) {
     console.error(e);
     return Response.json({ error: "Could not review your text." }, { status: 500 });

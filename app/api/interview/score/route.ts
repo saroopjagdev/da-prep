@@ -1,5 +1,6 @@
 import { askJson } from "@/lib/ai";
 import { scoreInput, scoreOutput, scoreSystem, scoreUser } from "@/lib/interview";
+import { getFirm } from "@/lib/firms";
 import { firmBriefing } from "@/lib/firms/context";
 import { applyIndicators, type RawIndicator } from "@/lib/interview-anchors";
 import { mockScore } from "@/lib/mocks";
@@ -22,21 +23,22 @@ export async function POST(req: Request) {
   }
   const { jobAd, stage, turns, firm, programme } = parsed.data;
   const profile = firmBriefing(firm, programme, stage);
+  const ctx = { values: firm ? (getFirm(firm)?.values ?? []).slice(0, 4) : [] };
   if (firm && !profile && jobAd.trim().length < 20) return Response.json({ error: "Unknown employer" }, { status: 400 });
   const blocked = await screenText(jobAd, ...turns.map((t) => t.answer));
   if (blocked) return blocked;
   try {
     const out = await askJson({
       system: scoreSystem(),
-      user: scoreUser(jobAd, turns, profile, stage),
+      user: scoreUser(jobAd, turns, profile, stage, ctx),
       schema: scoreOutput,
       tier: "smart",
       maxTokens: 10000,
-      mock: () => mockScore(turns, stage),
+      mock: () => mockScore(turns, stage, ctx),
     });
     if (out.turns.length !== turns.length) throw new Error("Turn count mismatch");
     // The marks come from the quoted evidence, not from the model's own numbers.
-    const marked = applyIndicators(out, turns, stage, out.turns.map((t) => t.indicators as RawIndicator[] | undefined));
+    const marked = applyIndicators(out, turns, stage, out.turns.map((t) => t.indicators as RawIndicator[] | undefined), ctx);
     return Response.json({ ...marked, nextSteps: out.nextSteps.slice(0, 3) });
   } catch (e) {
     console.error(e, stage);

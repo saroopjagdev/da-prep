@@ -5,12 +5,13 @@ import RequireAccount from "@/components/RequireAccount";
 import Link from "next/link";
 import { useState } from "react";
 import AreaTabs from "@/components/AreaTabs";
+import MarkedList from "@/components/MarkedList";
+import type { IndicatorResult } from "@/lib/marking";
 import FeedbackAsk from "@/components/FeedbackAsk";
 import FileTextPicker from "@/components/FileTextPicker";
 import { postJson } from "@/lib/api";
 import { AI_RULES, COMMON_QUESTIONS, countWords, type AppQuestion } from "@/lib/application-questions";
 import { FIRM_GROUPS, type FirmOption } from "@/lib/firms/groups";
-import { REVIEW_CRITERIA, type ReviewCriterion } from "@/lib/writing";
 
 type Review = {
   score: number;
@@ -18,7 +19,7 @@ type Review = {
   strengths: string[];
   improvements: string[];
   rewrittenOpening: string;
-  criteria: Record<ReviewCriterion, number>;
+  indicators?: IndicatorResult[];
   wordCount: number;
   wordLimit: number | null;
 };
@@ -224,30 +225,17 @@ function ReviewInner({ firms }: { firms: ReviewFirm[] }) {
 
       {review && (
         <div className="space-y-4 border-t border-line pt-4">
-          <h2 className="text-xl font-semibold">Score: {review.score}/100</h2>
+          <h2 className="text-xl font-semibold">{review.score}% of the checks passed</h2>
           <p>{review.summary}</p>
           <p className={`text-sm ${review.wordLimit && review.wordCount > review.wordLimit ? "text-coral-600" : "text-muted"}`}>
             {review.wordCount} words{review.wordLimit ? ` (limit ${review.wordLimit})` : ""}
           </p>
-          <section className="card space-y-3 p-4">
-            <h3 className="font-semibold">How it did on each criterion</h3>
-            <ul className="grid gap-3 sm:grid-cols-2">
-              {REVIEW_CRITERIA.map(([key, label]) => {
-                const v = Math.round(review.criteria?.[key] ?? 0);
-                return (
-                  <li key={key} className="space-y-1 text-sm">
-                    <div className="flex justify-between font-semibold">
-                      <span>{label}</span>
-                      <span className="tabular-nums">{v}/5</span>
-                    </div>
-                    <div className="h-2 rounded-full bg-brand-50" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={5} aria-valuenow={v}>
-                      <div className="h-2 rounded-full bg-brand-500" style={{ width: `${(v / 5) * 100}%` }} />
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
+          {review.indicators && (
+            <section className="card space-y-3 p-4">
+              <h3 className="font-semibold">What your text was checked against</h3>
+              <MarkedList items={review.indicators} unit="points" />
+            </section>
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <section className="card p-4">
               <h3 className="font-semibold">Strengths</h3>
