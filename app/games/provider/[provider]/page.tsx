@@ -28,7 +28,6 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
   const firms = firmsForProvider(p.id);
   const games = p.gameIds.map((id) => getGame(id)).filter((g) => g !== undefined);
   const others = PROVIDERS.filter((o) => o.id !== p.id && o.id !== GENERAL_ID);
-  const checked = new Date(p.checked).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -46,7 +45,6 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
       <div className="max-w-2xl space-y-2">
         <h1 className="page-title">{p.name} practice</h1>
         <p className="lead">{p.summary}</p>
-        <p className="text-xs text-muted">Sources last read {checked}.</p>
       </div>
 
       <section className="space-y-2" aria-labelledby="know">
@@ -59,18 +57,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
           ))}
         </ul>
         {p.caution && <p className="callout bg-sun-50 text-sm">{p.caution}</p>}
-        <p className="text-xs text-muted">
-          Sources:{" "}
-          {p.sources.map((s, i) => (
-            <span key={s}>
-              {i > 0 && ", "}
-              <a href={s} className="underline" target="_blank" rel="noreferrer">
-                {new URL(s).hostname.replace(/^www\./, "")}
-              </a>
-            </span>
-          ))}
-          . Based on {p.confidence === "official" ? "the employer's own description" : p.confidence === "inferred" ? "general descriptions of the task type" : "candidate and prep-site reports"}; check your own invitation for what you will be given.
-        </p>
+        <p className="text-xs text-muted">Not announced by employers. Check your own invitation for what you will actually face.</p>
       </section>
 
       {p.faqs && p.faqs.length > 0 && (
