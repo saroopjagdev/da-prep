@@ -51,7 +51,7 @@ export function nextPrompt(apps: Application[], today: string, mockHref: (employ
     return {
       key: "video-interview",
       title: `Video interview for ${video.employer}`,
-      body: "Record practice answers on camera and get them marked out of 100 with feedback.",
+      body: "Record practice answers on camera and get them marked against published behaviours, with feedback.",
       href: "/interview",
       cta: "Practise a video interview",
       employer: video.employer,

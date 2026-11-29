@@ -1,13 +1,13 @@
 // Canned AI responses for local development and UI testing. Only used when MOCK_AI=1 outside production.
 
-import type { Turn } from "@/lib/interview";
+import type { Stage, Turn } from "@/lib/interview";
+import { anchorsFor } from "@/lib/interview-anchors";
 
-export const mockScore = (turns: Turn[]) => ({
+export const mockScore = (turns: Turn[], stage: Stage = "competency") => ({
   overall: 64,
   summary: "A solid start. Your motivation comes through, but your examples need more specific detail and measurable results.",
   strengths: ["Clear, positive tone", "Relevant examples chosen", "Good link to the role"],
   improvements: ["Add numbers or outcomes to your results", "Say what you personally did, not just the team", "Keep answers to about a minute"],
-  rubric: { structure: 3, specificity: 2, motivation: 4, firmKnowledge: 2, commercialAwareness: 2, values: 3 },
   nextSteps: [
     "Add one number or result to every example.",
     "Learn two facts about the employer's business and use one in your 'why us' answer.",
@@ -20,6 +20,7 @@ export const mockScore = (turns: Turn[]) => ({
         ? "No answer was given. In a real recorded interview this would score zero, so always say something."
         : "Good start and easy to follow. Make the result more concrete: what changed because of what you did?",
     star: { situation: true, task: i % 2 === 0, action: true, result: i % 3 === 0 },
+    indicators: anchorsFor(stage, i).map((a, k) => ({ id: a.id, status: k === 0 ? ("shown" as const) : k === 1 ? ("partly" as const) : ("not" as const), evidence: k < 2 ? t.answer.split(" ").slice(0, 4).join(" ") : "" })),
     betterAnswer:
       "In my Year 12 project I led a team of four. We were behind schedule, so I split the work by strengths [add detail: how?]. We finished two days early and got top marks [add detail: what mark?].",
   })),

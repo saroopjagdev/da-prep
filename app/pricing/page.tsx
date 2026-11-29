@@ -34,7 +34,7 @@ const PRO_POINTS = ["Unlimited practice tests and games", "AI mock interviews an
 const COMPARE: [string, string, string][] = [
   ["Tracker, deadline emails, employer guides", "Included", "Included"],
   ["Practice tests", `${FREE_PRACTICE} (+${BONUS_EXTRA})`, "Unlimited"],
-  ["Mock interviews, marked out of 100", `${FREE_INTERVIEWS} (+${BONUS_EXTRA})`, "Up to 25 a day"],
+  ["Mock interviews, marked against published behaviours", `${FREE_INTERVIEWS} (+${BONUS_EXTRA})`, "Up to 25 a day"],
   ["CV and statement reviews, AI stories", `${FREE_REVIEWS} (+${BONUS_EXTRA})`, "Up to 40 a day"],
   ["Practice games", `${FREE_GAMES} (+${BONUS_EXTRA})`, "Unlimited"],
   ["Firm mock processes", "Not included", "Included"],
@@ -322,7 +322,7 @@ export default function Pricing() {
         </h2>
         <p className="text-xs text-muted">An invented example to show the format, not a real student&apos;s answer.</p>
         <p className="text-sm">
-          <strong>Question:</strong> Tell us about a time you worked in a team. <strong>Score: 68 out of 100.</strong>
+          <strong>Question:</strong> Tell us about a time you worked in a team. <strong>Result: 3 of 6 behaviours shown.</strong>
         </p>
         <ul className="list-disc space-y-1 pl-5 text-sm">
           <li>

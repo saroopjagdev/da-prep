@@ -630,7 +630,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
                     href: "/review",
                     icon: "pencil",
                     title: "CV and statements",
-                    sub: "Marked feedback out of 100",
+                    sub: "Marked against published behaviours",
                     a: by("reviews"),
                   },
                   {

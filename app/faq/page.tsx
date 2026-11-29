@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "How are the mock interviews and CV reviews marked?",
-    a: "By AI, against the question or advert you give it. You get a score out of 100, what was strong, and a stronger version of each answer. Use it to find what to improve, not as a prediction of an employer's decision.",
+    a: "By AI, on what you said and not how you looked or sounded. Each answer is checked against published behaviours (the Civil Service behaviours for entry-level roles for competency and ethics questions) and a short list of reported good practice. A behaviour only counts if your own words are quoted as evidence. You also get a stronger version of each answer. No employer publishes its mark scheme, so use it to find what to improve, not as a prediction of an employer's decision.",
   },
   {
     q: "How up to date are the dates?",

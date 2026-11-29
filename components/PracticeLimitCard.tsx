@@ -8,7 +8,7 @@ import ParentShare from "@/components/ParentShare";
 import UnlockProgress from "@/components/UnlockProgress";
 
 /** Shown instead of a practice test when the free allowance is used up. */
-export default function PracticeLimitCard({ limit, noun = "practice test", body = "Pro gives unlimited practice tests and AI mock interviews marked out of 100, and every firm mock process." }: { limit: number; /** What was used up, singular (a practice test, a game round). */ noun?: string; body?: string }) {
+export default function PracticeLimitCard({ limit, noun = "practice test", body = "Pro gives unlimited practice tests and AI mock interviews marked against published behaviours, and every firm mock process." }: { limit: number; /** What was used up, singular (a practice test, a game round). */ noun?: string; body?: string }) {
   useEffect(() => {
     track("limit_hit", { oncePerLoad: true });
   }, []);

@@ -98,13 +98,13 @@ describe("POST /api/interview/score", () => {
     summary: "ok",
     strengths: ["a"],
     improvements: ["b"],
-    rubric: { structure: 3, specificity: 2, motivation: 4, firmKnowledge: 1, commercialAwareness: 2, values: 3 },
     nextSteps: ["one", "two", "three", "four"],
     turns: turns.map(() => ({
       score: 6,
       feedback: "f",
       star: { situation: true, task: true, action: true, result: false },
       betterAnswer: "x",
+      indicators: [{ id: "star", status: "shown", evidence: "this quotation is not in any answer" }],
     })),
   };
 
@@ -119,7 +119,8 @@ describe("POST /api/interview/score", () => {
     const call = askJson.mock.calls.at(-1)![0] as { user: string; system: string };
     expect(call.user).toContain("<employer_profile>");
     expect(call.user).toContain("Morgan Stanley");
-    expect(call.system).toContain("firmKnowledge");
+    expect(call.system).toContain("employer profile");
+    expect(call.user).toContain("<indicators>");
   });
 
   it("rejects an unknown employer with no advert", async () => {
@@ -131,7 +132,10 @@ describe("POST /api/interview/score", () => {
     const res = await score(req({ jobAd: ad, stage: "competency", turns }));
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body.overall).toBe(70);
+    // The model said 70 and 6 out of 10, but its only quotation is not in any answer, so nothing is shown and the marks come from the evidence.
+    expect(body.overall).toBe(0);
+    expect(body.turns[0].score).toBe(0);
+    expect(body.turns[0].indicators.every((i: { status: string }) => i.status === "not")).toBe(true);
     expect(body.nextSteps).toEqual(["one", "two", "three"]);
   });
 

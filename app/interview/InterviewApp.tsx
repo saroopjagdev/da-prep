@@ -21,7 +21,8 @@ import { diag } from "@/lib/diag";
 import { VIDEO_PRESETS, getPreset, mmss, spoken } from "@/lib/hirevue";
 import { analyseDelivery } from "@/lib/delivery";
 import { FIRM_GROUPS, type FirmOption } from "@/lib/firms/groups";
-import { MAX_QUESTIONS, RUBRIC, STAGE_LABEL, STAGES, type ScoreResult, type Stage, type Turn } from "@/lib/interview";
+import { MAX_QUESTIONS, STAGE_LABEL, STAGES, type ScoreResult, type Stage, type Turn } from "@/lib/interview";
+import { bandFor, indicatorShare, rubricNote, type IndicatorResult } from "@/lib/interview-anchors";
 import { useSector } from "@/lib/prefs";
 import { SECTOR_BY_ID, SECTORS } from "@/lib/sectors";
 import { useCollection } from "@/lib/store";
@@ -758,7 +759,7 @@ function InterviewInner({
     return (
       <div className="mx-auto max-w-3xl space-y-6">
         <section className="card flex flex-col items-center gap-6 p-6 sm:flex-row">
-          <ScoreRing value={Math.round(result.overall)} size={140} label="out of 100" />
+          <ScoreRing value={Math.round(result.overall)} size={140} label="percent of behaviours shown" />
           <div className="space-y-2">
             <h1 className="page-title">Your result</h1>
             <p className="text-ink/80">{result.summary}</p>
@@ -782,33 +783,7 @@ function InterviewInner({
             </ul>
           </section>
         </div>
-        <section className="card animate-fade-up space-y-4 p-5">
-          <h2 className="font-bold">How you did on each skill</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {RUBRIC.map(([key, label, what]) => {
-              const v = Math.round(result.rubric[key]);
-              return (
-                <li key={key} className="space-y-1 text-sm">
-                  <div className="flex justify-between font-semibold">
-                    <span>{label}</span>
-                    <span className="tabular-nums">{v}/5</span>
-                  </div>
-                  <div
-                    className="h-2 rounded-full bg-brand-50"
-                    role="meter"
-                    aria-label={label}
-                    aria-valuemin={0}
-                    aria-valuemax={5}
-                    aria-valuenow={v}
-                  >
-                    <div className="h-2 rounded-full bg-brand-500" style={{ width: `${(v / 5) * 100}%` }} />
-                  </div>
-                  <p className="text-xs text-muted">{what[0].toUpperCase() + what.slice(1)}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        <MarkingExplainer stage={stage} />
         <section className="card animate-fade-up space-y-2 p-5">
           <h2 className="font-bold">Next 3 things to practise</h2>
           <ol className="list-decimal space-y-1 pl-5 text-sm">
@@ -830,7 +805,7 @@ function InterviewInner({
                   <span className="text-brand-600">Q{i + 1}.</span> {t.question}
                 </h3>
                 <span className="shrink-0 rounded-md bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700">
-                  {r.score}/10
+                  {r.indicators ? `${bandFor(indicatorShare(r.indicators as IndicatorResult[]))}` : `${r.score}/10`}
                 </span>
               </div>
               <p className="text-sm text-muted">
@@ -838,6 +813,7 @@ function InterviewInner({
               </p>
               {mode === "video" && spokenSecs[i] !== undefined && <DeliveryNote text={t.answer} seconds={spokenSecs[i]} limit={preset.answerSeconds} />}
               <p className="text-sm">{r.feedback}</p>
+              {r.indicators && <IndicatorList items={r.indicators as IndicatorResult[]} note={rubricNote(stage)} />}
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
                 {(["situation", "task", "action", "result"] as const).map((k) => (
                   <span
@@ -1152,6 +1128,71 @@ function InterviewInner({
   );
 }
 
+const SOURCE_LABEL = { official: "Published behaviour", reported: "Reported guidance" } as const;
+
+/** What one answer was marked against: each indicator, whether it was shown, and the words of the answer that show it. */
+function IndicatorList({ items, note }: { items: IndicatorResult[]; note: string }) {
+  const shown = items.filter((i) => i.status === "shown").length;
+  return (
+    <div className="rounded-md border border-line p-3" aria-label="What this answer was marked against">
+      <p className="text-sm font-semibold">
+        {shown} of {items.length} behaviours shown
+      </p>
+      <ul className="mt-2 space-y-2">
+        {items.map((i) => (
+          <li key={i.id} className="text-sm">
+            <span className={`mr-1.5 font-bold ${i.status === "shown" ? "text-mint-600" : i.status === "partly" ? "text-sun-600" : "text-coral-600"}`} aria-label={i.status === "shown" ? "Shown" : i.status === "partly" ? "Partly shown" : "Not shown"}>
+              {i.status === "shown" ? "✓" : i.status === "partly" ? "~" : "✗"}
+            </span>
+            {i.text}
+            <a href={i.url} target="_blank" rel="noopener noreferrer" className="ml-2 text-xs text-muted underline">
+              {SOURCE_LABEL[i.source]}
+            </a>
+            {i.evidence && <span className="mt-0.5 block text-xs text-muted">You said: &ldquo;{i.evidence}&rdquo;</span>}
+            {!i.verified && <span className="mt-0.5 block text-xs text-muted">We could not find words in your answer for this, so it is not counted.</span>}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-muted">{note}</p>
+    </div>
+  );
+}
+
+/** Where the marking comes from and what it cannot tell you, with the sources. */
+function MarkingExplainer({ stage }: { stage: Stage }) {
+  return (
+    <details className="card animate-fade-up p-5">
+      <summary className="cursor-pointer font-bold">How this was marked, and what it can and cannot tell you</summary>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+        <li>
+          <strong>On what you said, not how you looked or sounded.</strong> HireVue states that its AI scoring analyses the transcript of an answer against competencies set for the role, and not facial expressions, body language, appearance or tone of voice (
+          <a className="underline" href="https://www.hirevue.com/platform/our-science" target="_blank" rel="noopener noreferrer">
+            HireVue
+          </a>
+          ). We mark the same way.
+        </li>
+        <li>
+          <strong>Against published behaviours.</strong> {stage === "competency" || stage === "ethics" ? "Your answers are checked against the Civil Service behaviours for entry-level roles, which are written as things you can see someone do (" : "There is no published rubric for this type of answer, so we use guidance that candidate and prep sources agree on ("}
+          <a className="underline" href="https://www.gov.uk/government/publications/success-profiles/success-profiles-civil-service-behaviours" target="_blank" rel="noopener noreferrer">
+            gov.uk
+          </a>
+          ,{" "}
+          <a className="underline" href="https://managementconsulted.com/hirevue-interview/" target="_blank" rel="noopener noreferrer">
+            Management Consulted
+          </a>
+          ).
+        </li>
+        <li>
+          <strong>Every tick needs your own words.</strong> We only count a behaviour if we can quote it from your answer. If the quote is not really in what you said, it does not count.
+        </li>
+        <li>
+          <strong>It is practice, not a prediction.</strong> No employer publishes its mark scheme, and HireVue says each employer sets its own criteria. A high result here does not mean you would pass, and a low one does not mean you would fail. Employers also have people make the final call.
+        </li>
+      </ul>
+    </details>
+  );
+}
+
 /** Pace, filler words and time used for one spoken answer, worked out from the transcript on this device. */
 function DeliveryNote({ text, seconds, limit }: { text: string; seconds: number; limit: number }) {
   const d = analyseDelivery(text, seconds, limit);
@@ -1174,7 +1215,7 @@ function DeliveryNote({ text, seconds, limit }: { text: string; seconds: number;
         </p>
       ))}
       <p className="mt-1 text-muted">
-        Worked out from your transcript. Transcription can leave out some ums and uhs, so the real count may be higher. Pauses and eye contact are not measured.
+        Worked out from your transcript. Transcription can leave out some ums and uhs, so the real count may be higher. Pauses and eye contact are not measured. HireVue says its AI scoring does not use tone of voice or visuals, so this does not affect your marks. A person watching a recording may still notice pace and clarity.
       </p>
     </div>
   );

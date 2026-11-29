@@ -61,7 +61,7 @@ export { CONTACT_EMAIL as CONTACT, OPERATOR_NAME as OPERATOR } from "@/lib/legal
  * server limits all read these. Every count is kept against FREE_PERIOD, a single row per account.
  */
 export const FREE_PERIOD = "lifetime";
-export const FREE_INTERVIEWS = 1; // marked AI mock interviews (text or video, with feedback out of 100)
+export const FREE_INTERVIEWS = 1; // marked AI mock interviews (text or video, marked against published behaviours)
 export const FREE_MOCK_PROCESSES = 0; // whole firm mock processes: these are Pro
 export const FREE_PRACTICE = 1; // practice tests, counted on the account when a test is started
 export const FREE_REVIEWS = 1; // statement, answer or CV reviews

@@ -86,7 +86,7 @@ export default function Home() {
               Know every stage <span className="squiggle">before you apply</span>
             </h1>
             <p className="lead mx-auto mt-6 max-w-2xl text-lg sm:text-xl">
-              Employer-style tests, mock interviews marked out of 100, and a live tracker of who is open now.
+              Employer-style tests, mock interviews marked against published behaviours, and a live tracker of who is open now.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <Link href="/login?mode=signup" className="btn btn-primary !px-8 !py-3.5 text-base">
@@ -220,8 +220,8 @@ export default function Home() {
 
           <Feature
             n="03"
-            title="Get marked out of 100."
-            body="Paste a real advert, answer by text or video, and get a score with a stronger version of each answer. Run a firm's whole process in its real order."
+            title="Get marked on what you actually said."
+            body="Paste a real advert, answer by text or video, and see which published behaviours your answer showed, with your own words quoted as evidence, and a stronger version of each answer. Run a firm's whole process in its real order."
             href="/interview"
             cta="Start a mock interview"
           >

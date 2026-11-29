@@ -1,6 +1,7 @@
 import { askJson } from "@/lib/ai";
 import { scoreInput, scoreOutput, scoreSystem, scoreUser } from "@/lib/interview";
 import { firmBriefing } from "@/lib/firms/context";
+import { applyIndicators, type RawIndicator } from "@/lib/interview-anchors";
 import { mockScore } from "@/lib/mocks";
 import { guardAi } from "@/lib/server/guard";
 import { requirePass } from "@/lib/server/pass";
@@ -27,14 +28,16 @@ export async function POST(req: Request) {
   try {
     const out = await askJson({
       system: scoreSystem(),
-      user: scoreUser(jobAd, turns, profile),
+      user: scoreUser(jobAd, turns, profile, stage),
       schema: scoreOutput,
       tier: "smart",
       maxTokens: 10000,
-      mock: () => mockScore(turns),
+      mock: () => mockScore(turns, stage),
     });
     if (out.turns.length !== turns.length) throw new Error("Turn count mismatch");
-    return Response.json({ ...out, nextSteps: out.nextSteps.slice(0, 3) });
+    // The marks come from the quoted evidence, not from the model's own numbers.
+    const marked = applyIndicators(out, turns, stage, out.turns.map((t) => t.indicators as RawIndicator[] | undefined));
+    return Response.json({ ...marked, nextSteps: out.nextSteps.slice(0, 3) });
   } catch (e) {
     console.error(e, stage);
     return Response.json({ error: "Could not score the interview." }, { status: 500 });
