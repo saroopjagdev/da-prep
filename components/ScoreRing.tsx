@@ -35,7 +35,7 @@ export default function ScoreRing({
   const pct = Math.min(shown / max, 1);
 
   return (
-    <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={`${value} out of ${max}`}>
+    <div className="relative shrink-0" style={{ width: size, height: size }} role="img" aria-label={label && /behaviours/i.test(label) ? `${value} percent of behaviours shown` : `${value} out of ${max}`}>
       <svg width={size} height={size} className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#d6e9ea" strokeWidth={stroke} />
         <circle
