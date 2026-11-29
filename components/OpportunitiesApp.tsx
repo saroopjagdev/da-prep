@@ -245,6 +245,9 @@ export default function OpportunitiesApp({ rows }: { rows: OpportunityRow[] }) {
           My tracker ({apps.length})
         </button>
         )}
+        <Link href="/deadlines" className="chip">
+          Printable deadlines
+        </Link>
         {hasDeadlines(apps) && (
           <button onClick={downloadCalendar} className="chip">
             Add deadlines to calendar

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AreaTabs from "@/components/AreaTabs";
 import { useEffect, useState } from "react";
 
 export type PlannerFirm = { slug: string; name: string; programmes: string[]; values: string[] };
@@ -95,6 +96,7 @@ export default function CoverLetterApp({ firms }: { firms: PlannerFirm[] }) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
+      <AreaTabs area="feedback" current="/cover-letter" />
       <div className="space-y-2">
         <h1 className="page-title">Cover letter planner</h1>
         <p className="text-muted">

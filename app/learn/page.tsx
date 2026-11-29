@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { GUIDE_TOPICS, guidesInTopic } from "@/lib/guides";
-import { NAV_GROUPS } from "@/lib/nav";
+import { RESOURCE_LINKS } from "@/lib/nav";
 
 export const metadata = {
   title: "Resources",
@@ -9,7 +9,6 @@ export const metadata = {
 };
 
 export default function Learn() {
-  const learn = NAV_GROUPS.find((g) => g.label === "Learn")!;
   return (
     <div className="space-y-10">
       <div className="max-w-2xl space-y-3">
@@ -52,7 +51,7 @@ export default function Learn() {
       ))}
       <h2 className="text-xl font-bold tracking-tight">More resources</h2>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {learn.links.map((l) => (
+        {RESOURCE_LINKS.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className="card card-hover group flex h-full flex-col gap-2 p-6">
               <h2 className="text-lg font-bold tracking-tight">{l.label}</h2>
