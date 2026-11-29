@@ -73,7 +73,11 @@ describe("classify and testsFor", () => {
     expect(testsFor(stage("Online assessment"), f)).toEqual([]);
   });
 
-  it("returns null for a profile too thin to simulate", () => {
-    expect(autoMock({ ...f, stages: f.stages.slice(0, 2) })).toBeNull();
+  it("returns null for a profile too thin to simulate, and builds one from two stages when one of them can be practised", () => {
+    expect(autoMock({ ...f, stages: f.stages.slice(0, 1) })).toBeNull();
+    const info = { ...f.stages[0], name: "Online application", format: "A form." };
+    expect(autoMock({ ...f, stages: [info, { ...info, order: 2, name: "Offer" }] })).toBeNull();
+    const interview = { ...f.stages[0], order: 2, name: "Interview", format: "A panel interview." };
+    expect(autoMock({ ...f, stages: [info, interview] })?.stages.some((st) => st.kind === "qa")).toBe(true);
   });
 });

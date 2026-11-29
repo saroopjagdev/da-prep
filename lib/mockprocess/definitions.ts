@@ -57,6 +57,9 @@ const APPLICATION = (stageOrder: number, summary: string, tips: string[]): MockS
   tips,
 });
 
+/** A group exercise played alone as a scripted conversation. It practises the behaviours, not the employer's own task. */
+const GROUP_PRACTICE = (name: string, stageOrder: number, scenarioId: string, note: string): MockStage => ({ kind: "group", name, scenarioId, stageOrder, note });
+
 const NOT_REPLICATED = (name: string, stageOrder: number, summary: string, note: string): MockStage => ({
   kind: "info",
   name,
@@ -333,7 +336,7 @@ export const MOCKS: MockProcess[] = [
           ),
         ],
       },
-      NOT_REPLICATED("Group activity", 3, "Barclays' page lists a group activity alongside the interview, but the only candidate report found described an interview with no group exercise.", "Whether the group activity runs is unconfirmed."),
+      GROUP_PRACTICE("Group activity", 3, "group-open-day", "Barclays' page lists a group activity alongside the interview, but whether it runs is unconfirmed. This is a scripted group exercise that practises the behaviours employers look for; it is not Barclays' own task."),
       { kind: "info", name: "Offer or feedback", stageOrder: 4, summary: "Successful candidates move to pre-employment checks. Unsuccessful candidates receive a personalised feedback report and can reapply after six months.", tips: ["Use the feedback report if you reapply."] },
     ],
   },
@@ -474,7 +477,7 @@ export const MOCKS: MockProcess[] = [
         ],
         note: "Strengths-based style is single-report.",
       },
-      NOT_REPLICATED("Assessment day exercises", 3, "Reports mention micro-exercises, a group exercise and, for some routes, a virtual reality exercise. Contents conflict and none is official.", "Not replicated: contents are unconfirmed."),
+      GROUP_PRACTICE("Assessment day: group exercise", 3, "group-exercise", "Reports mention micro-exercises, a group exercise and, for some routes, a virtual reality exercise, and none is official. This practises the group exercise behaviours with a scripted task; it is not Lloyds' own."),
     ],
   },
   {
@@ -629,7 +632,7 @@ export const MOCKS: MockProcess[] = [
         retakes: 0,
         prompts: prompts(PITCH_60),
       },
-      NOT_REPLICATED("Assessment evening: group task", 4, "Candidates describe a group task at the assessment evening, with supportive groups. Involve others, keep track of time and help the group reach a conclusion.", "Group tasks cannot be simulated alone; the format is a single report."),
+      GROUP_PRACTICE("Assessment evening: group task", 4, "group-open-day", "Candidates describe a group task at the assessment evening, with supportive groups. The real format is a single report; this scripted exercise practises the same behaviours: involving others, keeping track of time and helping the group reach a conclusion."),
     ],
   },
   {
@@ -672,7 +675,7 @@ export const MOCKS: MockProcess[] = [
         prompts: [{ text: SETTLEMENT_CASE.brief, stimulus: SETTLEMENT_CASE.stimulus }],
         note: "The real case content is not published; this is an original operations case.",
       },
-      NOT_REPLICATED("Assessment centre: group exercise", 4, "Campus candidates report a group exercise. Listen, build on others' ideas and help the group decide.", "Group exercises cannot be simulated alone; reported for campus roles."),
+      GROUP_PRACTICE("Assessment centre: group exercise", 4, "group-exercise", "Campus candidates report a group exercise. This scripted exercise practises the same behaviours: listening, building on others' ideas and helping the group decide. It is not Morgan Stanley's own task."),
       {
         kind: "qa",
         name: "Assessment centre: interview",
@@ -912,12 +915,7 @@ export const MOCKS: MockProcess[] = [
         ),
         note: "The real topic is not published. This is an original practice topic.",
       },
-      NOT_REPLICATED(
-        "Virtual assessment centre: group exercise and practical task",
-        4,
-        "Amazon says you may take part in a group exercise and a practical task related to the programme you chose. It does not describe either in detail, including for the Software Development Engineer apprenticeship.",
-        "Not replicated: contents are not published. In a group exercise, include other people's ideas and keep the group on task.",
-      ),
+      GROUP_PRACTICE("Virtual assessment centre: group exercise", 4, "group-open-day", "Amazon says you may take part in a group exercise and a practical task related to the programme you chose, and does not describe either in detail. This scripted exercise practises the group behaviours: including other people's ideas and keeping the group on task. It is not Amazon's own task."),
       {
         kind: "qa",
         name: "Virtual assessment centre: interviews with managers",

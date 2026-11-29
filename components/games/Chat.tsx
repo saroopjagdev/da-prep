@@ -24,7 +24,8 @@ function result(s: ChatScenario, picks: number[]): GameResult {
   };
 }
 
-function Scenario({ s, seed, onFinish }: { s: ChatScenario; seed: number; onFinish: GameProps["onFinish"] }) {
+/** Plays one scenario and hands back which option was chosen on each turn. Used by the games and by mock employer processes. */
+export function ScenarioPlayer({ s, seed, onDone }: { s: ChatScenario; seed: number; onDone: (picks: number[]) => void }) {
   const [turn, setTurn] = useState(0);
   const [log, setLog] = useState<Bubble[]>(() => s.turns[0].messages.map((m) => ({ ...m })));
   const [picks, setPicks] = useState<number[]>([]);
@@ -45,7 +46,7 @@ function Scenario({ s, seed, onFinish }: { s: ChatScenario; seed: number; onFini
     setWaiting(true);
     setLog((l) => [...l, { who: s.you, text: o.text, me: true }, { ...o.reply }]);
     window.setTimeout(() => {
-      if (turn + 1 >= s.turns.length) return onFinish(result(s, nextPicks));
+      if (turn + 1 >= s.turns.length) return onDone(nextPicks);
       setLog((l) => [...l, ...s.turns[turn + 1].messages.map((m) => ({ ...m }))]);
       setTurn(turn + 1);
       setWaiting(false);
@@ -78,6 +79,8 @@ function Scenario({ s, seed, onFinish }: { s: ChatScenario; seed: number; onFini
     </GameStage>
   );
 }
+
+const Scenario = ({ s, seed, onFinish }: { s: ChatScenario; seed: number; onFinish: GameProps["onFinish"] }) => <ScenarioPlayer s={s} seed={seed} onDone={(picks) => onFinish(result(s, picks))} />;
 
 /** Group exercise practice: a scripted group task where you choose what to say. */
 export const GroupExercise = ({ seed, onFinish }: GameProps) => <Scenario s={GROUP_EXERCISE} seed={seed} onFinish={onFinish} />;

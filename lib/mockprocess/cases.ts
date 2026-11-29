@@ -126,3 +126,29 @@ export const HSBC_EMAIL =
 
 export const PITCH_60 =
   "In about a minute, introduce yourself to a managing director you meet at the assessment evening: who you are, why this programme, and one question you would ask them.";
+
+// Original presentation briefs for school leavers. Employers set their own topic, some in advance and some on the day, so
+// these practise the skill (a clear message, kept to time, questions under pressure), not any employer's actual brief.
+export const PRESENTATION_BRIEFS = [
+  "Prepare and give a five-minute presentation on a project, hobby or achievement you are proud of. Say what you did, what went well, what you would do differently, and which skills it shows.",
+  "A company wants its new apprentices to feel welcome in their first month. Present your three best ideas to a manager: say which you would do first, what it would cost in time or money, and how you would know it had worked.",
+  "Choose one technology you think will change how people work in the next five years (for example AI tools, robotics or working from home). Present the benefits, the risks and your recommendation to a team deciding whether to use it.",
+  "Your school or college has money for one improvement. Compare three options (a new careers room, better IT equipment, more clubs) and recommend one, with your reasons and what you would say to someone who disagrees.",
+  "Explain something you know well to a colleague who is new to it (a game, a sport, a piece of software, a school subject). Your aim is that they could do it themselves after your talk.",
+  "A local shop is deciding whether to open on Sundays. More customers could come, but wages go up and staff are already tired. Present a recommendation to the owner, and say what you would check first.",
+];
+
+/** Questions an assessor might ask after a presentation. */
+export const ASSESSOR_QUESTIONS = [
+  "Why did you put your points in that order?",
+  "What is the weakest part of what you have just said, and what would you do about it?",
+  "If you had half the time, or half the budget, what would you change?",
+  "Who might disagree with you, and what would you say to them?",
+];
+
+// Short written exercises (an e-mail, a prioritisation, a summary note), original and in the style employers describe.
+export const WRITTEN_TASKS = [
+  "A colleague emails you: \"Sorry to ask, but could we move the deadline for the team report from Thursday to Monday? I have two other things due and I'm worried about quality.\" The report is needed by your manager on Friday morning. Write a reply of around 120 words. Be helpful and clear about what you can and cannot do.",
+  "You return from a day away to five messages. Put them in the order you would deal with them and say why, in one or two sentences each: (A) your manager asks for the sales figures by 11am today; (B) a colleague invites you to a team lunch next week; (C) a customer says their invoice is wrong and they will not pay until it is fixed; (D) IT says your password expires tomorrow; (E) a newsletter about the office move in March.",
+  "Your manager has asked for a short note on how the week went. Your rough notes: finished the customer survey (112 replies, target was 100); two people were off ill so the report was a day late; a new starter needs help with the booking system; the survey shows most customers want longer opening hours. Write a clear summary of around 120 words for your manager, with one suggestion.",
+];

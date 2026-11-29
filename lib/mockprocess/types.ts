@@ -20,6 +20,8 @@ export type MockStage =
       note?: string;
     }
   | { kind: "test"; name: string; testId: string; stageOrder?: number; note?: string }
+  /** A group exercise or role-play played as a scripted conversation (lib/games/scenarios.ts), marked on four behaviours. */
+  | { kind: "group"; name: string; scenarioId: string; stageOrder?: number; note?: string }
   | {
       kind: "qa";
       name: string;
@@ -37,6 +39,8 @@ export type MockStage =
 
 export type MockProcess = {
   firm: string;
+  /** True for a practice exercise that is not one employer's process (no employer guide to link to). */
+  standalone?: boolean;
   title: string;
   confidence: Confidence;
   /** The firm's own marking framework (values or behaviours). Items come from the firm profile. */

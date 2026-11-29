@@ -5,7 +5,10 @@ import { useEffect, useRef, useState } from "react";
 import ProInterviewNotice from "@/components/ProInterviewNotice";
 import SignInNotice from "@/components/SignInNotice";
 import Runner from "@/components/assess/Runner";
+import { ScenarioPlayer } from "@/components/games/Chat";
 import QaStage, { type Turn } from "@/components/mock/QaStage";
+import { CHAT_SKILLS, chatMax, chatScore } from "@/lib/games/chat";
+import { getScenario } from "@/lib/games/scenarios";
 import { postJson } from "@/lib/api";
 import { providersForText } from "@/lib/games/providers";
 import { percent, traitProfile } from "@/lib/assess/score";
@@ -21,7 +24,8 @@ import type { MockRunRecord, PracticeRecord } from "@/lib/types";
 type StageResult =
   | { kind: "info" }
   | { kind: "test"; name: string; ability: boolean; points: number; max: number; profile: { trait: string; percent: number }[] }
-  | { kind: "qa"; name: string; mode: "video" | "interview" | "exercise"; turns: Turn[]; score?: MockScoreOutput; error?: string; pending?: boolean };
+  | { kind: "qa"; name: string; mode: "video" | "interview" | "exercise"; turns: Turn[]; score?: MockScoreOutput; error?: string; pending?: boolean }
+  | { kind: "group"; name: string; scenarioId: string; picks: number[] };
 
 type Saved = { stageIdx: number; results: StageResult[]; startedAt: string; scoredOnce: boolean };
 const storageKey = (firm: string) => `da-prep:mock-run:${firm}`;
@@ -29,6 +33,7 @@ const storageKey = (firm: string) => `da-prep:mock-run:${firm}`;
 function describeStage(s: MockStage) {
   if (s.kind === "info") return "Read";
   if (s.kind === "test") return "Test";
+  if (s.kind === "group") return s.scenarioId.startsWith("role") ? "Role-play" : "Group task";
   return s.mode === "video" ? "Video answers" : s.mode === "exercise" ? "Exercise" : "Interview";
 }
 
@@ -112,6 +117,10 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
     void score(idx, stage, turns, first);
   }
 
+  function onGroup(idx: number, stage: Extract<MockStage, { kind: "group" }>, picks: number[]) {
+    advance(idx, [...results.slice(0, idx), { kind: "group", name: stage.name, scenarioId: stage.scenarioId, picks }]);
+  }
+
   function reset() {
     try {
       localStorage.removeItem(storageKey(mock.firm));
@@ -141,9 +150,19 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
   // Save a compact record once every stage has been scored (or failed).
   const settled = phase === "report" && results.every((r) => r.kind !== "qa" || Boolean(r.score || r.error));
   type Scored = { name: string; kind: "test" | "qa"; score?: number };
+  /** A group task or role-play is marked on four behaviours; the share of the most it could earn is its mark. */
+  const groupPercent = (scenarioId: string, picks: number[]) => {
+    const sc = getScenario(scenarioId);
+    if (!sc) return undefined;
+    const got = chatScore(sc, picks);
+    const max = chatMax(sc);
+    const total = CHAT_SKILLS.reduce((a, k) => a + max[k], 0);
+    return total ? Math.round((CHAT_SKILLS.reduce((a, k) => a + got[k], 0) / total) * 100) : undefined;
+  };
   const scored = results.flatMap<Scored>((r) => {
     if (r.kind === "test" && r.ability) return [{ name: r.name, kind: "test", score: percent(r.points, r.max) ?? undefined }];
     if (r.kind === "qa") return [{ name: r.name, kind: "qa", score: r.score ? Math.round(r.score.overall) : undefined }];
+    if (r.kind === "group") return [{ name: r.name, kind: "qa", score: groupPercent(r.scenarioId, r.picks) }];
     return [];
   });
   const numeric = scored.map((s) => s.score).filter((s): s is number => s !== undefined);
@@ -230,8 +249,8 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
               Start the mock process
             </button>
           )}
-          <Link href={`/employers/${mock.firm}`} className="btn btn-secondary">
-            Read the {firmName} guide
+          <Link href={mock.standalone ? "/interview" : `/employers/${mock.firm}`} className="btn btn-secondary">
+            {mock.standalone ? "Practise a mock interview" : `Read the ${firmName} guide`}
           </Link>
         </div>
       </div>
@@ -294,6 +313,17 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
         </div>
       );
     }
+    if (stage.kind === "group") {
+      const sc = getScenario(stage.scenarioId);
+      if (!sc) return null;
+      return (
+        <div className="mx-auto max-w-3xl">
+          {header}
+          {stage.note && <p className="callout mb-3 bg-brand-50 text-sm">{stage.note}</p>}
+          <ScenarioPlayer key={stageIdx} s={sc} seed={stageIdx * 7919 + 13} onDone={(picks) => onGroup(stageIdx, stage, picks)} />
+        </div>
+      );
+    }
     return (
       <div>
         {header}
@@ -329,6 +359,7 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
               <h2 className="font-bold">
                 {i + 1}. {s.name}
               </h2>
+              {r.kind === "group" && <GroupReport scenarioId={r.scenarioId} picks={r.picks} />}
               {r.kind === "test" && (
                 <>
                   {r.ability ? (
@@ -425,5 +456,38 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
         </Link>
       </div>
     </div>
+  );
+}
+
+/** The report for a group task or role-play: how each behaviour went, and what each choice showed. */
+function GroupReport({ scenarioId, picks }: { scenarioId: string; picks: number[] }) {
+  const sc = getScenario(scenarioId);
+  if (!sc) return null;
+  const got = chatScore(sc, picks);
+  const max = chatMax(sc);
+  const word = (x: number) => (x >= 0.75 ? "strong" : x >= 0.5 ? "solid" : "room to grow");
+  return (
+    <>
+      <ul className="grid gap-1 sm:grid-cols-2">
+        {CHAT_SKILLS.map((k) => (
+          <li key={k} className="flex justify-between">
+            <span>{k}</span>
+            <span className="tabular-nums">
+              {got[k]} of {max[k]} ({word(max[k] ? got[k] / max[k] : 0)})
+            </span>
+          </li>
+        ))}
+      </ul>
+      <details>
+        <summary className="cursor-pointer font-medium">What each of your choices showed</summary>
+        <ul className="mt-2 space-y-2">
+          {sc.turns.map((t, n) => (
+            <li key={n} className="border-t border-line pt-2 text-muted">
+              <strong className="text-ink">Moment {n + 1}.</strong> {t.options[picks[n]]?.note}
+            </li>
+          ))}
+        </ul>
+      </details>
+    </>
   );
 }
