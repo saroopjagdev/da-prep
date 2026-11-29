@@ -44,9 +44,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
             <li key={l}>{l}</li>
           ))}
         </ul>
-        <p className="text-xs text-muted">
-          Based on {game.confidence === "inferred" ? "general descriptions of the task type" : "candidate and prep-site reports"}, not employer announcements. Check your own invitation for what you will actually be given.
-        </p>
+        <p className="text-xs text-muted">Not announced by employers. Check your own invitation for what you will actually face.</p>
       </div>
       <div className="space-y-1 text-sm">
         <h2 className="font-semibold">Tips</h2>
@@ -75,16 +73,6 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
       <RequireAccount heading="h2" what={`play ${game.name}`} preview={about}>
         <h1 className="page-title">{game.name}</h1>
         <GamePlayer game={game} />
-        <ul className="mt-4 list-disc space-y-1 pl-5 text-xs text-muted">
-          {game.sources.map((s) => (
-            <li key={s}>
-              Task type described at{" "}
-              <a href={s} className="underline" target="_blank" rel="noreferrer">
-                {new URL(s).hostname.replace(/^www\./, "")}
-              </a>
-            </li>
-          ))}
-        </ul>
       </RequireAccount>
     </div>
   );
