@@ -47,6 +47,8 @@ const FLANKER = "https://www.millisecond.com/library/v7/flankertask/arrowflanker
 const AON_DECK = "http://gbaworkshop.tntlab.org/wp-content/uploads/2019/08/Vendor-5-Siemsen.pdf";
 const GAP_AON = "https://www.gameassessmentprep.com/aon";
 const GAP_HV = "https://www.gameassessmentprep.com/hirevue";
+const SHEFFIELD_AC = "https://sheffield.ac.uk/careers/grad/assessment-centre-activities";
+const KENT_GROUP = "https://kent.ac.uk/ces/sk/teamwork.html";
 const HV_AUDIT = "https://www.hirevue.com/wp-content/uploads/2021/04/hirevue-industry-organizational-psychology-audit-report-2021.pdf";
 
 export const GAMES: Game[] = [
@@ -469,6 +471,62 @@ export const GAMES: Game[] = [
     confidence: "single-report",
     sources: [GAP_AS],
     tips: ["Express every shape in circles, the lightest. Then total the scale you have to match."],
+  },
+  {
+    id: "teamchat",
+    name: "TeamChat",
+    tagline: "A busy afternoon in a team chat: choose what you would send",
+    kind: "traits",
+    minutes: 5,
+    about: "A chat simulation in the style of HireVue's TeamChat. Colleagues and a client message you in a team chat on a busy afternoon. At each point you choose from a limited set of replies. It is scored like a situational judgement test, on collaboration, influence, listening and initiative.",
+    how: ["Read each message.", "Choose the reply you would honestly send.", "Five moments in one afternoon. You see what each choice shows at the end."],
+    looksAt: ["Collaboration, influence, listening and initiative at work."],
+    reportedWith: ["HireVue games (TeamChat)"],
+    confidence: "multiple-candidate-reports",
+    sources: [HV_AUDIT, GAP_HV],
+    tips: ["The strongest replies are specific: they name your own limit, ask a question, and propose a next step."],
+  },
+  {
+    id: "group-exercise",
+    name: "Group exercise: the community fund",
+    tagline: "Practise a group task: agree how to spend £60,000 with three others",
+    kind: "traits",
+    minutes: 6,
+    about: "A scripted group exercise for assessment-centre practice. You and three others must agree how to spend a £60,000 fund across four projects in 20 minutes. At five moments you choose what to say, and you see afterwards what each choice showed about how you work in a group.",
+    how: ["Read the setting, then the messages from the group.", "Choose what you would say at each of five moments.", "At the end you see scores on collaboration, influence, listening and initiative, with a note on each choice."],
+    looksAt: ["Teamwork and how you support the group, not only the outcome.", "Handling a dominant member and drawing in a quiet one.", "Keeping to time and agreeing who presents."],
+    reportedWith: ["Group exercises at assessment centres (26 of 42 researched employers report one)"],
+    confidence: "multiple-candidate-reports",
+    sources: [SHEFFIELD_AC, KENT_GROUP],
+    tips: ["You are not competing against the group. Assessors look at how you help it reach a decision, and a loud contribution rarely scores better than a well-timed one."],
+  },
+  {
+    id: "portrait",
+    name: "Portrait",
+    tagline: "Forced choices about how you work: I am more like someone who...",
+    kind: "traits",
+    minutes: 4,
+    about: "A forced-choice work-style game in the style of HireVue's Portrait. Twenty times you are shown two statements about how you work and pick the one that is more like you. Because every pair sets one trait against another, the result shows what you lean towards, relative to your other traits.",
+    how: ["Read the two statements.", "Pick the one that is more like you. You cannot pick both.", "Twenty pairs. There are no right answers."],
+    looksAt: ["A relative profile across five broad work-style traits."],
+    reportedWith: ["HireVue games (Portrait)"],
+    confidence: "multiple-candidate-reports",
+    sources: [HV_AUDIT, GAP_HV],
+    tips: ["Answer instinctively and honestly. The pairs are matched, so there is no 'good' answer to aim for."],
+  },
+  {
+    id: "disconumbers",
+    name: "Disconumbers",
+    tagline: "Repeat the lights, then add up the numbers",
+    kind: "ability",
+    minutes: 3,
+    about: "A memory and arithmetic game in the style of HireVue's Disconumbers. Numbered circles light up in a sequence. Repeat the sequence, then pick what the lit numbers add up to. It gets harder as you get it right.",
+    how: ["Watch the circles light in order.", "Tap them in the same order.", "Then pick the sum of the lit numbers. A right answer raises the level and a wrong one lowers it. You have 3 minutes."],
+    looksAt: ["Working memory combined with numerical processing."],
+    reportedWith: ["HireVue games (Disconumbers)"],
+    confidence: "single-report",
+    sources: [HV_AUDIT, GAP_HV],
+    tips: ["Add the numbers as each circle lights instead of at the end. It saves holding the whole list in mind."],
   },
   {
     id: "switch",

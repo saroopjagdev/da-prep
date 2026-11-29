@@ -8,7 +8,9 @@ import Balloon from "@/components/games/Balloon";
 import Cards from "@/components/games/Cards";
 import { DigitSpan, Sequence } from "@/components/games/Spans";
 import { Flashback, Keypress, Stroop } from "@/components/games/Speed";
-import { DigitChallenge, GridChallenge, Numerosity } from "@/components/games/Cognitive";
+import { GroupExercise, TeamChat } from "@/components/games/Chat";
+import Portrait from "@/components/games/Portrait";
+import { Disconumbers, DigitChallenge, GridChallenge, Numerosity } from "@/components/games/Cognitive";
 import { EMotions, Faces } from "@/components/games/Faces";
 import { Motion, Pathfinder, Puzzlepicture, Shapedance, Singularity } from "@/components/games/Puzzles";
 import { Balance, Order, TokenSearch } from "@/components/games/Reasoning";
@@ -44,6 +46,10 @@ const COMPONENTS: Record<string, GameComponent> = {
   "easy-or-hard": Effort,
   lengths: Lengths,
   numerosity: Numerosity,
+  disconumbers: Disconumbers,
+  portrait: Portrait,
+  teamchat: TeamChat,
+  "group-exercise": GroupExercise,
   "digit-challenge": DigitChallenge,
   "grid-challenge": GridChallenge,
   faces: Faces,

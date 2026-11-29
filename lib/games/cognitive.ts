@@ -125,3 +125,25 @@ export function gridTrial(seed: number, index: number): GridTrial {
 
 /** Cells recalled in the right place in the right order. */
 export const gridRecallScore = (shown: number[], recalled: number[]) => shown.filter((c, i) => recalled[i] === c).length;
+
+/* ---------------------------------------------------------------- Disconumbers (repeat the lights, then add up the numbers) */
+
+export const DISCO = { circles: 9, seconds: 180 } as const;
+export type DiscoRound = { numbers: number[]; sequence: number[]; sum: number; options: number[] };
+
+/** Nine numbered circles. A sequence of 2 to 7 of them lights up; repeat it, then say what the lit numbers add up to. */
+export function discoRound(seed: number, level: number): DiscoRound {
+  const r = rng(seed * 59 + level * 4523);
+  const numbers = r.shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  const n = Math.min(7, 2 + level);
+  const sequence = r.shuffle(Array.from({ length: DISCO.circles }, (_, i) => i)).slice(0, n);
+  const sum = sequence.reduce((s, i) => s + numbers[i], 0);
+  const wrong = new Set<number>();
+  while (wrong.size < 3) {
+    const d = r.pick([-3, -2, -1, 1, 2, 3, 4]);
+    if (sum + d > 0) wrong.add(sum + d);
+  }
+  return { numbers, sequence, sum, options: r.shuffle([sum, ...wrong]) };
+}
+
+export const discoSequenceCorrect = (round: DiscoRound, tapped: number[]) => tapped.length === round.sequence.length && round.sequence.every((c, i) => tapped[i] === c);

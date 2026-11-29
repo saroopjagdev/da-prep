@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GameStage, Key, StageButton, useKeys } from "@/components/games/stage";
 import type { GameProps, GameResult } from "@/components/games/types";
-import { GRID, NUMEROSITY, digitFillCorrect, digitPuzzle, gridRecallScore, gridTrial, numerosityCorrect, numerosityRound, type DigitPuzzle } from "@/lib/games/cognitive";
+import { DISCO, GRID, NUMEROSITY, digitFillCorrect, digitPuzzle, discoRound, discoSequenceCorrect, gridRecallScore, gridTrial, numerosityCorrect, numerosityRound, type DigitPuzzle } from "@/lib/games/cognitive";
 
 const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}%` : "none");
 const clock = () => performance.now();
@@ -299,6 +299,106 @@ export function GridChallenge({ seed, onFinish }: GameProps) {
               </button>
             );
           })}
+        </div>
+      )}
+    </GameStage>
+  );
+}
+
+/* ------------------------------------------------------------------ Disconumbers */
+
+type DiscoPhase = { name: "show"; k: number } | { name: "repeat"; tapped: number[] } | { name: "sum" };
+
+/** Circles light up in a sequence. Repeat the sequence, then pick what the lit numbers add up to. */
+export function Disconumbers({ seed, onFinish }: GameProps) {
+  const [level, setLevel] = useState(0);
+  const [roundNo, setRoundNo] = useState(0);
+  const round = useMemo(() => discoRound(seed + roundNo * 17, level), [seed, roundNo, level]);
+  const [phase, setPhase] = useState<DiscoPhase>({ name: "show", k: -1 });
+  const [left, setLeft] = useState<number>(DISCO.seconds);
+  const [note, setNote] = useState("");
+  const stats = useRef({ right: 0, seqMisses: 0, sumMisses: 0, best: 0 });
+  const begun = useRef(0);
+  const finished = useRef(false);
+
+  useEffect(() => {
+    begun.current = clock();
+    const id = window.setInterval(() => {
+      const remaining = DISCO.seconds - (clock() - begun.current) / 1000;
+      setLeft(Math.max(0, Math.ceil(remaining)));
+      if (remaining <= 0 && !finished.current) {
+        finished.current = true;
+        window.clearInterval(id);
+        const s = stats.current;
+        onFinish({
+          headline: `Reached level ${s.best + 1}`,
+          stats: [
+            { label: "Highest level", value: String(s.best + 1) },
+            { label: "Rounds fully right", value: String(s.right) },
+            { label: "Sequences repeated wrongly", value: String(s.seqMisses) },
+            { label: "Sums wrong", value: String(s.sumMisses) },
+          ],
+          reading: [s.seqMisses > s.sumMisses ? "Most mistakes were in repeating the order: try tying the lit circles into a path." : "Most mistakes were in the sum: add the numbers as each circle lights, instead of at the end.", "Each round has two jobs at once, memory and arithmetic. Doing the sum as you watch saves holding everything in mind."],
+        });
+      }
+    }, 250);
+    return () => window.clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (phase.name !== "show") return;
+    const id = window.setTimeout(() => (phase.k + 1 >= round.sequence.length ? setPhase({ name: "repeat", tapped: [] }) : setPhase({ name: "show", k: phase.k + 1 })), phase.k < 0 ? 700 : 750);
+    return () => window.clearTimeout(id);
+  }, [phase, round]);
+
+  function nextRound(nextLevel: number, text: string) {
+    stats.current.best = Math.max(stats.current.best, nextLevel);
+    setNote(text);
+    setLevel(nextLevel);
+    setRoundNo((n) => n + 1);
+    setPhase({ name: "show", k: -1 });
+  }
+  function tap(c: number) {
+    if (phase.name !== "repeat") return;
+    const tapped = [...phase.tapped, c];
+    if (tapped.length < round.sequence.length) return setPhase({ name: "repeat", tapped });
+    if (discoSequenceCorrect(round, tapped)) setPhase({ name: "sum" });
+    else {
+      stats.current.seqMisses++;
+      nextRound(Math.max(0, level - 1), "That was not the order.");
+    }
+  }
+  function answer(n: number) {
+    if (n === round.sum) {
+      stats.current.right++;
+      nextRound(level + 1, "Correct.");
+    } else {
+      stats.current.sumMisses++;
+      nextRound(Math.max(0, level - 1), `The sum was ${round.sum}.`);
+    }
+  }
+
+  const lit = phase.name === "show" && phase.k >= 0 ? round.sequence[phase.k] : -1;
+  return (
+    <GameStage title="Disconumbers" left={`Level ${level + 1}`} right={mmss(left)} progress={1 - left / DISCO.seconds} status={note || (phase.name === "show" ? "Watch the order." : phase.name === "repeat" ? "Tap the circles in the order they lit up." : "What do the lit numbers add up to?")}>
+      <div className="mx-auto grid w-60 grid-cols-3 gap-3">
+        {round.numbers.map((n, c) => {
+          const order = phase.name === "repeat" ? phase.tapped.indexOf(c) : -1;
+          return (
+            <button key={c} type="button" disabled={phase.name !== "repeat"} onClick={() => tap(c)} aria-label={`Circle with ${n}`} className={`grid aspect-square place-items-center rounded-full text-xl font-extrabold ${c === lit ? "bg-yellow-300 text-slate-900" : order >= 0 ? "bg-brand-500/70 text-white" : "bg-white/15 text-white"}`}>
+              {n}
+            </button>
+          );
+        })}
+      </div>
+      {phase.name === "sum" && (
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          {round.options.map((n) => (
+            <StageButton key={n} onClick={() => answer(n)}>
+              {n}
+            </StageButton>
+          ))}
         </div>
       )}
     </GameStage>
