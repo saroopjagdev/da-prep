@@ -34,7 +34,12 @@ function ProgressInner() {
 
   return (
     <div className="space-y-8">
-      <h1 className="page-title">Your progress</h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <h1 className="page-title">Your progress</h1>
+        <Link href="/stories" className="chip">
+          Your stories bank
+        </Link>
+      </div>
       {empty && (
         <p className="text-muted">
           Nothing yet. Try a <Link href="/interview" className="underline">mock interview</Link> or a{" "}

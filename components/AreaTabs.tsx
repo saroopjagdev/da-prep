@@ -10,12 +10,13 @@ export const AREAS = {
   feedback: [
     { href: "/review", label: "Statement and answers" },
     { href: "/cv", label: "CV" },
+    { href: "/cover-letter", label: "Cover letter" },
   ],
 } as const;
 
 export default function AreaTabs({ area, current }: { area: keyof typeof AREAS; current: string }) {
   return (
-    <nav aria-label={area === "tests" ? "Practice tests" : "CV and statement review"} className="flex gap-2">
+    <nav aria-label={area === "tests" ? "Tests and games" : "CV and applications"} className="flex gap-2">
       {AREAS[area].map((t) => (
         <Link
           key={t.href}
