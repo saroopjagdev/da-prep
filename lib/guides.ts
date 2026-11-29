@@ -229,7 +229,7 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
-    cta: { href: "/review", label: "Get feedback out of 100", blurb: "Paste or upload your statement and see what to fix, with a stronger version of weak lines." },
+    cta: { href: "/review", label: "Get feedback on your statement", blurb: "Paste or upload your statement and see what to fix, with a stronger version of weak lines." },
     related: ["how-to-answer-why-this-company", "what-is-a-degree-apprenticeship", "how-to-apply-for-a-degree-apprenticeship"],
     updated: "2026-11-20",
   },

@@ -614,7 +614,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
                     title: "Mock interview",
                     sub:
                       lastScore !== undefined
-                        ? `Last score ${lastScore}/100`
+                        ? `Last result ${lastScore}% of behaviours shown`
                         : "Questions from a real advert, marked",
                     a: by("interviews"),
                     pro: usage?.interviews?.limit === 0,

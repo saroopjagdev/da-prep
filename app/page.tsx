@@ -114,7 +114,7 @@ export default function Home() {
                     two days early.
                   </p>
                   <div className="flex items-center gap-5 border-t border-line pt-4">
-                    <ScoreRing value={64} size={84} label="of 100" />
+                    <ScoreRing value={64} size={84} label="% of behaviours shown" />
                     <div className="space-y-2 text-xs font-semibold">
                       <div className="flex flex-wrap gap-1.5">
                         <span className="rounded bg-mint-50 px-2 py-1 text-mint-600">✓ Situation</span>
@@ -229,7 +229,7 @@ export default function Home() {
               <p className="text-xs font-semibold text-muted">Barclays · Final interview</p>
               <p className="text-[15px] font-bold leading-snug">Why do you want to work here rather than at another bank?</p>
               <div className="flex items-center gap-4 border-t border-line pt-3">
-                <ScoreRing value={72} size={72} label="of 100" />
+                <ScoreRing value={72} size={72} label="% of behaviours shown" />
                 <p className="text-sm text-muted">Strong motivation. Name one product or value from Barclays to make it specific to them.</p>
               </div>
             </div>
