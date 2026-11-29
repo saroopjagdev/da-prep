@@ -2,7 +2,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import PrintButton from "@/components/PrintButton";
 import ShareButton from "@/components/ShareButton";
-import { STATUS_LABEL, formatWhen, opportunityRows, type OpportunityRow } from "@/lib/opportunities";
+import { STATUS_LABEL, opportunityRows, type OpportunityRow } from "@/lib/opportunities";
 import { breadcrumbLd } from "@/lib/seo";
 import { pageMeta } from "@/lib/site";
 
@@ -31,7 +31,6 @@ function Table({ rows, caption }: { rows: OpportunityRow[]; caption: string }) {
             <th scope="col" className="min-w-[10rem] px-3 py-2">Programme</th>
             <th scope="col" className="hidden min-w-[7rem] px-3 py-2 md:table-cell">Opens</th>
             <th scope="col" className="hidden min-w-[9rem] px-3 py-2 md:table-cell">Closes</th>
-            <th scope="col" className="hidden px-3 py-2 md:table-cell">Last checked</th>
           </tr>
         </thead>
         <tbody>
@@ -54,7 +53,6 @@ function Table({ rows, caption }: { rows: OpportunityRow[]; caption: string }) {
               <td className="px-3 py-2 text-muted">{r.programmes[0] ?? ""}</td>
               <td className="hidden px-3 py-2 md:table-cell">{r.opens || "Not stated"}</td>
               <td className="hidden px-3 py-2 md:table-cell">{r.rolling ? "Rolling, closes when full" : r.closes || "Not stated"}</td>
-              <td className="hidden whitespace-nowrap px-3 py-2 text-muted md:table-cell">{r.checked ? formatWhen(r.checked) : r.verified ? formatWhen(r.verified) : "Not yet"}</td>
             </tr>
           ))}
         </tbody>
@@ -69,7 +67,6 @@ export default function Deadlines() {
   const soon = rows.filter((r) => r.status === "opening-soon").sort((a, b) => (a.opens || "z").localeCompare(b.opens || "z") || a.name.localeCompare(b.name));
   const closed = rows.filter((r) => r.status === "closed").length;
   const unconfirmed = rows.filter((r) => r.status === "not-confirmed" || r.status === "not-announced").length;
-  const updated = rows.map((r) => r.checked).filter((d): d is string => Boolean(d)).sort().at(-1);
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
@@ -77,8 +74,7 @@ export default function Deadlines() {
       <div className="space-y-2">
         <h1 className="page-title">Degree apprenticeship deadlines, 2027 intake</h1>
         <p className="text-muted">
-          Who is open now and who is opening soon, soonest closing date first{updated ? `, last checked ${formatWhen(updated)}` : ""}. Each date comes from the employer&apos;s own page.
-          Employers can close early once they have enough applicants, so apply as soon as you can and confirm on their site.
+          Who is open now and who is opening soon, soonest closing date first. Employers can close early, so apply as soon as you can and confirm on their site.
         </p>
         <div className="flex flex-wrap gap-3 print:hidden">
           <ShareButton title="Degree apprenticeship deadlines 2027" text="Who is open and when they close, for the 2027 degree apprenticeship intake" label="Share this page" />

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONFIDENCE_TEXT, prepTips, testFamily, testSummary } from "@/lib/assess/about";
+import { prepTips, testFamily, testSummary } from "@/lib/assess/about";
 import type { Test } from "@/lib/assess/types";
 
 const GUIDE_FOR = {
@@ -29,7 +29,6 @@ export default function TestAbout({ test }: { test: Test }) {
 
       <div className="space-y-1">
         <h3 className="text-sm font-semibold">What we know about the real format</h3>
-        <p className="text-sm text-muted">{CONFIDENCE_TEXT[test.confidence]}</p>
         <ul className="list-disc space-y-1 pl-5 text-sm">
           {test.formatNotes.map((n) => (
             <li key={n}>{n}</li>
@@ -55,28 +54,6 @@ export default function TestAbout({ test }: { test: Test }) {
         </p>
       </div>
 
-      {test.sources.length > 0 && (
-        <p className="text-xs text-muted">
-          Sources for the format:{" "}
-          {test.sources.map((s, i) => {
-            let host = s;
-            try {
-              host = new URL(s).hostname.replace(/^www\./, "");
-            } catch {
-              /* keep the raw string */
-            }
-            return (
-              <span key={s}>
-                {i > 0 && ", "}
-                <a href={s} className="underline" target="_blank" rel="noreferrer">
-                  {host}
-                </a>
-              </span>
-            );
-          })}
-          . Independent practice, not affiliated with any test provider.
-        </p>
-      )}
     </section>
   );
 }

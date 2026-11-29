@@ -4,6 +4,8 @@ import {
   BALLOON_COLOURS,
   EEFRT,
   LOCK,
+  lockError,
+  lockTrend,
   TOWER_DISCS,
   TOWER_DISTANCES,
   arrowSets,
@@ -106,21 +108,44 @@ describe("tickets", () => {
 });
 
 describe("lock", () => {
-  it("finds the segment under the pointer, wrapping round the dial", () => {
+  it("finds the segment under the pointer on dials of different sizes, wrapping round", () => {
     expect(segmentAt(0)).toBe(0);
     expect(segmentAt(35)).toBe(0);
     expect(segmentAt(36)).toBe(1);
-    expect(segmentAt(359)).toBe(LOCK.segments - 1);
+    expect(segmentAt(359)).toBe(9);
     expect(segmentAt(360 + 40)).toBe(1);
-    expect(segmentAt(-1)).toBe(LOCK.segments - 1);
+    expect(segmentAt(-1)).toBe(9);
+    expect(segmentAt(359, 20)).toBe(19);
+    expect(segmentAt(18, 20)).toBe(1);
   });
-  it("gets quicker with each lock and always highlights a real segment", () => {
-    for (let i = 0; i < LOCK.locks; i++) {
-      const s = lockSpec(9, i);
-      expect(s.target).toBeGreaterThanOrEqual(0);
-      expect(s.target).toBeLessThan(LOCK.segments);
-      if (i > 0) expect(s.speed).toBeGreaterThan(lockSpec(9, i - 1).speed);
-    }
+  it("has four stages of four locks, each stage with more and narrower numbers and a faster dial, so the last is out of reach", () => {
+    expect(LOCK.stages).toBe(4);
+    expect(LOCK.rounds).toBe(4);
+    for (let stage = 0; stage < LOCK.stages; stage++)
+      for (let round = 0; round < LOCK.rounds; round++) {
+        const s = lockSpec(9, stage, round);
+        expect(s.segments).toBe(LOCK.segments[stage]);
+        expect(s.target).toBeGreaterThanOrEqual(0);
+        expect(s.target).toBeLessThan(s.segments);
+        if (round > 0) expect(s.speed).toBeGreaterThan(lockSpec(9, stage, round - 1).speed);
+        if (stage > 0) expect(s.speed).toBeGreaterThan(lockSpec(9, stage - 1, round).speed);
+      }
+    // How long the pointer is inside the highlighted number: shrinks every stage, and in the last stage is well under a human reaction time.
+    const window = (stage: number, round: number) => (360 / lockSpec(1, stage, round).segments / lockSpec(1, stage, round).speed) * 1000;
+    for (let stage = 1; stage < LOCK.stages; stage++) expect(window(stage, 0)).toBeLessThan(window(stage - 1, 0));
+    expect(window(LOCK.stages - 1, LOCK.rounds - 1)).toBeLessThan(60);
+    expect(window(0, 0)).toBeGreaterThan(150);
+  });
+  it("measures how far a press landed from the middle of the highlighted number", () => {
+    expect(lockError(18, 0, 10)).toBeCloseTo(0);
+    expect(lockError(0, 0, 10)).toBeCloseTo(18);
+    expect(lockError(359, 0, 10)).toBeCloseTo(19);
+    expect(lockError(180, 0, 10)).toBeCloseTo(162);
+    expect(lockError(10, 9, 10)).toBeCloseTo(28);
+  });
+  it("compares the first third of presses with the last third, and says nothing for a short run", () => {
+    expect(lockTrend([5, 5, 5])).toBeNull();
+    expect(lockTrend([30, 28, 20, 14, 10, 6, 5, 5, 4])).toEqual({ first: (30 + 28 + 20) / 3, last: (5 + 5 + 4) / 3 });
   });
 });
 

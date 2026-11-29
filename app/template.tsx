@@ -7,5 +7,7 @@ import { usePathname } from "next/navigation";
 export default function Template({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   if (path === "/") return <div className="animate-fade-up">{children}</div>;
-  return <div className="animate-fade-up mx-auto w-full max-w-5xl px-4 py-10 sm:pb-14">{children}</div>;
+  // The tracker is a wide table, so on a large screen it gets the width instead of scrolling sideways in a narrow column.
+  const width = path === "/opportunities" ? "max-w-[96rem]" : "max-w-5xl";
+  return <div className={`animate-fade-up mx-auto w-full ${width} px-4 py-10 sm:pb-14`}>{children}</div>;
 }

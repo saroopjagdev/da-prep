@@ -2,11 +2,10 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { getProvider } from "@/lib/games/providers";
 import { VERDICT_NOTE, type LiteEmployer } from "@/lib/lite-employers";
-import { STATUS_LABEL, formatWhen, opportunityRows } from "@/lib/opportunities";
+import { STATUS_LABEL, opportunityRows } from "@/lib/opportunities";
 import { SECTOR_BY_ID } from "@/lib/sectors";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
 
-const dateOf = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /** The title that matches how people search: "<employer> degree apprenticeship 2027" plus what the page actually answers. */
 export function liteTitle(e: LiteEmployer): string {
@@ -18,21 +17,9 @@ export function liteDescription(e: LiteEmployer): string {
   return e.summary.slice(0, 300);
 }
 
-/** Things the page did not say, listed so a reader knows what to check rather than assuming. */
-function unconfirmed(e: LiteEmployer): string[] {
-  const out: string[] = [];
-  if (!e.pay) out.push("pay");
-  if (!e.entry) out.push("entry requirements");
-  if (!e.duration) out.push("how long it lasts");
-  if (!e.locations) out.push("locations");
-  if (!e.qualification) out.push("the qualification you gain");
-  return out;
-}
-
 export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
   const row = opportunityRows(new Date()).find((r) => r.name === (e.trackerName ?? e.name));
   const verdict = VERDICT_NOTE[e.verdict];
-  const missing = unconfirmed(e);
   const sectors = e.sectors.map((id) => SECTOR_BY_ID[id]).filter(Boolean);
   const providers = (e.providers ?? []).map((id) => getProvider(id)).filter((p) => p !== undefined);
   const path = `/employers/${e.slug}`;
@@ -58,19 +45,15 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
       <div className="space-y-3">
         <h1 className="page-title">{e.name} degree apprenticeship 2027</h1>
         <p className="lead">{e.summary}</p>
-        <p className="text-xs text-muted">
-          Read from the employer&apos;s own page on {dateOf(e.checked)}.{" "}
-          <a href={e.source} target="_blank" rel="noreferrer" className="underline">
-            Open the page we read
-          </a>
-          .
-        </p>
+        <a href={e.source} target="_blank" rel="noreferrer" className="btn btn-secondary">
+          Open {e.name}&apos;s page
+        </a>
       </div>
 
-      <aside className={`callout text-sm ${e.verdict === "not-degree" || e.verdict === "unclear" ? "bg-sun-50" : "bg-brand-50"}`} aria-label="Level of the programme">
-        <p className="font-semibold">{verdict.label}</p>
-        <p className="mt-1">{verdict.text(e.name)}</p>
-      </aside>
+      <details className={`callout text-sm ${e.verdict === "not-degree" || e.verdict === "unclear" ? "bg-sun-50" : "bg-brand-50"}`}>
+        <summary className="cursor-pointer font-semibold">{verdict.label}</summary>
+        <p className="mt-2">{verdict.text(e.name)}</p>
+      </details>
 
       <section className="card space-y-2 p-4" aria-labelledby="dates">
         <h2 id="dates" className="font-semibold">
@@ -87,7 +70,6 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
               <dd>{row.rolling ? "Rolling, closes when full" : row.closes || "Not stated"}</dd>
             </dl>
             {row.note && <p className="text-sm text-muted">{row.note}</p>}
-            <p className="text-xs text-muted">{row.checked ? `Dates last checked ${formatWhen(row.checked)}` : "Dates not yet checked"} on the employer&apos;s own page. Employers can close early, so confirm before you rely on a date.</p>
           </>
         ) : (
           <p className="text-sm text-muted">We do not have a confirmed opening or closing date for {e.name}. Check the page we read for the latest, and the closing dates below for everyone else.</p>
@@ -150,7 +132,6 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
             </>
           )}
         </dl>
-        {missing.length > 0 && <p className="text-xs text-muted">Not stated on the page we read: {missing.join(", ")}. Check the employer&apos;s own page for these.</p>}
       </section>
 
       {e.process && e.process.length > 0 && (
@@ -227,9 +208,6 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
         </ul>
       </section>
 
-      <p className="text-xs text-muted">
-        Independent guidance from Level6, not affiliated with {e.name}. Facts were read from the employer&apos;s page on {dateOf(e.checked)} and can change; always check the employer&apos;s own page before you apply.
-      </p>
     </div>
   );
 }

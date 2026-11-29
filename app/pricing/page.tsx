@@ -51,7 +51,7 @@ export default function Pricing() {
   // When the end date is set the plan is a Season Pass (nothing to cancel); monthly subscribers have none.
   const [proUntil, setProUntil] = useState<string | null>(null);
   // The Season Pass is offered first when it is switched on: it is the fit for a student who needs Pro for one application season.
-  const [choice, setChoice] = useState<"monthly" | "pass">(passOffered() ? "pass" : "monthly");
+  const [choice, setChoice] = useState<"monthly" | "pass">("monthly");
   const [startNow, setStartNow] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
   const [busy, setBusy] = useState(false);

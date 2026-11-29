@@ -36,9 +36,9 @@ export default function Footer() {
             Independent guidance, not affiliated with or endorsed by any employer named. Always check the employer&apos;s
             own process and dates.
           </p>
-          <nav aria-label="Legal" className="flex gap-4">
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
             {LEGAL_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="hover:text-white hover:underline">
+              <Link key={l.href} href={l.href} className="whitespace-nowrap hover:text-white hover:underline">
                 {l.label}
               </Link>
             ))}
