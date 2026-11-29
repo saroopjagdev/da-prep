@@ -182,8 +182,8 @@ export function proOffer(prompt: Pick<TrackerPrompt, "key" | "employer" | "pro">
     return {
       headline: `Video interview at ${who}`,
       body: n > 0
-        ? `You have ${plural(n, "free marked mock interview")} left. Pro gives unlimited ones, each marked out of 100 with what to fix.`
-        : "You have used your free marked mock interview. Pro gives unlimited ones, each marked out of 100 with what to fix.",
+        ? `You have ${plural(n, "free marked mock interview")} left. Pro gives unlimited ones, each marked against published behaviours with what to fix.`
+        : "You have used your free marked mock interview. Pro gives unlimited ones, each marked against published behaviours with what to fix.",
       cta: "Unlock unlimited mock interviews",
       urgent: n === 0,
       surface: "stage-video-interview",

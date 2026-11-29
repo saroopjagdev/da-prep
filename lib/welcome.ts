@@ -42,7 +42,7 @@ export function welcomeSteps(c: WelcomeCounts, target = STARTER_TARGET): Welcome
     {
       key: "mock",
       title: "Try a marked mock interview",
-      hint: "About 10 minutes. Scored out of 100 with feedback.",
+      hint: "About 10 minutes. Marked against published behaviours, with feedback.",
       href: "/interview",
       done: c.sessions > 0,
     },

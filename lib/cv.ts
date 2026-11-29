@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { esc } from "@/lib/prompt";
+import { INDICATOR_RULES, indicatorPrompt } from "@/lib/marking";
+import { anchorsForWritten } from "@/lib/review-anchors";
 
 // CV checker for school leavers applying to degree apprenticeships. It marks the CV against UK conventions and what
 // employers say they look for. It deliberately makes no claims about applicant tracking systems: those claims are
@@ -33,7 +35,9 @@ export const cvOutput = z.object({
   improvements: z.array(z.string()),
   sections: z.array(z.object({ name: z.string(), feedback: z.string(), suggestion: z.string() })),
   bulletRewrites: z.array(z.object({ original: z.string(), improved: z.string() })),
-  checklist: z.array(z.object({ item: z.string(), pass: z.boolean(), note: z.string() })),
+  // Retired: a pass/fail list the model filled in freely. Kept optional so older results still load.
+  checklist: z.array(z.object({ item: z.string(), pass: z.boolean(), note: z.string() })).optional(),
+  indicators: z.array(z.object({ id: z.string(), status: z.enum(["shown", "partly", "not"]), evidence: z.string().default("") })).optional(),
 });
 export type CvOutput = z.infer<typeof cvOutput>;
 
@@ -44,14 +48,14 @@ export const cvSystem = (ctx: { hasProfile?: boolean; hasAdvert?: boolean } = {}
   const tailor = ctx.hasProfile || ctx.hasAdvert
     ? ` Check tailoring against ${[ctx.hasProfile && "the employer profile", ctx.hasAdvert && "the job advert"].filter(Boolean).join(" and ")}.`
     : " No employer or advert was given, so say the tailoring item cannot be assessed.";
-  return `${COMMON} Review the candidate's CV against UK conventions for school leavers: reverse chronological order, education with grades near the top, evidence not claims, outcomes and numbers where they exist, one page ideally and two at most, plain formatting, no photo, age or marital status.${tailor} Contact details were removed before you saw the text, so you will see placeholders such as [email removed]: do not criticise them and do not comment on whether contact details are present. Do not make claims about applicant tracking systems. Score 0-100 (50 is typical for a teenager, 80 or more is excellent). Give 3 to 6 "sections" (for example Profile, Education, Experience, Skills and interests, Presentation), each with feedback and one concrete suggestion. Give up to 4 "bulletRewrites": take real lines from the CV and improve them using only facts already given, marking missing facts with [add detail]. "checklist" must contain exactly these items in this order, each with pass true or false and a short note: ${CV_CHECKLIST.map((c) => `"${c}"`).join("; ")}. JSON shape: {"score": number, "summary": string, "strengths": string[], "improvements": string[], "sections": [{"name": string, "feedback": string, "suggestion": string}], "bulletRewrites": [{"original": string, "improved": string}], "checklist": [{"item": string, "pass": boolean, "note": string}]}`;
+  return `${COMMON} Review the candidate's CV against UK conventions for school leavers.${tailor} Contact details were removed before you saw the text, so you will see placeholders such as [email removed]: do not criticise them and do not comment on whether contact details are present. Do not make claims about applicant tracking systems. You do not decide the score: it is worked out from what you report. ${INDICATOR_RULES} For the indicators about spelling and layout slips, put an empty "evidence" and judge "shown" only if you saw none. Give "score" as your own rough 0-100 (it is replaced). Give 3 to 6 "sections" (for example Profile, Education, Experience, Skills and interests, Presentation), each with feedback and one concrete suggestion. Give up to 4 "bulletRewrites": take real lines from the CV and improve them using only facts already given, marking missing facts with [add detail]. JSON shape: {"score": number, "summary": string, "strengths": string[], "improvements": string[], "sections": [{"name": string, "feedback": string, "suggestion": string}], "bulletRewrites": [{"original": string, "improved": string}], "indicators": [{"id": string, "status": "shown" | "partly" | "not", "evidence": string}]} and "indicators" must list every indicator given.`;
 };
 
-export const cvUser = (text: string, jobAd?: string, profile?: string) =>
-  `${profile ? `<employer_profile>\n${esc(profile)}\n</employer_profile>\n\n` : ""}<job_ad>\n${esc(jobAd) || "(not provided)"}\n</job_ad>\n\n<cv>\n${esc(text)}\n</cv>`;
+export const cvUser = (text: string, jobAd?: string, profile?: string, hasTailoring = false) =>
+  `${indicatorPrompt([{ label: "the CV", anchors: anchorsForWritten("cv", { hasTailoring }) }])}\n\n${profile ? `<employer_profile>\n${esc(profile)}\n</employer_profile>\n\n` : ""}<job_ad>\n${esc(jobAd) || "(not provided)"}\n</job_ad>\n\n<cv>\n${esc(text)}\n</cv>`;
 
 /** Canned response for MOCK_AI=1 development. */
-export const mockCv = (): CvOutput => ({
+export const mockCv = (text = "", tailoring = false): CvOutput => ({
   score: 50,
   summary: "A solid start with relevant education, but the experience section describes duties rather than results.",
   strengths: ["Education and predicted grades are easy to find", "Clear, simple layout"],
@@ -61,5 +65,5 @@ export const mockCv = (): CvOutput => ({
     { name: "Experience", feedback: "Mostly duties, few outcomes.", suggestion: "Say what changed because of your work [add detail]." },
   ],
   bulletRewrites: [{ original: "Helped run the school robotics club", improved: "Led weekly sessions for a club of [add detail] members and helped the team finish a competition build [add detail: result]" }],
-  checklist: CV_CHECKLIST.map((item, i) => ({ item, pass: i % 3 !== 0, note: "Example note." })),
+  indicators: anchorsForWritten("cv", { hasTailoring: tailoring }).map((a, k) => ({ id: a.id, status: k % 3 === 0 ? ("shown" as const) : k % 3 === 1 ? ("partly" as const) : ("not" as const), evidence: k % 3 === 2 ? "" : text.split(" ").slice(0, 4).join(" ") })),
 });

@@ -9,7 +9,7 @@ vi.mock("@/lib/server/usage", () => ({
 }));
 
 import { POST as cvRoute } from "@/app/api/cv/route";
-import { CV_CHECKLIST, cvSystem, cvUser, mockCv } from "@/lib/cv";
+import { cvSystem, cvUser, mockCv } from "@/lib/cv";
 import { redactForCv } from "@/lib/redact";
 
 const CV = [
@@ -65,7 +65,11 @@ describe("POST /api/cv", () => {
     }
     const body = await res.json();
     expect(body.removed).toBe(7);
-    expect(body.checklist).toHaveLength(CV_CHECKLIST.length);
+    // The score and checks come from verified indicators, with length decided by code, not from the model.
+    expect(body.indicators.map((i: { id: string }) => i.id)).toEqual(expect.arrayContaining(["cv-length", "cv-education", "cv-personal", "cv-tailored"]));
+    expect(body.indicators.find((i: { id: string }) => i.id === "cv-length").evidence).toMatch(/words$/);
+    expect(body.score).toBeGreaterThanOrEqual(0);
+    expect(body.score).toBeLessThanOrEqual(100);
   });
 
   it("stops when the free review allowance is used, without calling the model", async () => {
@@ -93,9 +97,10 @@ describe("POST /api/cv", () => {
 });
 
 describe("CV prompts", () => {
-  it("lists the fixed checklist and makes no applicant-tracking promises", () => {
+  it("asks the model to judge listed indicators with quoted evidence and makes no applicant-tracking promises", () => {
     const s = cvSystem();
-    for (const item of CV_CHECKLIST) expect(s).toContain(item);
+    expect(s).toMatch(/exact words from the work/);
+    expect(s).toContain('"indicators"');
     expect(s).toContain("Do not make claims about applicant tracking systems");
     expect(s).toContain("never promise or predict");
     expect(s).toContain("cannot be assessed");

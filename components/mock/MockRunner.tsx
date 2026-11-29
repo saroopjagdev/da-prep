@@ -11,6 +11,8 @@ import { providersForText } from "@/lib/games/providers";
 import { percent, traitProfile } from "@/lib/assess/score";
 import type { Test, TestResult } from "@/lib/assess/types";
 import type { MockProcess, MockStage } from "@/lib/mockprocess/types";
+import MarkedList from "@/components/MarkedList";
+import type { IndicatorResult } from "@/lib/marking";
 import type { MockScoreOutput } from "@/lib/mockprocess/score";
 import { useCollection } from "@/lib/store";
 import { recordFor } from "@/lib/progress";
@@ -372,7 +374,7 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
                   {r.score && (
                     <>
                       <p>
-                        Score: <strong>{Math.round(r.score.overall)} / 100</strong>
+                        <strong>{Math.round(r.score.overall)}%</strong> of the behaviours shown
                       </p>
                       <p>{r.score.summary}</p>
                       {r.score.strengths.length > 0 && (
@@ -392,9 +394,8 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
                             <li key={n} className="space-y-1 border-t border-line pt-2">
                               <p className="font-medium">{t.prompt.split("\n")[0].slice(0, 160)}</p>
                               <p className="whitespace-pre-line text-muted">{t.answer || "(no answer)"}</p>
-                              <p>
-                                <strong>{r.score!.turns[n]?.score ?? 0}/10.</strong> {r.score!.turns[n]?.feedback}
-                              </p>
+                              <p>{r.score!.turns[n]?.feedback}</p>
+                              {r.score!.turns[n]?.indicators && <MarkedList items={r.score!.turns[n].indicators as unknown as IndicatorResult[]} unit="points" />}
                               <p className="callout bg-brand-50">{r.score!.turns[n]?.betterAnswer}</p>
                             </li>
                           ))}

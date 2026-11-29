@@ -1,6 +1,8 @@
 import { askJson } from "@/lib/ai";
 import { cvInput, cvOutput, cvSystem, cvUser, mockCv } from "@/lib/cv";
 import { firmBriefing } from "@/lib/firms/context";
+import { markWritten } from "@/lib/review-anchors";
+import type { RawIndicator } from "@/lib/marking";
 import { redactForCv } from "@/lib/redact";
 import { guardAi } from "@/lib/server/guard";
 import { screenText } from "@/lib/server/safety";
@@ -27,16 +29,19 @@ export async function POST(req: Request) {
   const usage = await consumeReview(req);
   if (!usage.ok) return Response.json({ error: usage.error }, { status: usage.status });
 
+  const tailoring = Boolean(profile) || Boolean(advert?.text.trim());
   try {
     const out = await askJson({
       system: cvSystem({ hasProfile: Boolean(profile), hasAdvert: Boolean(advert?.text.trim()) }),
-      user: cvUser(cv.text, advert?.text, profile),
+      user: cvUser(cv.text, advert?.text, profile, tailoring),
       schema: cvOutput,
       tier: "smart",
       maxTokens: 7000,
-      mock: mockCv,
+      mock: () => mockCv(cv.text, tailoring),
     });
-    return Response.json({ ...out, removed: cv.removed + (advert?.removed ?? 0) });
+    // The score comes from the verified indicators, not from the model.
+    const marked = markWritten("cv", cv.text, out.indicators as RawIndicator[] | undefined, { hasTailoring: tailoring });
+    return Response.json({ ...out, ...marked, removed: cv.removed + (advert?.removed ?? 0) });
   } catch (e) {
     console.error(e);
     return Response.json({ error: "Could not review your CV." }, { status: 500 });

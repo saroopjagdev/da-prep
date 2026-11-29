@@ -194,7 +194,7 @@ function Player({ test }: { test: Test }) {
                 </p>
               )}
               <UnlockProgress className="mt-2" />
-              <p className="mt-2 text-muted">Pro gives unlimited practice tests, AI mock interviews marked out of 100, and every firm mock process.</p>
+              <p className="mt-2 text-muted">Pro gives unlimited practice tests, AI mock interviews marked against published behaviours, and every firm mock process.</p>
               <Link href="/pricing" className="btn btn-primary mt-3">
                 See Pro
               </Link>

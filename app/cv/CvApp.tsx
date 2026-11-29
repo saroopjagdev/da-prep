@@ -4,6 +4,8 @@ import SignInNotice from "@/components/SignInNotice";
 import RequireAccount from "@/components/RequireAccount";
 import { useState } from "react";
 import AreaTabs from "@/components/AreaTabs";
+import MarkedList from "@/components/MarkedList";
+import type { IndicatorResult } from "@/lib/marking";
 import FeedbackAsk from "@/components/FeedbackAsk";
 import FileTextPicker from "@/components/FileTextPicker";
 import { postJson } from "@/lib/api";
@@ -85,7 +87,7 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
       {result && (
         <div className="space-y-5 border-t border-line pt-4" aria-live="polite">
           <div>
-            <h2 className="text-xl font-semibold">Score: {result.score}/100</h2>
+            <h2 className="text-xl font-semibold">{result.score}% of the checks passed</h2>
             <p className="mt-1">{result.summary}</p>
             {result.removed > 0 && (
               <p className="mt-1 text-xs text-muted">
@@ -113,22 +115,12 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
             </section>
           </div>
 
-          <section className="card p-4">
-            <h3 className="font-semibold">Checklist</h3>
-            <ul className="mt-2 space-y-2 text-sm">
-              {result.checklist.map((c, i) => (
-                <li key={i} className="flex gap-2">
-                  <span aria-hidden="true" className={c.pass ? "text-mint-600" : "text-coral-600"}>
-                    {c.pass ? "✓" : "✗"}
-                  </span>
-                  <span>
-                    <span className="sr-only">{c.pass ? "Pass: " : "Needs work: "}</span>
-                    <strong>{c.item}.</strong> {c.note}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          {result.indicators && (
+            <section className="card space-y-3 p-4">
+              <h3 className="font-semibold">What your CV was checked against</h3>
+              <MarkedList items={result.indicators as unknown as IndicatorResult[]} unit="points" />
+            </section>
+          )}
 
           <section className="space-y-3">
             <h3 className="font-semibold">Section by section</h3>

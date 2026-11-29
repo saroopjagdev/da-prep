@@ -21,7 +21,9 @@ import { diag } from "@/lib/diag";
 import { VIDEO_PRESETS, getPreset, mmss, spoken } from "@/lib/hirevue";
 import { analyseDelivery } from "@/lib/delivery";
 import { FIRM_GROUPS, type FirmOption } from "@/lib/firms/groups";
-import { MAX_QUESTIONS, RUBRIC, STAGE_LABEL, STAGES, type ScoreResult, type Stage, type Turn } from "@/lib/interview";
+import { MAX_QUESTIONS, STAGE_LABEL, STAGES, type ScoreResult, type Stage, type Turn } from "@/lib/interview";
+import MarkedList from "@/components/MarkedList";
+import { bandFor, indicatorShare, type IndicatorResult } from "@/lib/interview-anchors";
 import { useSector } from "@/lib/prefs";
 import { SECTOR_BY_ID, SECTORS } from "@/lib/sectors";
 import { useCollection } from "@/lib/store";
@@ -758,7 +760,7 @@ function InterviewInner({
     return (
       <div className="mx-auto max-w-3xl space-y-6">
         <section className="card flex flex-col items-center gap-6 p-6 sm:flex-row">
-          <ScoreRing value={Math.round(result.overall)} size={140} label="out of 100" />
+          <ScoreRing value={Math.round(result.overall)} size={140} label="percent of behaviours shown" />
           <div className="space-y-2">
             <h1 className="page-title">Your result</h1>
             <p className="text-ink/80">{result.summary}</p>
@@ -782,33 +784,7 @@ function InterviewInner({
             </ul>
           </section>
         </div>
-        <section className="card animate-fade-up space-y-4 p-5">
-          <h2 className="font-bold">How you did on each skill</h2>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {RUBRIC.map(([key, label, what]) => {
-              const v = Math.round(result.rubric[key]);
-              return (
-                <li key={key} className="space-y-1 text-sm">
-                  <div className="flex justify-between font-semibold">
-                    <span>{label}</span>
-                    <span className="tabular-nums">{v}/5</span>
-                  </div>
-                  <div
-                    className="h-2 rounded-full bg-brand-50"
-                    role="meter"
-                    aria-label={label}
-                    aria-valuemin={0}
-                    aria-valuemax={5}
-                    aria-valuenow={v}
-                  >
-                    <div className="h-2 rounded-full bg-brand-500" style={{ width: `${(v / 5) * 100}%` }} />
-                  </div>
-                  <p className="text-xs text-muted">{what[0].toUpperCase() + what.slice(1)}</p>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
+        <p className="text-xs text-muted">Marked on what you said, not how you looked or sounded. This is practice, not a prediction of any employer&apos;s decision.</p>
         <section className="card animate-fade-up space-y-2 p-5">
           <h2 className="font-bold">Next 3 things to practise</h2>
           <ol className="list-decimal space-y-1 pl-5 text-sm">
@@ -830,7 +806,7 @@ function InterviewInner({
                   <span className="text-brand-600">Q{i + 1}.</span> {t.question}
                 </h3>
                 <span className="shrink-0 rounded-md bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700">
-                  {r.score}/10
+                  {r.indicators ? `${bandFor(indicatorShare(r.indicators as IndicatorResult[]))}` : `${r.score}/10`}
                 </span>
               </div>
               <p className="text-sm text-muted">
@@ -838,6 +814,7 @@ function InterviewInner({
               </p>
               {mode === "video" && spokenSecs[i] !== undefined && <DeliveryNote text={t.answer} seconds={spokenSecs[i]} limit={preset.answerSeconds} />}
               <p className="text-sm">{r.feedback}</p>
+              {r.indicators && <MarkedList items={r.indicators as IndicatorResult[]} unit="behaviours" />}
               <div className="flex flex-wrap gap-2 text-xs font-semibold">
                 {(["situation", "task", "action", "result"] as const).map((k) => (
                   <span
@@ -1174,7 +1151,7 @@ function DeliveryNote({ text, seconds, limit }: { text: string; seconds: number;
         </p>
       ))}
       <p className="mt-1 text-muted">
-        Worked out from your transcript. Transcription can leave out some ums and uhs, so the real count may be higher. Pauses and eye contact are not measured.
+        Worked out from your transcript. Transcription can leave out some ums and uhs, so the real count may be higher. Pauses and eye contact are not measured. This does not affect your marks, which are based on what you said. A person watching a recording may still notice pace and clarity.
       </p>
     </div>
   );

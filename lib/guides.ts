@@ -307,7 +307,7 @@ export const GUIDES: Guide[] = [
         ],
       },
     ],
-    cta: { href: "/interview", label: "Practise an interview", blurb: "Answer out loud or in text and get a mark out of 100 with a stronger version of each answer." },
+    cta: { href: "/interview", label: "Practise an interview", blurb: "Answer out loud or in text and see which published behaviours your answers showed, with your words quoted, and a stronger version of each answer." },
     related: ["video-interview-tips-hirevue", "how-to-answer-why-this-company", "assessment-centre-tips"],
     updated: "2026-11-20",
   },

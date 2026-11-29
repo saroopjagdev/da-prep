@@ -40,7 +40,7 @@ export default async function MockPage({ params }: { params: Promise<{ firm: str
   const preview: MockPreview = {
     stages: mock.stages.map((s) => ({
       name: s.name,
-      how: s.kind === "test" ? "Timed practice test" : s.kind === "qa" ? `${MODE[s.mode]}, marked out of 100` : "Read-through with tips",
+      how: s.kind === "test" ? "Timed practice test" : s.kind === "qa" ? `${MODE[s.mode]}, marked against published behaviours` : "Read-through with tips",
     })),
     sample: firstQa && firstQa.kind === "qa" && firstQa.prompts[0] ? { stage: firstQa.name, text: firstQa.prompts[0].text } : null,
   };

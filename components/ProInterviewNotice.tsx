@@ -49,7 +49,7 @@ export default function ProInterviewNotice({ kind = "interview" }: { kind?: "int
   return (
     <p role="note" className={`callout text-sm ${left > 0 ? "bg-brand-50" : "bg-sun-50"}`}>
       {left > 0
-        ? `You have ${left} free marked mock interview${left === 1 ? "" : "s"} left, with feedback out of 100. `
+        ? `You have ${left} free marked mock interview${left === 1 ? "" : "s"} left, with feedback against published behaviours. `
         : "You've used your free mock interviews. "}
       Pro gives unlimited mock interviews and every firm mock process.{" "}
       <Link href="/pricing" className="font-semibold underline">

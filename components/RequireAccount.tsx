@@ -10,7 +10,7 @@ import { BONUS_EXTRA, FREE_GAMES, FREE_INTERVIEWS, FREE_PRACTICE, FREE_REVIEWS }
 const PERKS = [
   `${FREE_PRACTICE} free practice test`,
   `${FREE_REVIEWS} free CV and statement review`,
-  `${FREE_INTERVIEWS} free AI mock interview, marked out of 100`,
+  `${FREE_INTERVIEWS} free AI mock interview, marked against published behaviours`,
   `${FREE_GAMES} free practice game round`,
   `${BONUS_EXTRA} more of each when you do any two of: use the tracker, take a mock interview, start a practice test`,
   "Your tracker, saved and synced across devices",

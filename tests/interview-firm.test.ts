@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { FIRMS } from "@/lib/firms";
 import { firmBriefing, firmOptions } from "@/lib/firms/context";
-import { RUBRIC, STAGES, STAGE_LABEL, THEMES, nextInput, nextQuestionSystem, nextQuestionUser, scoreInput, scoreSystem, scoreUser, themesFor } from "@/lib/interview";
+import { STAGES, STAGE_LABEL, THEMES, nextInput, nextQuestionSystem, nextQuestionUser, scoreInput, scoreSystem, scoreUser, themesFor } from "@/lib/interview";
 
 const turn = { question: "Why us?", answer: "Because..." };
 
@@ -49,9 +49,11 @@ describe("firm-aware interviews", () => {
     expect(scoreUser("", [turn], b)).toContain("UBS");
   });
 
-  it("asks the marker for every rubric area and three next steps", () => {
+  it("asks the marker to judge listed indicators with quoted evidence, ignoring delivery, and for three next steps", () => {
     const sys = scoreSystem();
-    for (const [k] of RUBRIC) expect(sys).toContain(`"${k}"`);
+    expect(sys).toMatch(/exact words from the work/);
+    expect(sys).toMatch(/never delivery/);
+    expect(sys).toContain('"indicators"');
     expect(sys).toMatch(/exactly 3/);
   });
 
