@@ -9,6 +9,9 @@ import Cards from "@/components/games/Cards";
 import { DigitSpan, Sequence } from "@/components/games/Spans";
 import { Flashback, Keypress, Stroop } from "@/components/games/Speed";
 import { DigitChallenge, GridChallenge, Numerosity } from "@/components/games/Cognitive";
+import { EMotions, Faces } from "@/components/games/Faces";
+import { Motion, Pathfinder, Puzzlepicture, Shapedance, Singularity } from "@/components/games/Puzzles";
+import { Balance, Order, TokenSearch } from "@/components/games/Reasoning";
 import Effort from "@/components/games/Effort";
 import { Arrows, Direction } from "@/components/games/Flanker";
 import Lengths from "@/components/games/Lengths";
@@ -43,6 +46,16 @@ const COMPONENTS: Record<string, GameComponent> = {
   numerosity: Numerosity,
   "digit-challenge": DigitChallenge,
   "grid-challenge": GridChallenge,
+  faces: Faces,
+  "e-motions": EMotions,
+  shapedance: Shapedance,
+  pathfinder: Pathfinder,
+  puzzlepicture: Puzzlepicture,
+  singularity: Singularity,
+  motion: Motion,
+  order: Order,
+  "token-search": TokenSearch,
+  balance: Balance,
 };
 
 type Phase = { name: "intro" } | { name: "play"; seed: number } | { name: "done"; result: GameResult };

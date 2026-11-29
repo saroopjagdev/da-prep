@@ -121,7 +121,9 @@ Built on branch `feat/game-accuracy`:
 - **Shared stage:** every game plays on one dark stage with progress, status line and keyboard hints; older games are recoloured to match.
 - **Corrected:** Balloon (39 balloons, three colours, 5p a pump), Towers (Tower of London, 5 coloured discs, target board, 8 puzzles by breadth-first search), Flashback (N-back rising 1 to 3), Stop (120-trial go/no-go, red press / green hold), Money Exchange split into 1 (trust, 10 rounds) and 2 (propose and respond, 10 rounds).
 - **Added:** Arrows (colour-ruled flanker), Direction (Arctic Shores-style flanker, Q/P), Tickets (task switching), Security (timed lock), Easy or Hard (EEfRT parameters), Lengths (reward learning), Numerosity (HireVue-style arithmetic), Digit challenge and Grid challenge (Aon-style).
-- **Not yet built:** Faces and E-motions (needs face stimuli), Pathfinder, Shapedance, Puzzlepicture, Singularity, Aon Motion, Order, Energy, Balance, Predict, Team Sales, Analysis, Token Search, Finger Tapping.
+- **Also added:** Faces (pymetrics, ten labels, half with a situation) and E-motions (HireVue, six basic emotions), both on drawn faces; Shapedance, Pathfinder, Puzzlepicture and Singularity (HireVue-style); Motion (Aon-style sliding blocks); Order, Token search and Balance (Arctic Shores-style).
+- **Deliberately not built:** Predict, Team Sales and Energy (Arctic Shores) and Disconumbers, Symbolspan, Colortracks and the Portrait and Chat games (HireVue). Prep sites give only a one-line summary of each, so any version would be invented. Analysis and Patterns (Arctic Shores) are timed multiple-choice tests that the site already covers with its reasoning tests. Finger Tapping is covered by Keypress.
+- **Faces are drawn, not photographs.** The real tests use photographs we cannot license, so close pairs (anger and determination, fear and surprise) are harder here, which is why the situation trials exist.
 
 ## Build plan, highest value first
 

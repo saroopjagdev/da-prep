@@ -158,7 +158,7 @@ describe("the catalog", () => {
     expect(gamesForText("Online assessment (SHL) Numerical reasoning, 18 questions")).toEqual([]);
     expect(gamesForText("Video interview, 3 questions")).toEqual([]);
     const shores = gamesForText("Online assessment (Arctic Shores) Game-style behavioural assessment").map((g) => g.id);
-    expect(shores).toEqual(["balloon", "direction", "tickets", "security", "sequence"]);
+    expect(shores).toEqual(["balloon", "direction", "tickets", "security", "sequence", "order"]);
     expect(gamesForText("Pymetrics games").map((g) => g.id)).toContain("cards");
     expect(gamesForText("Aon switchChallenge game").map((g) => g.id)).toContain("switch");
     expect(gamesForText("An interactive game or task-based assessment").length).toBeGreaterThan(0);
