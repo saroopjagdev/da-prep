@@ -32,6 +32,7 @@ export function pageMeta({ title, description, path }: { title: string; descript
 export const PUBLIC_PATHS = [
   "/",
   "/interview",
+  "/presentation",
   "/practice",
   "/tests",
   "/games",

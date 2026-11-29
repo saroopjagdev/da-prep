@@ -69,7 +69,7 @@ function ProgressInner() {
               {recent.map((s) => (
                 <li key={s.id} className="flex items-center gap-3 text-sm">
                   <span className="w-14 shrink-0 text-muted">{fmt(s.date)}</span>
-                  <ProgressBar value={s.overall} label={`Score ${s.overall} out of 100`} className="flex-1" />
+                  <ProgressBar value={s.overall} label={`${s.overall} percent of behaviours shown`} className="flex-1" />
                   <span className="w-10 text-right font-semibold">{s.overall}</span>
                 </li>
               ))}
@@ -115,7 +115,7 @@ function ProgressInner() {
                         </span>
                         <span className="block text-sm text-muted">{s.jobSnippet}…</span>
                       </span>
-                      <span className="rounded-md bg-brand-50 px-2.5 py-1 text-sm font-bold text-brand-700">{s.overall}/100</span>
+                      <span className="rounded-md bg-brand-50 px-2.5 py-1 text-sm font-bold text-brand-700">{s.overall}%</span>
                     </summary>
                     <div className="space-y-4 border-t border-line p-4 text-sm">
                       <p>{s.summary}</p>

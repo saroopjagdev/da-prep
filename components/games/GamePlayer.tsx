@@ -164,7 +164,7 @@ export default function GamePlayer({ game }: { game: Game }) {
         <section className="card space-y-2 border-brand-600 p-5" aria-label="Get marked feedback">
           <h2 className="font-semibold">Want feedback on how you answer, not just how you play?</h2>
           <p className="text-sm text-muted">
-            Games are one part of an application. Your first AI mock interview is free, marked out of 100 with what to fix.{usage?.plan === "pro" ? "" : " Pro gives unlimited mock interviews and every firm mock process."}
+            Games are one part of an application. Your first AI mock interview is free, marked against published behaviours with what to fix.{usage?.plan === "pro" ? "" : " Pro gives unlimited mock interviews and every firm mock process."}
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/interview" className="btn btn-primary">

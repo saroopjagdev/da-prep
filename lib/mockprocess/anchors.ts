@@ -19,11 +19,12 @@ const OWN = reported("own-part", "Says what you personally did, not only what th
 const RESULT = reported("result", "Gives a result, with a number or a clear measure where you can", MC);
 const SPECIFIC = reported("specific", "Is specific to a real example or to this employer, not general", IG);
 
-export type ExerciseKind = "case" | "presentation" | "group" | "inbox" | "general";
+export type ExerciseKind = "case" | "presentation" | "qanda" | "group" | "inbox" | "general";
 
 /** Which kind of exercise a stage is, from its name. */
 export function exerciseKind(stageName: string): ExerciseKind {
   const n = stageName.toLowerCase();
+  if (/assessor question|questions from/.test(n)) return "qanda";
   if (/presentation|present\b/.test(n)) return "presentation";
   if (/group|discussion/.test(n)) return "group";
   if (/in-?tray|e-?tray|inbox|email|written/.test(n)) return "inbox";
@@ -32,6 +33,11 @@ export function exerciseKind(stageName: string): ExerciseKind {
 }
 
 const EXERCISE: Record<Exclude<ExerciseKind, "general">, Indicator[]> = {
+  qanda: [
+    york("ex-direct", "Answers the question that was asked, directly", "ability to respond to questions"),
+    york("ex-justify", "Gives reasons for your choices", "how you justify your recommendations"),
+    reported("ex-honest", "Is honest about weak points and says what you would do about them", IG),
+  ],
   case: [
     york("ex-issues", "Identifies the key issues in the information given", "identifying key issues"),
     york("ex-analysis", "Uses the information to support each point, with logical reasoning", "analytical thinking"),

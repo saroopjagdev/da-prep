@@ -6,7 +6,8 @@
 
 import { getTest } from "@/lib/assess/tests";
 import type { FirmProfile, FirmStage } from "@/lib/firms/types";
-import { BAKERY_CASE, GYM_CASE, RECYCLING_CASE } from "./cases";
+import { GROUP_SCENARIO_IDS } from "@/lib/games/scenarios";
+import { ASSESSOR_QUESTIONS, BAKERY_CASE, GYM_CASE, PRESENTATION_BRIEFS, RECYCLING_CASE, WRITTEN_TASKS } from "./cases";
 import type { MockProcess, MockStage, QaPrompt } from "./types";
 
 const CASES = [BAKERY_CASE, GYM_CASE, RECYCLING_CASE];
@@ -33,6 +34,20 @@ export function classify(s: FirmStage): Kind {
   if (/assessment|test|scenario|skills|ability|psychometric|game|questionnaire|simulation|immersive|check|sift|task/.test(name)) return "tests";
   return "info";
 }
+
+/** Which exercises an assessment-centre stage says it contains, from the employer's own stage text. */
+export function exerciseParts(s: FirmStage) {
+  const t = `${s.name} ${s.format}`.toLowerCase();
+  return {
+    group: /group/.test(t),
+    presentation: /presentation|\bpresent\b/.test(t),
+    caseStudy: /case|analysis|analyse/.test(t),
+    written: /in-?tray|e-?tray|inbox|e-?mail|written/.test(t),
+    role: /role.?play/.test(t),
+  };
+}
+
+const hash = (text: string) => [...text].reduce((n, c) => n + c.charCodeAt(0), 0);
 
 const isGame = (t: string) => /game|arctic shores|neurosight|switch/i.test(t);
 
@@ -95,10 +110,10 @@ function promptsFor(f: FirmProfile, stage: FirmStage, kind: "video" | "interview
 
 const WORST: FirmProfile["stages"][number]["confidence"][] = ["official", "multiple-candidate-reports", "single-report", "inferred"];
 
-/** Builds a mock process from a profile, or null when it has too little to simulate (fewer than three stages or nothing interactive). */
+/** Builds a mock process from a profile, or null when it has too little to simulate (fewer than two stages or nothing interactive). */
 export function autoMock(f: FirmProfile): MockProcess | null {
   const ordered = [...f.stages].sort((a, b) => a.order - b.order);
-  if (ordered.length < 3) return null;
+  if (ordered.length < 2) return null;
   const stages: MockStage[] = [];
   let caseIdx = [...f.slug].reduce((n, c) => n + c.charCodeAt(0), 0) % CASES.length;
 
@@ -146,19 +161,82 @@ export function autoMock(f: FirmProfile): MockProcess | null {
       continue;
     }
     if (kind === "exercise") {
-      const c = CASES[caseIdx++ % CASES.length];
-      stages.push({
-        kind: "qa",
-        name: `${label}: case study`,
-        mode: "exercise",
-        stageOrder: s.order,
-        intro: `${s.format.slice(0, 300)}${s.format.length > 300 ? "..." : ""} Here you practise the written or spoken case-study part: read the case, prepare, then give your recommendation.`,
-        prepSeconds: 480,
-        answerSeconds: 300,
-        retakes: 0,
-        prompts: [{ text: c.brief, stimulus: c.stimulus }],
-        note: "Group exercises and in-person activities are not simulated. The case is an original one, not the firm's.",
-      });
+      const parts = exerciseParts(s);
+      const h = hash(`${f.slug}${s.order}`);
+      const original = "The task is an original one, not the employer's own.";
+      if (parts.group) {
+        stages.push({
+          kind: "group",
+          name: `${label}: group exercise`,
+          scenarioId: GROUP_SCENARIO_IDS[h % GROUP_SCENARIO_IDS.length],
+          stageOrder: s.order,
+          note: `${f.name} describes a group exercise at this stage. Played alone it is a scripted conversation that practises the same behaviours: working with others, listening, not dominating and agreeing priorities. ${original}`,
+        });
+      }
+      if (parts.role) {
+        stages.push({
+          kind: "group",
+          name: `${label}: role-play`,
+          scenarioId: "role-play-complaint",
+          stageOrder: s.order,
+          note: `${f.name} describes a role-play at this stage. This is a scripted customer role-play that practises the same behaviours. ${original}`,
+        });
+      }
+      if (parts.presentation) {
+        stages.push({
+          kind: "qa",
+          name: `${label}: presentation`,
+          mode: "exercise",
+          stageOrder: s.order,
+          intro: `${f.name} describes a presentation at this stage. Prepare, then give your presentation aloud or type it. The topic and length vary between employers, so these are typical settings: check your invitation.`,
+          prepSeconds: 600,
+          answerSeconds: 300,
+          retakes: 0,
+          prompts: [{ text: PRESENTATION_BRIEFS[h % PRESENTATION_BRIEFS.length] }],
+          note: original,
+        });
+        stages.push({
+          kind: "qa",
+          name: `${label}: questions from the assessors`,
+          mode: "exercise",
+          stageOrder: s.order,
+          intro: "Assessors usually ask questions after a presentation. Answer directly and give your reasons.",
+          prepSeconds: 0,
+          answerSeconds: 120,
+          retakes: 0,
+          prompts: [0, 1].map((k) => ({ text: ASSESSOR_QUESTIONS[(h + k) % ASSESSOR_QUESTIONS.length] })),
+        });
+      }
+      const nothingElse = !parts.group && !parts.presentation && !parts.written && !parts.role;
+      if (parts.caseStudy || nothingElse) {
+        const c = CASES[caseIdx++ % CASES.length];
+        stages.push({
+          kind: "qa",
+          name: `${label}: case study`,
+          mode: "exercise",
+          stageOrder: s.order,
+          intro: `${s.format.slice(0, 300)}${s.format.length > 300 ? "..." : ""} Here you practise the case-study part: read the case, prepare, then give your recommendation.`,
+          prepSeconds: 480,
+          answerSeconds: 300,
+          retakes: 0,
+          prompts: [{ text: c.brief, stimulus: c.stimulus }],
+          note: original,
+        });
+      }
+      if (parts.written) {
+        stages.push({
+          kind: "qa",
+          name: `${label}: written exercise`,
+          mode: "exercise",
+          stageOrder: s.order,
+          intro: `${f.name} describes a written or in-tray task at this stage. Write your answer as you would for a colleague or manager: clear, polite and to the point.`,
+          prepSeconds: 0,
+          answerSeconds: 600,
+          retakes: 0,
+          prompts: [{ text: WRITTEN_TASKS[h % WRITTEN_TASKS.length] }],
+          note: original,
+        });
+      }
       stages.push({
         kind: "qa",
         name: `${label}: interview`,
@@ -196,7 +274,7 @@ export function autoMock(f: FirmProfile): MockProcess | null {
     });
   }
 
-  if (!stages.some((s) => s.kind === "test" || s.kind === "qa")) return null;
+  if (!stages.some((s) => s.kind === "test" || s.kind === "qa" || s.kind === "group")) return null;
   const worst = WORST[Math.max(...ordered.map((s) => WORST.indexOf(s.confidence)))] ?? "inferred";
   const items = f.values.map(shortValue).filter((v) => v.length > 2 && v.length <= 60).slice(0, 6);
   return {

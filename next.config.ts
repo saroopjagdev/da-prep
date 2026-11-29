@@ -41,6 +41,9 @@ const nextConfig: NextConfig = {
       { source: "/finance", destination: "/sectors/finance", permanent: true },
       { source: "/finance/calendar", destination: "/sectors/finance/calendar", permanent: true },
       { source: "/finance/myths", destination: "/sectors/finance/myths", permanent: true },
+      // Two practice games were renamed to match the real tasks they follow. Keep their old addresses working.
+      { source: "/games/reaction", destination: "/games/stop", permanent: true },
+      { source: "/games/money", destination: "/games/money-exchange-1", permanent: true },
     ];
   },
   async headers() {

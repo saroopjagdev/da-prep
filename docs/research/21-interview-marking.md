@@ -66,3 +66,14 @@ Not found: any study on what separates scores for content versus delivery in vid
 | Preparation time and re-record presets | Research shows both raise ratings in recorded interviews (Basch 2021; Roulin et al. 2022); presets follow each employer's reported settings |
 
 Nothing in this file is shown on the site. Sources are kept here and in code comments for maintenance.
+
+## 6. Mock processes and presentation practice
+
+- Every employer mock is built from what the employer's own stage text says the assessment centre contains (`exerciseParts` in `lib/mockprocess/auto.ts`): a group exercise becomes a scripted group stage, a role-play a scripted role-play, a presentation a presentation plus assessor questions, an in-tray or written task a written exercise, a case study a case study. Of the 21 auto-built exercise stages, 13 name a group exercise, 9 a presentation, and others an in-tray task or role-play; all were previously built as the same generic case study.
+- Group and role-play stages are scripted conversations marked on four behaviours (collaboration, influence, listening, initiative). The criteria they test are the ones the University of York names for group exercises: team work, collaborating without dominating, communication (listening, expressing ideas, persuasion), problem solving, setting goals and priorities. The role-play practises the same behaviours with a customer.
+- Presentations are marked on a clear message, structure, time and responding to questions (York: communication, time management, thinking and delivering under pressure, responding to questions). Assessor questions are marked on answering directly, justifying choices and being honest about weak points.
+- Written exercises are marked on prioritising, organising, explaining rationale and written communication (York in-tray criteria).
+- Five hand-built mocks (Barclays, Lloyds, J.P. Morgan, Morgan Stanley, Amazon) previously said group exercises cannot be simulated alone; each now has a scripted group stage with a note that the employer's real task is not published or differs.
+- FCA now has a mock (two published stages, one of them an assessment centre). CIBC publishes one stage and the Civil Service Fast Track route is retired, so neither has a mock.
+- Presentation practice (`/presentation`) lets a user choose a brief, preparation time (5, 10 or 15 minutes) and presenting time (3, 5 or 7 minutes). Employers set their own, so these are typical settings and the page says to check the invitation.
+- The briefs, scenarios and written tasks are original: employers do not publish theirs.
