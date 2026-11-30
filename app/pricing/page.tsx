@@ -28,15 +28,15 @@ const pounds = (pence: number) => `£${(pence / 100).toFixed(2)}`;
 const FREE_POINTS = [
   "Your own tracker and deadline emails",
   `${FREE_PRACTICE} practice test, ${FREE_INTERVIEWS} marked mock interview, ${FREE_REVIEWS} CV review, ${FREE_GAMES} game round and ${FREE_STORIES} AI-drafted story`,
-  `${BONUS_EXTRA} more of each when you do any two of: apply through the tracker, take a mock interview, start a practice test`,
+  `${BONUS_EXTRA} more of each once you do any two of: apply through the tracker, take a mock interview, start a practice test`,
 ];
 const PRO_POINTS = ["Unlimited practice tests and games", "AI mock interviews and CV reviews, within fair use", "Every firm mock process, stage by stage"];
 const COMPARE: [string, string, string][] = [
   ["Tracker, deadline emails, employer guides", "Included", "Included"],
-  ["Practice tests", `${FREE_PRACTICE} (+${BONUS_EXTRA})`, "Unlimited"],
-  ["Mock interviews, marked against published behaviours", `${FREE_INTERVIEWS} (+${BONUS_EXTRA})`, "Up to 25 a day"],
-  ["CV and statement reviews, AI stories", `${FREE_REVIEWS} (+${BONUS_EXTRA})`, "Up to 40 a day"],
-  ["Practice games", `${FREE_GAMES} (+${BONUS_EXTRA})`, "Unlimited"],
+  ["Practice tests", `${FREE_PRACTICE} now, ${FREE_PRACTICE + BONUS_EXTRA} once unlocked`, "Unlimited"],
+  ["Mock interviews, marked against published behaviours", `${FREE_INTERVIEWS} now, ${FREE_INTERVIEWS + BONUS_EXTRA} once unlocked`, "Up to 25 a day"],
+  ["CV and statement reviews, AI stories", `${FREE_REVIEWS} now, ${FREE_REVIEWS + BONUS_EXTRA} once unlocked`, "Up to 40 a day"],
+  ["Practice games", `${FREE_GAMES} now, ${FREE_GAMES + BONUS_EXTRA} once unlocked`, "Unlimited"],
   ["Firm mock processes", "Not included", "Included"],
 ];
 
@@ -304,7 +304,9 @@ export default function Pricing() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-muted">(+{BONUS_EXTRA}) means that many more once you do any two of: apply through the tracker, take a mock interview, start a practice test.</p>
+        <p className="callout bg-brand-50 text-sm">
+          <strong>How to unlock the higher number:</strong> do any two of these: apply to an employer through the tracker, take a mock interview, start a practice test.
+        </p>
       </section>
 
       <section className="space-y-1" aria-labelledby="who">

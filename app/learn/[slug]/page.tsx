@@ -19,7 +19,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (!g) notFound();
   const related = g.related.map(guideBySlug).filter((x): x is NonNullable<typeof x> => Boolean(x));
   return (
-    <article className="mx-auto max-w-2xl space-y-8">
+    <article className="prose-level6 mx-auto max-w-2xl space-y-10">
       <JsonLd
         data={[
           breadcrumbLd([
@@ -42,14 +42,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       {g.sections.map((s) => (
         <section key={s.heading} className="space-y-3">
-          <h2 className="text-xl font-bold tracking-tight">{s.heading}</h2>
+          <h2 className="section-heading">{s.heading}</h2>
           {s.paragraphs?.map((p) => (
-            <p key={p} className="leading-relaxed text-ink/90">
+            <p key={p}>
               {p}
             </p>
           ))}
           {s.bullets && (
-            <ul className="list-disc space-y-2 pl-5 leading-relaxed text-ink/90">
+            <ul className="list-disc space-y-2 pl-5 marker:text-brand-600">
               {s.bullets.map((b) => (
                 <li key={b}>{b}</li>
               ))}
