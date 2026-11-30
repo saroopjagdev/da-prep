@@ -30,7 +30,9 @@ export default function InviteStrip({ placement, variant = "strip" }: { placemen
       <div className="space-y-1">
         <h2 className={big ? "section-title" : "card-title"}>{big ? "Applying with a friend? Bring them in" : "Know someone else applying?"}</h2>
         <p className={`text-muted ${big ? "" : "text-sm"}`}>
-          They get one more of every free try{paid ? `, and ${REFERRAL_PAID.friendPercentOff}% off their first month of Pro` : ""}. You get more too{paid ? `, plus a free month of Pro when they subscribe` : ""}.
+          {paid
+            ? `Their first month of Pro is ${REFERRAL_PAID.friendPercentOff}% off, and when they subscribe you get a month of Pro free.`
+            : "They get one more of every free try, and you get more too."}
         </p>
       </div>
       <div className="flex flex-wrap gap-2">

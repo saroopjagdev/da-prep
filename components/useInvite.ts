@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { postJson } from "@/lib/api";
 import { track } from "@/lib/funnel";
-import { INVITE_TEXT, inviteLink, type ReferralSummary } from "@/lib/referrals";
+import { inviteLink, inviteText, type ReferralSummary } from "@/lib/referrals";
 
 /** The signed-in person's invite link and numbers, with copy and share actions that count where they were used. */
 export function useInvite(placement: string) {
@@ -25,7 +25,8 @@ export function useInvite(placement: string) {
   }, [enabled, user]);
 
   const link = data && typeof window !== "undefined" ? inviteLink(window.location.origin, data.code) : "";
-  const whatsapp = link ? `https://wa.me/?text=${encodeURIComponent(`${INVITE_TEXT} ${link}`)}` : "";
+  const text = inviteText(Boolean(data?.paidOffer));
+  const whatsapp = link ? `https://wa.me/?text=${encodeURIComponent(`${text} ${link}`)}` : "";
   const canShare = typeof navigator !== "undefined" && "share" in navigator;
 
   async function copy() {
@@ -42,7 +43,7 @@ export function useInvite(placement: string) {
   async function share() {
     track("invite_share", { label: `${placement}:share` });
     try {
-      await navigator.share({ title: "Level6", text: INVITE_TEXT, url: link });
+      await navigator.share({ title: "Level6", text, url: link });
     } catch {
       /* they closed the share sheet */
     }
