@@ -206,6 +206,10 @@ Science & Technology Facilities Council|ep|Advanced Engineering Apprenticeship 2
 Siemens Healthineers|e|Technical Excellence Engineering Apprenticeship 2027
 WMG, University of Warwick|e|Applied Professional Engineering Degree Apprenticeship 2027
 Weightmans|bl|Solicitor Degree Apprenticeship
+Burges Salmon|l|Solicitor Apprenticeship 2027
+Mayer Brown|l|London Solicitor Apprenticeship 2027
+Herbert Smith Freehills Kramer|l|London Solicitor Apprenticeship 2027
+Mishcon de Reya|l|Solicitor Apprenticeship 2027
 Thales UK|ed|2027 Systems Engineering Apprentice; 2027 Machine Learning Apprentice (Level 6 AI Engineer)
 Stantec|ec|Degree Apprentice Civil Engineer (2027)
 Dalcour Maclaren|c|Chartered Surveyor Degree Apprenticeship (Rural; Real Estate)

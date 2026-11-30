@@ -2,6 +2,8 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import { getProvider } from "@/lib/games/providers";
 import { VERDICT_NOTE, type LiteEmployer } from "@/lib/lite-employers";
+import FollowBox from "@/components/FollowBox";
+import { alertKey } from "@/lib/alerts";
 import { STATUS_LABEL, opportunityRows } from "@/lib/opportunities";
 import { SECTOR_BY_ID } from "@/lib/sectors";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
@@ -49,6 +51,8 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
           Open {e.name}&apos;s page
         </a>
       </div>
+
+      {row && <FollowBox employerKey={alertKey(row)} name={e.name} path={`/employers/${e.slug}`} placement="lite" />}
 
       <details className={`callout text-sm ${e.verdict === "not-degree" || e.verdict === "unclear" ? "bg-sun-50" : "bg-brand-50"}`}>
         <summary className="cursor-pointer font-semibold">{verdict.label}</summary>
