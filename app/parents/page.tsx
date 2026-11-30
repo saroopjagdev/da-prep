@@ -37,14 +37,14 @@ export default function Parents() {
         <h2 id="free" className="section-title">What is free</h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
           <li>The list of employers, their guides and closing dates, with no account.</li>
-          <li>A free account (for ages 16 and over, no card): the application tracker with deadline emails, plus {FREE_PRACTICE} practice test, {FREE_REVIEWS} CV or statement review, {FREE_INTERVIEWS} AI mock interview and {FREE_GAMES} practice game round, with a little more once they have tried it properly.</li>
+          <li>A free account (16 and over, no card): the application tracker with deadline emails, plus {FREE_PRACTICE} practice test, {FREE_REVIEWS} CV or statement review, {FREE_INTERVIEWS} AI mock interview and {FREE_GAMES} practice game round. They get a little more once they have tried it properly.</li>
         </ul>
       </section>
 
       <section className="space-y-2" aria-labelledby="pro">
         <h2 id="pro" className="section-title">What Pro adds, and what it costs</h2>
         <p className="text-sm">
-          <strong>{PRO_PLAN.price}</strong>. {PRO_PLAN.summary} Pro gives unlimited practice tests and AI mock interviews (within fair-use limits), every firm&apos;s mock process stage by stage, and more CV and statement reviews.
+          <strong>{PRO_PLAN.price}</strong>. {PRO_PLAN.summary} Pro gives unlimited practice tests and AI mock interviews (up to a daily limit), every firm&apos;s mock process stage by stage, and more CV and statement reviews.
         </p>
       </section>
 

@@ -29,7 +29,7 @@ const PAT_CAPP = "https://www.practiceaptitudetests.com/testing-publishers/cappf
 const HEY_CR = "https://heycademy.com/en/cappfinity-critical-reasoning-test/";
 const GF_HSBC_SIM = "https://www.graduatesfirst.com/hsbc-job-simulation";
 const SIM_NOTES = [
-  "Reported format: a fictional working day delivered through emails, documents and data, mixing situational judgement, numerical and verbal tasks, and sometimes a typed email reply (prep-site reports of Cappfinity simulations at HSBC, Deloitte, KPMG and EY). Real versions also use videos and voicemails, which this replica does not.",
+  "Reported format: a fictional working day delivered through emails, documents and data. It mixes situational judgement, numerical and verbal tasks, and sometimes a typed email reply. This comes from prep-site reports of Cappfinity simulations at HSBC, Deloitte, KPMG and EY.",
   "Time-recorded here, and you cannot go back, as in a real day. Typed replies are not auto-marked: the results show a checklist and an example to compare against.",
 ];
 
@@ -251,7 +251,7 @@ export const TESTS: Test[] = [
     confidence: "multiple-candidate-reports",
     approximate: true,
     formatNotes: [
-      "Reported format: about 14 untimed workplace scenarios where you judge which responses are most and least effective (prep-site reports of NatWest's Work Scenarios assessment, run by SHL; NatWest's own page says about 20 to 25 minutes).",
+      "Reported format: about 14 untimed workplace scenarios where you judge which responses are most and least effective. This comes from prep-site reports of NatWest's Work Scenarios assessment, run by SHL. NatWest's own page says it takes about 20 to 25 minutes.",
       "Each attempt serves 14 of our 24 stretch scenarios. Every option is plausible and the key turns on a trade-off, as in the real assessment; the key follows published employer behaviours, not SHL's own (unpublished) scoring key.",
     ],
     sources: ["https://www.graduatesfirst.com/rbs-natwest-work-scenarios-assessment", "https://jobs.natwestgroup.com/pages/degree-apprenticeships"],
@@ -477,7 +477,7 @@ export const TESTS: Test[] = [
       section({
         id: "ccrit",
         title: "Critical reasoning",
-        instructions: "Each question says what to decide: which conclusion must be true, whether a conclusion follows beyond reasonable doubt, whether an argument is strong or weak, whether a statement is true, false or cannot be said, or whether an assumption is made. Your time is recorded.",
+        instructions: "Each question says what to decide, in one of five ways: which conclusion must be true; whether a conclusion follows beyond reasonable doubt; whether an argument is strong or weak; whether a statement is true, false or cannot be said; or whether an assumption is made. Your time is recorded.",
         items: CAPP_CRITICAL,
         stimuli: CAPP_CRITICAL_STIMULI,
         timing: { mode: "recorded" },

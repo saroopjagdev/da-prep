@@ -32,7 +32,7 @@ export const ibm: FirmProfile = {
   },
   timeline: {
     opens: "Varies by pathway and posting (see closing dates)",
-    closes: "Conflicting third-party adverts: 4 March 2026 (one advert); 27 May 2026 with a 14 September 2026 start (London Technology Level 6 advert on Uptree, which may close earlier); 17 August 2025 with a 6 October 2025 start (2025 intake, which listed Hursley, London, Manchester and Warwick)",
+    closes: "Not confirmed. Third-party adverts give different dates, such as 4 March 2026 and 27 May 2026 (which may close earlier), so check IBM's own page.",
     rolling: true,
     notes:
       "The 2026 advert says a full application form must be submitted within 48 hours of the initial quick application. Assessment centres ('exploration sessions') have historically run around February for some roles and are mandatory with fixed dates. Start date 7 Sept 2026.",

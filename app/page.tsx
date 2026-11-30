@@ -8,7 +8,7 @@ import StudentComments from "@/components/StudentComments";
 import { FIRMS } from "@/lib/firms";
 import { homeStats, openNow } from "@/lib/home";
 import { logoPath } from "@/lib/logos";
-import { BONUS_EXTRA, FREE_GAMES, FREE_INTERVIEWS, FREE_PRACTICE, FREE_REVIEWS, FREE_STORIES, PASS_PLAN, PRO_PLAN, passOffered } from "@/lib/plans";
+import { BONUS_EXTRA, FREE_PRACTICE, PASS_PLAN, PRO_PLAN, passOffered } from "@/lib/plans";
 
 // Rebuilt hourly so the "open now" row follows the dates (an opening date passing flips an employer to open).
 export const revalidate = 86400;
@@ -31,7 +31,7 @@ const ANSWERS = [
   ["Is a degree apprenticeship really a degree?", "Most lead to a full degree (BA, BSc or BEng) while you work and are paid. Some, such as NatWest's Level 6 route, give a degree-level qualification without a degree, so check each programme."],
   ["Do I pay tuition fees?", "No. Your employer and the government cover training costs, and you earn a salary."],
   ["When should I apply?", "Many large employers open in autumn and some close once they have enough applicants. Check each employer's page."],
-  ["Are these the real tests?", "No. They are original practice items in the same format and timing. We say where a detail is approximated."],
+  ["Are these the real tests?", "No. They are original practice items in the same format and timing. Each test says where it is not an exact copy."],
 ];
 
 function Feature({
@@ -283,12 +283,12 @@ export default function Home() {
             <div className="card space-y-2 border-brand-600 p-5">
               <h3 className="section-title">Free account</h3>
               <p className="text-sm text-muted">
-                Everything above, plus your own tracker, {FREE_PRACTICE} practice test, {FREE_INTERVIEWS} marked AI mock interview, {FREE_REVIEWS} CV and statement review, {FREE_GAMES} practice game round and {FREE_STORIES} AI-drafted story, with your scores kept for you, and {BONUS_EXTRA} more of each when you do any two of: apply through the tracker, take a mock interview, start a practice test. No card.
+                Everything above, plus your own tracker and saved scores. You get {FREE_PRACTICE} of each: practice test, marked AI mock interview, CV and statement review, game round and AI-drafted story. Do any two of these and you get {BONUS_EXTRA} more of each: apply through the tracker, take a mock interview, start a practice test. No card.
               </p>
             </div>
             <div className="card space-y-2 p-5">
               <h3 className="section-title">Pro: {PRO_PLAN.price}</h3>
-              <p className="text-sm text-muted">Unlimited practice tests and games, as many AI mock interviews as you need (fair use), every firm mock process, and much higher CV and statement review limits. Cancel any time.</p>
+              <p className="text-sm text-muted">Unlimited practice tests and games, as many AI mock interviews as you need, up to a daily limit, every firm mock process, and much higher CV and statement review limits. Cancel any time.</p>
               {passOffered() && (
                 <p className="text-sm font-medium">
                   Or {PASS_PLAN.price} once for the {PASS_PLAN.name}: Pro for {PASS_PLAN.lengthText}, no renewal.

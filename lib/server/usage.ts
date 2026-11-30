@@ -48,7 +48,7 @@ export const consumeInterview = (req: Request) =>
     FREE_PERIOD,
     FREE_INTERVIEWS,
     "Sign in to start an interview.",
-    `You've used your free mock interview${FREE_INTERVIEWS === 1 ? "" : "s"}. ${UNLOCK_HINT} Or upgrade to Pro for more mock interviews (fair-use limits apply).`,
+    `You've used your free mock interview${FREE_INTERVIEWS === 1 ? "" : "s"}. ${UNLOCK_HINT} Or upgrade to Pro for more mock interviews (daily limits apply).`,
   );
 
 /** Count one whole firm mock process against the caller's free allowance (none: mock processes are part of Pro). */
@@ -82,7 +82,7 @@ export const consumeReview = (req: Request) =>
     FREE_PERIOD,
     FREE_REVIEWS,
     "Sign in to get a review.",
-    `You've used your free review${FREE_REVIEWS === 1 ? "" : "s"}. ${UNLOCK_HINT} Or upgrade to Pro for more (fair-use limits apply).`,
+    `You've used your free review${FREE_REVIEWS === 1 ? "" : "s"}. ${UNLOCK_HINT} Or upgrade to Pro for more (daily limits apply).`,
   );
 
 /**
@@ -122,5 +122,5 @@ export const consumeStory = (req: Request) =>
     FREE_PERIOD,
     FREE_STORIES,
     "Sign in to build a story.",
-    `You've used your free story draft${FREE_STORIES === 1 ? "" : "s"}. ${UNLOCK_HINT} Or upgrade to Pro for more (fair-use limits apply).`,
+    `You've used your free story draft${FREE_STORIES === 1 ? "" : "s"}. ${UNLOCK_HINT} Or upgrade to Pro for more (daily limits apply).`,
   );

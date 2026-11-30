@@ -700,7 +700,7 @@ export const MOCKS: MockProcess[] = [
     confidence: "multiple-candidate-reports",
     framework: framework("bank-of-america", "Bank of America's values", 4),
     notes: [
-      "Based on candidate reports: an application with competency questions, a HireVue with 30 seconds to prepare and up to 3 minutes to answer, then an assessment centre with a competency interview and a technical or role interview.",
+      "Based on candidate reports. It starts with an application with competency questions, then a HireVue video interview (30 seconds to prepare, up to 3 minutes to answer), then an assessment centre with a competency interview and a technical or role interview.",
     ],
     stages: [
       APPLICATION(1, "An online application with your CV and competency questions. Recruiting is rolling and assessments start before the deadline.", [

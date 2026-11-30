@@ -93,7 +93,7 @@ export const PROVIDERS: Provider[] = [
     name: "Pymetrics (Harver)",
     summary: "A set of short games drawn from cognitive science, compared against a profile.",
     whatWeKnow: [
-      "University careers services and prep sites describe a set of short games: a balloon risk game, a card game, a tower planning game, digit span, keypresses, and a money exchange with a computer partner.",
+      "University careers services and prep sites describe a set of short games. They include a balloon risk game, a card game, a tower planning game, digit span, keypresses and a money exchange with a computer partner.",
       "Most are described as having no right or wrong answers: your pattern of choices is compared with a profile. Sources differ on the exact number of games and traits.",
       "Pymetrics is now part of Harver. Employers are reported to have used it in earlier cycles, and some candidates describe other providers' games as 'Pymetrics-style'.",
     ],

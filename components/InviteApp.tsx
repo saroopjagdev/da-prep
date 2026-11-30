@@ -93,7 +93,7 @@ export default function InviteApp({ paid = false }: { paid?: boolean }) {
           )}
           <li>Either way, your friend gets {REFERRAL.friendBonus} more of each free allowance straight away: a practice test, a mock interview, a review, a game round and a story draft.</li>
           <li>When they have used something, you get {REFERRAL.perFriend} more of each too, for up to {REFERRAL.maxFriends} friends.</li>
-          <li>It only counts for new accounts, with a confirmed email, and each account can be invited once. Pro members already have fair-use limits instead of free allowances.</li>
+          <li>It only counts for new accounts, with a confirmed email, and each account can be invited once. Pro members have daily limits instead of free allowances.</li>
         </ul>
       </section>
     </div>

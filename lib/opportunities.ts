@@ -40,8 +40,8 @@ export const WINDOWS: WindowEntry[] = [
   {
     slug: "airbus",
     opens: "2026-10-05",
-    closesLabel: "Digital, business, engineering, project management and procurement closed on 26 October; supply chain, customer service, facilities management and quality engineering are likely to close before 4 January 2027",
-    note: "The page says applications are open from October until February and may close without warning. Some individual roles have already closed, so check the date on each listing. Assessment centres are in March 2027.",
+    closesLabel: "Varies by role: some closed 26 Oct, the rest likely by 4 Jan 2027",
+    note: "The page says applications are open from October until February and may close without warning. Digital, business, engineering, project management and procurement closed on 26 October. Supply chain, customer service, facilities management and quality engineering are likely to close before 4 January 2027. Some individual roles have already closed, so check the date on each listing. Assessment centres are in March 2027.",
     confidence: "official",
     checked: "2026-11-30",
   },
@@ -73,7 +73,7 @@ export const WINDOWS: WindowEntry[] = [
   {
     slug: "deloitte",
     state: "not-announced",
-    closesLabel: "No dates given; Deloitte closes applications early when volume is high",
+    closesLabel: "No date given; closes early if it is busy",
     note: "Deloitte's early careers programmes page gives dates only for its school programmes: Explore Work reopens in early 2027, ASPIRE opens in March 2027, Career Shapers Inspiring Women opens 23 November 2026, Inspiring Black Talent in January 2027 and Inspiring Local Talent in March 2027. The Entry Level Apprenticeship Scheme and BrightStart Apprenticeship show no dates; roles are on its job search page.",
     confidence: "official",
     checked: "2026-11-30",
@@ -326,7 +326,7 @@ export const WINDOWS: WindowEntry[] = [
   {
     name: "Thales UK",
     source: "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057141",
-    closesLabel: "7 February 2027 to 17 February 2027, depending on the advert",
+    closesLabel: "7 to 17 February 2027, depending on the advert",
     state: "open",
     note: "Read from the employer's own degree-level adverts on Find an apprenticeship (the government's vacancy service), closing between 7 February 2027 and 17 February 2027. Other adverts from the same employer can have other dates, so confirm on the one you want.",
     confidence: "official",
@@ -462,7 +462,7 @@ export const WINDOWS: WindowEntry[] = [
     name: "Government Social Research",
     source: "https://www.gov.uk/guidance/government-social-research-degree-apprenticeship-programme",
     state: "not-announced",
-    opensLabel: "Usually January (the 2026 round opened on 13 January 2026)",
+    opensLabel: "Usually January (2026: 13 January)",
     note: "The page says applications usually open in January each year and start in September, and it showed the programme as closed for applications when we read it. It gives no 2027 date, so check the page and use its notify-me link.",
     confidence: "official",
     checked: "2026-11-20",
