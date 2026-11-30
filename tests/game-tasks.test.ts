@@ -165,14 +165,16 @@ describe("lock", () => {
     const dirs = new Set(Array.from({ length: 40 }, (_, i) => lockSpec(i, 0, 0).dir));
     expect(dirs.size).toBe(2);
   });
-  it("opens the lock when the shaded range covers the middle of the highlighted number", () => {
+  it("opens the lock when the shaded range touches any part of the highlighted number", () => {
+    // Number 0 on a ten-number dial spans 0 to 36 degrees; a 20-degree range centred on a covers a - 10 to a + 10.
     const s = { ...lockSpec(1, 0, 0), target: 0, segments: 10, width: 20 };
     expect(lockHit(18, s)).toBe(true);
-    expect(lockHit(26, s)).toBe(true);
-    expect(lockHit(29, s)).toBe(false);
+    expect(lockHit(45, s)).toBe(true);
+    expect(lockHit(-9, s)).toBe(true);
+    expect(lockHit(47, s)).toBe(false);
+    expect(lockHit(-11, s)).toBe(false);
     expect(lockHit(180, s)).toBe(false);
-    expect(lockHit(-5, s)).toBe(false);
-    expect(lockHit(10, { ...s, width: 60 })).toBe(true);
+    expect(lockHit(60, { ...s, width: 60 })).toBe(true);
   });
   it("measures how far a press landed from the middle of the highlighted number", () => {
     expect(lockError(18, 0, 10)).toBeCloseTo(0);
