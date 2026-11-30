@@ -17,6 +17,13 @@ export const REFERRAL = {
   codeLength: 8,
 } as const;
 
+/**
+ * The paid side, which turns on when a Stripe coupon is configured (STRIPE_REFERRAL_COUPON). The friend's first month of Pro is
+ * half price. The person who invited them gets a month of Pro when that friend pays: Pro time for a free account or a Season
+ * Pass, or a credit of one month's price for a monthly subscriber. Never cash. Paid rewards stop after maxRewards.
+ */
+export const REFERRAL_PAID = { friendPercentOff: 50, referrerDays: 30, maxRewards: 12 } as const;
+
 /** No 0, 1, I, L or O, so a code read aloud or from a screenshot is not misread. */
 export const CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
 
@@ -59,4 +66,8 @@ export type ReferralSummary = {
   referred: boolean;
   /** How many more of each allowance invites have added in total. */
   extra: number;
+  /** Whether friends who pay earn this person a month of Pro (the paid side is switched on). */
+  paidOffer: boolean;
+  /** Months of Pro this person has earned from friends who paid. */
+  monthsEarned: number;
 };

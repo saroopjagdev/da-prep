@@ -55,6 +55,7 @@ export const SERVER_EVENTS = [
   "webhook_failed", // a Stripe webhook could not be applied (label: why), so a payer may have stayed on Free
   "referral_joined", // a new account joined with a friend's invite code
   "referral_qualified", // that friend used something, so the inviter's reward counted
+  "referral_paid", // an invited friend paid for Pro and the inviter was rewarded (label: days, credit, capped)
 ] as const;
 
 export type ServerFunnelEvent = (typeof SERVER_EVENTS)[number];

@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { REFERRAL, cleanCode, codeFromBytes, referralExtra, type ReferralSummary } from "@/lib/referrals";
 import { countServer } from "@/lib/server/funnel";
+import { paidOfferOn } from "@/lib/server/referral-rewards";
 
 type Db = Pick<SupabaseClient, "from">;
 
@@ -44,7 +45,16 @@ export async function referralSummary(a: Db, uid: string): Promise<ReferralSumma
   const code = await codeFor(a, uid);
   if (!code) return null;
   const c = await counts(a, uid);
-  return { code, joined: c.joined, qualified: c.qualified, referred: c.referred, extra: referralExtra({ referred: c.referred, qualifiedFriends: c.qualified }) };
+  const { count: months } = await a.from("referrals").select("referred_id", { count: "exact", head: true }).eq("referrer_id", uid).in("reward", ["days", "credit"]);
+  return {
+    code,
+    joined: c.joined,
+    qualified: c.qualified,
+    referred: c.referred,
+    extra: referralExtra({ referred: c.referred, qualifiedFriends: c.qualified }),
+    paidOffer: paidOfferOn(),
+    monthsEarned: months ?? 0,
+  };
 }
 
 export type ClaimResult = { ok: true } | { ok: false; reason: "bad-code" | "unknown-code" | "own-code" | "not-new" | "already" | "error" };
