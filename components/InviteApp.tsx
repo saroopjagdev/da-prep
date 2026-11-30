@@ -7,9 +7,10 @@ import { track } from "@/lib/funnel";
 import { REFERRAL, REFERRAL_PAID } from "@/lib/referrals";
 
 /** The invite page: the person's link, ways to send it, and how many friends have joined. */
-export default function InviteApp() {
+export default function InviteApp({ paid = false }: { paid?: boolean }) {
   const inv = useInvite("page");
   const { data } = inv;
+  const paidOn = paid || Boolean(data?.paidOffer);
 
   useEffect(() => {
     track("invite_view", { label: "page", oncePerLoad: true });
@@ -19,7 +20,7 @@ export default function InviteApp() {
   if (!inv.user) {
     return (
       <div className="card space-y-3 p-5">
-        <p>Create a free account to get your own invite link. When a friend joins with it and uses something, you both get more free tries.</p>
+        <p>Create a free account to get your own invite link. {paidOn ? "When a friend joins and subscribes to Pro, you get a month of Pro free and they get their first month half price." : "When a friend joins with it and uses something, you both get more free tries."}</p>
         <Link href="/login?next=/invite" className="btn btn-primary">
           Create a free account
         </Link>
@@ -85,13 +86,13 @@ export default function InviteApp() {
           How it works
         </h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
-          <li>Your friend joins with your link and gets {REFERRAL.friendBonus} more of each free allowance straight away: a practice test, a mock interview, a review, a game round and a story draft.</li>
-          <li>When they have used something, you get {REFERRAL.perFriend} more of each too, for up to {REFERRAL.maxFriends} friends.</li>
-          {data?.paidOffer && (
+          {paidOn && (
             <li>
-              If your friend goes on to subscribe to Pro, their first month is {REFERRAL_PAID.friendPercentOff}% off, and you get a month of Pro free (up to {REFERRAL_PAID.maxRewards} months). Pro time, never cash. If a payment is refunded within {30} days, the free month is taken back.
+              <strong>The big one:</strong> if your friend subscribes to Pro, their first month is {REFERRAL_PAID.friendPercentOff}% off and you get a month of Pro free, up to {REFERRAL_PAID.maxRewards} months. Pro time, never cash. If a payment is refunded within {30} days, the free month is taken back.
             </li>
           )}
+          <li>Either way, your friend gets {REFERRAL.friendBonus} more of each free allowance straight away: a practice test, a mock interview, a review, a game round and a story draft.</li>
+          <li>When they have used something, you get {REFERRAL.perFriend} more of each too, for up to {REFERRAL.maxFriends} friends.</li>
           <li>It only counts for new accounts, with a confirmed email, and each account can be invited once. Pro members already have fair-use limits instead of free allowances.</li>
         </ul>
       </section>

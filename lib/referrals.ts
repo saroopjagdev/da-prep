@@ -53,8 +53,11 @@ export function referralExtra(s: { referred: boolean; qualifiedFriends: number }
 /** The link to share. Counted as the "share" source and "invite" campaign on the visit, so the funnel shows which invites work. */
 export const inviteLink = (origin: string, code: string) => `${origin}/?ref=${code}&utm_source=share&utm_campaign=invite`;
 
-/** The message that goes with the link when it is shared. */
-export const INVITE_TEXT = "I'm using Level6 to prepare for degree apprenticeship applications: a tracker of who is open, practice tests and mock interviews. Join with my link and we both get extra free tries:";
+/** The message that goes with the link when it is shared. The half-price month is the stronger line, so it leads when it is on. */
+export const inviteText = (paid: boolean) =>
+  paid
+    ? `I'm using Level6 to prepare for degree apprenticeship applications: a tracker of who is open, practice tests and mock interviews. Join with my link and your first month of Pro is half price:`
+    : "I'm using Level6 to prepare for degree apprenticeship applications: a tracker of who is open, practice tests and mock interviews. Join with my link and we both get extra free tries:";
 
 export type ReferralSummary = {
   code: string;
