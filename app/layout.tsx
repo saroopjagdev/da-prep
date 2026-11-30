@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import AuthProvider from "@/components/AuthProvider";
+import ReferralCapture from "@/components/ReferralCapture";
 import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Footer />
           <BottomNav />
           <VisitTracker />
+          <ReferralCapture />
         </AuthProvider>
         <Analytics />
       </body>

@@ -14,6 +14,9 @@ export default function Footer() {
           <Link href="/?pitch=1" className="text-sm text-white/85 underline underline-offset-4 hover:text-white">
             What is Level6?
           </Link>
+          <Link href="/invite" className="block text-sm text-white/85 underline underline-offset-4 hover:text-white">
+            Invite a friend
+          </Link>
         </div>
         {NAV_GROUPS.map((g) => (
           <nav key={g.label} aria-label={g.label}>

@@ -1,6 +1,7 @@
 import { BONUS_EXTRA, FREE_GAMES, FREE_INTERVIEWS, FREE_PERIOD, FREE_PRACTICE, FREE_REVIEWS, FREE_STORIES, bonusSteps, bonusUnlocked, withBonus } from "@/lib/plans";
 import { admin, userFromRequest } from "@/lib/server/auth";
 import { limitsEnforced } from "@/lib/server/guard";
+import { extraAllowance } from "@/lib/server/referrals";
 
 /**
  * What the signed-in person has left of the free allowances, for the dashboard. Read-only: it never counts a use.
@@ -18,14 +19,16 @@ export async function GET(req: Request) {
     a.from("usage").select("interviews, reviews, practice, games, stories, applied").eq("user_id", user.id).eq("period", FREE_PERIOD).maybeSingle(),
   ]);
   if (profile?.plan === "pro") return Response.json({ plan: "pro", enforced: true });
+  const invited = await extraAllowance(a, user.id);
   return Response.json({
     plan: "free",
     enforced: true,
-    interviews: { used: counts?.interviews ?? 0, limit: withBonus(FREE_INTERVIEWS, counts) },
-    reviews: { used: counts?.reviews ?? 0, limit: withBonus(FREE_REVIEWS, counts) },
-    practice: { used: counts?.practice ?? 0, limit: withBonus(FREE_PRACTICE, counts) },
-    games: { used: counts?.games ?? 0, limit: withBonus(FREE_GAMES, counts) },
-    stories: { used: counts?.stories ?? 0, limit: withBonus(FREE_STORIES, counts) },
+    interviews: { used: counts?.interviews ?? 0, limit: withBonus(FREE_INTERVIEWS, counts) + invited },
+    reviews: { used: counts?.reviews ?? 0, limit: withBonus(FREE_REVIEWS, counts) + invited },
+    practice: { used: counts?.practice ?? 0, limit: withBonus(FREE_PRACTICE, counts) + invited },
+    games: { used: counts?.games ?? 0, limit: withBonus(FREE_GAMES, counts) + invited },
+    stories: { used: counts?.stories ?? 0, limit: withBonus(FREE_STORIES, counts) + invited },
     bonus: { unlocked: bonusUnlocked(counts), extra: BONUS_EXTRA, steps: bonusSteps(counts) },
+    invited,
   });
 }

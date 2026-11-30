@@ -58,7 +58,7 @@ describe("POST /api/event", () => {
 
 describe("the list of steps", () => {
   it("is small and fixed", () => {
-    expect(FUNNEL_EVENTS).toHaveLength(32);
+    expect(FUNNEL_EVENTS).toHaveLength(34);
     expect(new Set(FUNNEL_EVENTS).size).toBe(FUNNEL_EVENTS.length);
     expect(isFunnelEvent("signed_in")).toBe(true);
     expect(isFunnelEvent("anything_else")).toBe(false);
@@ -152,5 +152,23 @@ describe("campaign label", () => {
     rpc.mockReset().mockResolvedValueOnce({ error: { message: "no function" } }).mockResolvedValueOnce({ error: null });
     expect((await post({ event: "visit_home", source: "tiktok", campaign: "x" })).status).toBe(204);
     expect(rpc.mock.calls[1][1]).toEqual({ p_day: expect.any(String), p_event: "visit_home", p_source: "tiktok" });
+  });
+});
+
+describe("in-app browsers", () => {
+  const TIKTOK = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 musical_ly_35.1.0 BytedanceWebview/d8a21c6";
+  const INSTA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Instagram 300.0.0.0";
+  const FB = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/440.0]";
+  const SAFARI = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Version/17.0 Mobile/15E148 Safari/604.1";
+  it("names the app when a visit has no referrer or utm", () => {
+    expect(sourceFrom("", "", "level6.uk", TIKTOK)).toBe("tiktok");
+    expect(sourceFrom("", "", "level6.uk", INSTA)).toBe("instagram");
+    expect(sourceFrom("", "", "level6.uk", FB)).toBe("facebook");
+    expect(sourceFrom("", "", "level6.uk", SAFARI)).toBe("direct");
+    expect(sourceFrom("", "", "level6.uk")).toBe("direct");
+  });
+  it("lets a utm_source or a real referrer win over the app guess", () => {
+    expect(sourceFrom("", "?utm_source=school", "level6.uk", TIKTOK)).toBe("school");
+    expect(sourceFrom("https://www.google.com/", "", "level6.uk", TIKTOK)).toBe("google");
   });
 });

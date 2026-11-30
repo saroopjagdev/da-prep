@@ -13,6 +13,8 @@ export type Usage = {
   games?: { used: number; limit: number };
   stories?: { used: number; limit: number };
   /** The engagement reward (limits above already include it once unlocked): the three steps and how far along they are. */
+  /** How many more of each allowance invited friends have added (already in the limits above). */
+  invited?: number;
   bonus?: { unlocked: boolean; extra: number; steps: { applied: boolean; interview: boolean; practice: boolean } };
 };
 

@@ -1,10 +1,11 @@
 import { admin, userFromRequest } from "@/lib/server/auth";
 import { BONUS_EXTRA, FREE_GAMES, FREE_INTERVIEWS, FREE_MOCK_PROCESSES, FREE_PERIOD, FREE_PRACTICE, FREE_REVIEWS, FREE_STORIES, withBonus } from "@/lib/plans";
 import { limitsEnforced } from "@/lib/server/guard";
+import { extraAllowance, markQualified } from "@/lib/server/referrals";
 
 export { FREE_INTERVIEWS, FREE_REVIEWS };
 
-const UNLOCK_HINT = `Do any two of these to unlock ${BONUS_EXTRA} more of each: apply to an employer through the tracker, take a mock interview, start a practice test.`;
+const UNLOCK_HINT = `Do any two of these to unlock ${BONUS_EXTRA} more of each: apply to an employer through the tracker, take a mock interview, start a practice test. Inviting a friend at /invite also adds more.`;
 
 type Result = { ok: true } | { ok: false; status: number; error: string };
 
@@ -27,7 +28,7 @@ async function consume(
   let limit = base;
   if (bonus) {
     const { data: counts } = await a.from("usage").select("interviews, practice, applied").eq("user_id", user.id).eq("period", period).maybeSingle();
-    limit = withBonus(base, counts);
+    limit = withBonus(base, counts) + (await extraAllowance(a, user.id));
   }
   const { data, error } = await a.rpc(rpc, { p_uid: user.id, p_period: period, p_limit: limit });
   if (error) {
@@ -35,6 +36,7 @@ async function consume(
     return { ok: false, status: 500, error: "Could not check your allowance." };
   }
   if (!data) return { ok: false, status: 402, error: used };
+  if (bonus) await markQualified(a, user.id);
   return { ok: true };
 }
 

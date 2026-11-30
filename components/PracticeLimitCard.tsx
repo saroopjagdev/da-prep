@@ -22,8 +22,8 @@ export default function PracticeLimitCard({ limit, noun = "practice test", body 
           See Pro
         </Link>
         <ParentShare label="Ask a parent or guardian" />
-        <Link href="/opportunities" className="btn btn-secondary">
-          See who is open
+        <Link href="/invite" className="btn btn-secondary" onClick={() => track("pro_offer_click", { label: "limit-card-invite" })}>
+          Invite a friend for more
         </Link>
       </div>
       <p className="text-xs text-muted">Pro is {PRO_PLAN.price}, and you can cancel any time.</p>
