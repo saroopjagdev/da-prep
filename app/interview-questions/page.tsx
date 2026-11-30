@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Disclosure from "@/components/Disclosure";
 import JsonLd from "@/components/JsonLd";
 import { allQuestions, questionsByType, topCompetencies } from "@/lib/question-hub";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
@@ -30,69 +31,45 @@ export default function InterviewQuestions() {
         ]}
       />
       <div className="space-y-3">
-        <h1 className="page-title">Degree apprenticeship interview questions reported by candidates</h1>
+        <h1 className="page-title">Interview questions candidates report</h1>
         <p className="lead">
-          {total} questions reported by candidates and prep sites across {firmsWithQuestions} employers, grouped by type. Each shows the employer, the stage, how many reports back it and where we read it. They are paraphrases, not any employer&apos;s own list,
-          and employers change their questions, so use them to see the kinds of question to prepare for.
+          {total} questions from {firmsWithQuestions} employers, by type. Use them to see what to prepare for, not as a guarantee of what you will be asked.
         </p>
+        <p className="text-sm text-muted">Most common themes: {competencies.map((c) => c.name.toLowerCase()).join(", ")}.</p>
       </div>
 
-      <section className="card space-y-2 p-4 text-sm" aria-labelledby="read">
-        <h2 id="read" className="font-semibold">
-          How to read this page
-        </h2>
-        <ul className="list-disc space-y-1 pl-5">
-          <li>&quot;Several reports&quot; means more than one candidate or site reported the question. &quot;One report&quot; means a single source, so treat it as less certain.</li>
-          <li>Many reports come from graduate or internship routes, because degree apprenticeship reports are rarer. The employer page says which route a question came from where it is known.</li>
-          <li>
-            The most common themes in these questions are {competencies.map((c) => `${c.name.toLowerCase()} (${c.count})`).join(", ")}.
-          </li>
-        </ul>
-      </section>
+      <div className="space-y-2">
+        {groups.map((g, i) => (
+          <Disclosure key={g.type} open={i === 0} title={`${g.label} (${g.items.length})`}>
+            <ul className="divide-y divide-line">
+              {g.items.map((q) => (
+                <li key={`${q.slug}-${q.question}`} className="py-2.5 first:pt-0 last:pb-0">
+                  <p>{q.question}</p>
+                  <p className="mt-0.5 text-xs text-muted">
+                    <Link href={`/employers/${q.slug}`} className="font-semibold underline">
+                      {q.firm}
+                    </Link>
+                    {" · "}
+                    {q.stage}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Disclosure>
+        ))}
+      </div>
 
-      {groups.map((g) => (
-        <section key={g.type} className="space-y-3" aria-labelledby={`t-${g.type}`}>
-          <h2 id={`t-${g.type}`} className="text-lg font-semibold">
-            {g.label} ({g.items.length})
-          </h2>
-          <ul className="space-y-3">
-            {g.items.map((q) => (
-              <li key={`${q.slug}-${q.question}`} className="card p-3 text-sm">
-                <p>{q.question}</p>
-                <p className="mt-1 text-xs text-muted">
-                  <Link href={`/employers/${q.slug}`} className="font-semibold underline">
-                    {q.firm}
-                  </Link>
-                  {" · "}
-                  {q.stage}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-
-      <section className="card space-y-2 p-5" aria-labelledby="practise">
-        <h2 id="practise" className="text-lg font-semibold">
-          Practise answering them
-        </h2>
-        <p className="text-sm text-muted">
-          Read our guides to interview questions and video interviews, then practise out loud with a timed mock interview.
-        </p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/learn/degree-apprenticeship-interview-questions" className="btn btn-secondary">
-            Interview questions guide
-          </Link>
-          <Link href="/learn/video-interview-tips-hirevue" className="btn btn-secondary">
-            Video interview tips
-          </Link>
-          <Link href="/interview" className="btn btn-primary">
-            Practise a mock interview
-          </Link>
-        </div>
-      </section>
-
-      <p className="text-xs text-muted">Independent guidance from Level6, not affiliated with any employer named. Questions are reported, not confirmed by the employers.</p>
+      <div className="flex flex-wrap gap-3">
+        <Link href="/interview" className="btn btn-primary">
+          Practise a mock interview
+        </Link>
+        <Link href="/learn/degree-apprenticeship-interview-questions" className="btn btn-secondary">
+          Interview questions guide
+        </Link>
+        <Link href="/learn/video-interview-tips-hirevue" className="btn btn-secondary">
+          Video interview tips
+        </Link>
+      </div>
     </div>
   );
 }

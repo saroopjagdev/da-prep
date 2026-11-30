@@ -3,7 +3,7 @@ import AccountNote from "@/components/AccountNote";
 import AreaTabs from "@/components/AreaTabs";
 import JsonLd from "@/components/JsonLd";
 import GameCard from "@/components/games/GameCard";
-import { GAME_DISCLAIMER, GAMES, getGame } from "@/lib/games/catalog";
+import { GAME_DISCLAIMER, GAMES } from "@/lib/games/catalog";
 import { firmsForProvider } from "@/lib/games/firms";
 import { PROVIDERS } from "@/lib/games/providers";
 import { breadcrumbLd } from "@/lib/seo";
@@ -16,7 +16,6 @@ export const metadata = pageMeta({
   path: "/games",
 });
 
-const SHOWN_FIRMS = 8;
 
 export default function Games() {
   return (
@@ -25,9 +24,7 @@ export default function Games() {
       <AreaTabs area="tests" current="/games" />
       <div className="max-w-2xl space-y-2">
         <h1 className="page-title">Practice games</h1>
-        <p className="lead">
-          Many employers now start with short games instead of (or as well as) reasoning tests. Pick the test provider your employer uses, see who else uses it, and practise the same kinds of task. Most have no right answers: employers look at how you play.
-        </p>
+        <p className="lead">Many employers now start with short games. Pick the provider your employer uses, or any game.</p>
       </div>
       <AccountNote>Playing a game needs a free account, which also gives you the tracker, deadline emails and your first practice test.</AccountNote>
 
@@ -39,32 +36,19 @@ export default function Games() {
           {PROVIDERS.map((p) => {
             const firms = firmsForProvider(p.id);
             return (
-              <li key={p.id} className="card flex flex-col gap-2 p-5">
-                <h3 className="text-base font-bold">{p.name}</h3>
-                <p className="text-sm text-muted">{p.summary}</p>
-                <p className="text-sm">
-                  <span className="font-medium">Employers:</span>{" "}
-                  {firms.length ? (
-                    <>
-                      {firms.slice(0, SHOWN_FIRMS).map((f, i) => (
-                        <span key={f.slug}>
-                          {i > 0 && ", "}
-                          <Link href={`/employers/${f.slug}`} className="underline">
-                            {f.name}
-                          </Link>
-                        </span>
-                      ))}
-                      {firms.length > SHOWN_FIRMS && ` and ${firms.length - SHOWN_FIRMS} more`}
-                    </>
-                  ) : (
-                    <span className="text-muted">none of our guides name it yet</span>
-                  )}
-                </p>
-                <p className="text-sm">
-                  <span className="font-medium">Games:</span> {p.gameIds.map((id) => getGame(id)?.name).filter(Boolean).join(", ")}
-                </p>
-                <div className="mt-auto pt-2">
-                  <Link href={`/games/provider/${p.id}`} className="btn btn-primary">
+              <li key={p.id} className="card card-hover flex flex-col gap-3 p-5">
+                <div className="space-y-1">
+                  <h3 className="text-base font-bold">{p.name}</h3>
+                  <p className="text-sm text-muted">{p.summary}</p>
+                </div>
+                {firms.length > 0 && (
+                  <p className="text-xs text-muted">
+                    Used by {firms.slice(0, 4).map((f) => f.name).join(", ")}
+                    {firms.length > 4 && ` and ${firms.length - 4} more`}
+                  </p>
+                )}
+                <div className="mt-auto">
+                  <Link href={`/games/provider/${p.id}`} className="btn btn-primary !py-2">
                     Open {p.name}
                   </Link>
                 </div>
@@ -78,7 +62,7 @@ export default function Games() {
         <h2 id="all" className="text-lg font-semibold">
           Or pick any game
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {GAMES.map((g) => (
             <GameCard key={g.id} game={g} />
           ))}

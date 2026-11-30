@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import AccountNote from "@/components/AccountNote";
+import Disclosure from "@/components/Disclosure";
 import JsonLd from "@/components/JsonLd";
 import GameCard from "@/components/games/GameCard";
-import { GAME_DISCLAIMER, getGame } from "@/lib/games/catalog";
+import { getGame } from "@/lib/games/catalog";
 import { firmsForProvider } from "@/lib/games/firms";
 import { GENERAL_ID, PREPARE_GENERAL, PROVIDERS, getProvider } from "@/lib/games/providers";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
@@ -47,93 +47,68 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
         <p className="lead">{p.summary}</p>
       </div>
 
-      <section className="space-y-2" aria-labelledby="know">
-        <h2 id="know" className="text-lg font-semibold">
-          What is known about it
-        </h2>
-        <ul className="list-disc space-y-1 pl-5 text-sm">
-          {p.whatWeKnow.map((w) => (
-            <li key={w}>{w}</li>
-          ))}
-        </ul>
-        {p.caution && <p className="callout bg-sun-50 text-sm">{p.caution}</p>}
-        <p className="text-xs text-muted">Not announced by employers. Check your own invitation for what you will actually face.</p>
-      </section>
-
-      {p.faqs && p.faqs.length > 0 && (
-        <section className="space-y-3" aria-labelledby="faqs">
-          <h2 id="faqs" className="text-lg font-semibold">
-            Questions people ask about {p.name}
-          </h2>
-          <dl className="space-y-3 text-sm">
-            {p.faqs.map((f) => (
-              <div key={f.q} className="card p-4">
-                <dt className="font-semibold">{f.q}</dt>
-                <dd className="mt-1 text-muted">{f.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      <section className="space-y-2" aria-labelledby="firms">
-        <h2 id="firms" className="text-lg font-semibold">
-          Employers whose guide mentions it ({firms.length})
-        </h2>
-        <p className="text-sm text-muted">Each line is what that employer&apos;s guide says about the stage. Check it for whether the provider is confirmed or only reported.</p>
-        {firms.length ? (
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {firms.map((f) => (
-              <li key={f.slug} className="card p-3 text-sm">
-                <Link href={`/employers/${f.slug}`} className="font-semibold underline">
-                  {f.name}
-                </Link>
-                <p className="mt-1 text-muted">
-                  {f.stage}: {f.excerpt}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm text-muted">None of our employer guides name this provider at the moment.</p>
-        )}
-      </section>
-
       <section className="space-y-3" aria-labelledby="games">
         <h2 id="games" className="text-lg font-semibold">
           Choose a game
         </h2>
-        <AccountNote>Playing a game needs a free account, which also gives you the tracker, deadline emails and your first practice test.</AccountNote>
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {games.map((g) => (
             <GameCard key={g.id} game={g} />
           ))}
         </ul>
       </section>
-      <section className="space-y-2" aria-labelledby="prep">
-        <h2 id="prep" className="text-lg font-semibold">
-          How to prepare for any game-based assessment
+
+      <section className="space-y-3" aria-labelledby="know">
+        <h2 id="know" className="text-lg font-semibold">
+          What to expect
         </h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
-          {PREPARE_GENERAL.map((t) => (
-            <li key={t}>{t}</li>
+          {p.whatWeKnow.slice(0, 3).map((w) => (
+            <li key={w}>{w}</li>
           ))}
         </ul>
-        <p className="text-sm">
-          Verbal or numerical reasoning tests instead?{" "}
-          <Link href="/learn/numerical-verbal-reasoning-tests" className="underline">
-            How to prepare for reasoning tests
-          </Link>{" "}
-          or{" "}
-          <Link href="/tests" className="underline">
-            practise a full test
-          </Link>
-          . Applying soon? See{" "}
-          <Link href="/deadlines" className="underline">
-            who is open now
-          </Link>
-          .
-        </p>
+        {p.whatWeKnow.length > 3 && (
+          <Disclosure title={`More about ${p.name} (${p.whatWeKnow.length - 3})`}>
+            <ul className="list-disc space-y-1 pl-5">
+              {p.whatWeKnow.slice(3).map((w) => (
+                <li key={w}>{w}</li>
+              ))}
+            </ul>
+          </Disclosure>
+        )}
+        {p.caution && <p className="callout bg-sun-50 text-sm">{p.caution}</p>}
+      </section>
+
+      {firms.length > 0 && (
+        <section className="space-y-3" aria-labelledby="firms">
+          <h2 id="firms" className="text-lg font-semibold">
+            Employers that mention it
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {firms.map((f) => (
+              <li key={f.slug}>
+                <Link href={`/employers/${f.slug}`} className="chip">
+                  {f.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="space-y-2" aria-label="More">
+        {p.faqs?.map((f) => (
+          <Disclosure key={f.q} title={f.q}>
+            <p className="text-muted">{f.a}</p>
+          </Disclosure>
+        ))}
+        <Disclosure title="How to prepare for any game-based assessment">
+          <ul className="list-disc space-y-1 pl-5">
+            {PREPARE_GENERAL.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </Disclosure>
       </section>
 
       <section className="space-y-2" aria-labelledby="others">
@@ -150,7 +125,6 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
           ))}
         </ul>
       </section>
-      <p className="text-xs text-muted">{GAME_DISCLAIMER}</p>
     </div>
   );
 }

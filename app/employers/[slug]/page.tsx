@@ -8,6 +8,7 @@ import { providersForText } from "@/lib/games/providers";
 import JsonLd from "@/components/JsonLd";
 import LiteEmployerPage, { liteDescription, liteTitle } from "@/components/LiteEmployerPage";
 import { LITE_EMPLOYERS, liteBySlug } from "@/lib/lite-employers";
+import Disclosure from "@/components/Disclosure";
 import ShareButton from "@/components/ShareButton";
 import { logoPath } from "@/lib/logos";
 import { opportunityRows } from "@/lib/opportunities";
@@ -72,21 +73,6 @@ function statusOf(slug: string): { label: string; tone: "open" | "soon" | "close
 }
 
 const TONE = { open: "bg-mint-50 text-mint-600", soon: "bg-sun-50 text-sun-700", closed: "bg-soft text-muted" } as const;
-
-/** A collapsed block: a short summary line you can scan, with the full text one click away. */
-function More({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <details className="group rounded-lg border border-line bg-white">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold">
-        {title}
-        <span aria-hidden="true" className="text-muted transition-transform group-open:rotate-180">
-          ⌄
-        </span>
-      </summary>
-      <div className="space-y-2 border-t border-line px-4 py-3 text-sm">{children}</div>
-    </details>
-  );
-}
 
 export default async function FirmPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -268,15 +254,15 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
 
       <section aria-label="More detail" className="space-y-2">
         {doList.length > 0 && (
-          <More title="What you would actually do">
+          <Disclosure title="What you would actually do">
             <ul className="list-disc space-y-1 pl-5">
               {doList.map((d) => (
                 <li key={d}>{d}</li>
               ))}
             </ul>
-          </More>
+          </Disclosure>
         )}
-        <More title={`Programmes and entry (${firm.programmes.length})`}>
+        <Disclosure title={`Programmes and entry (${firm.programmes.length})`}>
           <ul className="list-disc space-y-1 pl-5">
             {firm.programmes.map((p) => (
               <li key={p.name}>
@@ -286,9 +272,9 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
             ))}
           </ul>
           <p>{[firm.entry.ucas, firm.entry.predictedGrades, firm.entry.other].filter(Boolean).join(" · ") || "Entry requirements not confirmed."}</p>
-        </More>
+        </Disclosure>
         {firm.oa && (oaTests.length > 0 || firm.oa.styleNotes) && (
-          <More title={`Online assessment: ${firm.oa.provider.split(/[;(]/)[0].trim().slice(0, 40)}`}>
+          <Disclosure title={`Online assessment: ${firm.oa.provider.split(/[;(]/)[0].trim().slice(0, 40)}`}>
             <ul className="list-disc space-y-1 pl-5">
               {oaTests.map((t) => (
                 <li key={t.name}>
@@ -300,24 +286,24 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
               ))}
             </ul>
             {firm.oa.styleNotes && <p className="text-muted">{firm.oa.styleNotes}</p>}
-          </More>
+          </Disclosure>
         )}
         {sourced.map(({ label, v }) => (
-          <More key={label} title={label}>
+          <Disclosure key={label} title={label}>
             <p>{v.text}</p>
-          </More>
+          </Disclosure>
         ))}
         {firm.whyThisFirm && firm.whyThisFirm.length > 0 && (
-          <More title="Talking points for “why us?”">
+          <Disclosure title="Talking points for “why us?”">
             <ul className="list-disc space-y-1 pl-5">
               {firm.whyThisFirm.map((w) => (
                 <li key={w.text}>{w.text}</li>
               ))}
             </ul>
-          </More>
+          </Disclosure>
         )}
         {questions.length > 0 && (
-          <More title={`Questions candidates report (${questions.length})`}>
+          <Disclosure title={`Questions candidates report (${questions.length})`}>
             <ul className="space-y-2">
               {questions.map((q) => (
                 <li key={q.question}>
@@ -325,16 +311,16 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
                 </li>
               ))}
             </ul>
-          </More>
+          </Disclosure>
         )}
         {advice.length > 0 && (
-          <More title="Advice for this employer">
+          <Disclosure title="Advice for this employer">
             <ul className="list-disc space-y-1 pl-5">
               {advice.map((a) => (
                 <li key={a}>{a}</li>
               ))}
             </ul>
-          </More>
+          </Disclosure>
         )}
       </section>
 

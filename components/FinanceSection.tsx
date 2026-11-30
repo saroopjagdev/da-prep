@@ -1,31 +1,22 @@
 import Link from "next/link";
 import { FIRMS } from "@/lib/firms";
 import { isFinanceFirm } from "@/lib/firms/context";
-import { getMock } from "@/lib/mockprocess/definitions";
 
 const LINKS = [
-  { href: "/sectors/finance/calendar", title: "Finance season calendar", body: "When banks, accountancy firms and regulators opened and closed, month by month." },
-  { href: "/sectors/finance/myths", title: "Myths, checked", body: "Grades, fees, pay, degrees, deadlines and AI: what's actually true." },
-  { href: "/employers", title: "Bank mock processes", body: "Goldman Sachs, J.P. Morgan, Morgan Stanley, Bank of America and HSBC, stage by stage." },
-  { href: "/interview", title: "Finance interview practice", body: "Pick a bank and programme, then practise commercial awareness, technical and ethics questions." },
+  { href: "/sectors/finance/calendar", title: "Finance season calendar", body: "When banks and accountancy firms opened and closed." },
+  { href: "/sectors/finance/myths", title: "Myths, checked", body: "Grades, fees, pay, degrees and AI: what is true." },
+  { href: "/employers", title: "Bank mock processes", body: "Goldman Sachs, J.P. Morgan, Morgan Stanley and more, stage by stage." },
+  { href: "/interview", title: "Finance interview practice", body: "Commercial awareness, technical and ethics questions." },
 ];
 
 export default function FinanceSection() {
   const banks = FIRMS.filter(isFinanceFirm);
   const accountancy = FIRMS.filter((f) => /professional services/i.test(f.sector));
-  const row = (f: (typeof FIRMS)[number]) => (
-    <li key={f.slug} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line py-2 last:border-0">
-      <span>
-        <Link href={`/employers/${f.slug}`} className="font-semibold underline">
-          {f.name}
-        </Link>
-        <span className="block text-sm text-muted">{f.programmes.map((p) => p.name.split("(")[0].trim()).slice(0, 3).join(" · ")}</span>
-      </span>
-      {getMock(f.slug) && (
-        <Link href={`/mock/${f.slug}`} className="chip text-xs">
-          Mock process
-        </Link>
-      )}
+  const chip = (f: (typeof FIRMS)[number]) => (
+    <li key={f.slug}>
+      <Link href={`/employers/${f.slug}`} className="chip">
+        {f.name}
+      </Link>
     </li>
   );
   return (
@@ -45,16 +36,13 @@ export default function FinanceSection() {
         </ul>
 
         <section className="space-y-2">
-          <h2 className="text-xl font-semibold">Banks, insurers and regulators with researched guides</h2>
-          <p className="text-sm text-muted">
-            Each guide covers the process stage by stage, dates, entry grades and what we couldn&apos;t verify.
-          </p>
-          <ul className="card px-4">{banks.map(row)}</ul>
+          <h3 className="font-semibold">Banks, insurers and regulators</h3>
+          <ul className="flex flex-wrap gap-2">{banks.map(chip)}</ul>
         </section>
 
         <section className="space-y-2">
-          <h2 className="text-xl font-semibold">Accountancy and professional services</h2>
-          <ul className="card px-4">{accountancy.map(row)}</ul>
+          <h3 className="font-semibold">Accountancy and professional services</h3>
+          <ul className="flex flex-wrap gap-2">{accountancy.map(chip)}</ul>
         </section>
 
     </section>
