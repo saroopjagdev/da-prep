@@ -4,7 +4,7 @@ vi.mock("@/lib/server/funnel", () => ({ countServer: vi.fn(async () => {}) }));
 
 import { PRO_PLAN } from "@/lib/plans";
 import { REFERRAL_PAID } from "@/lib/referrals";
-import { friendCoupon, rewardReferrer } from "@/lib/server/referral-rewards";
+import { LIVE_REFERRAL_COUPON, friendCoupon, paidOfferOn, referralCoupon, rewardReferrer } from "@/lib/server/referral-rewards";
 import { countServer } from "@/lib/server/funnel";
 
 type Op = [string, unknown[]];
@@ -50,7 +50,27 @@ function scenario(opts: { row?: unknown; rewarded?: number; claimed?: boolean; p
 
 afterEach(() => {
   delete process.env.STRIPE_REFERRAL_COUPON;
+  vi.unstubAllEnvs();
   vi.mocked(countServer).mockClear();
+});
+
+describe("which coupon is used", () => {
+  it("is off for test keys and local development", () => {
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_abc");
+    expect(referralCoupon()).toBeNull();
+    expect(paidOfferOn()).toBe(false);
+    vi.stubEnv("STRIPE_SECRET_KEY", "");
+    expect(referralCoupon()).toBeNull();
+  });
+  it("uses the live coupon on a live key, and an override wins, and \"off\" switches it off", () => {
+    vi.stubEnv("STRIPE_SECRET_KEY", "sk_live_abc");
+    expect(referralCoupon()).toBe(LIVE_REFERRAL_COUPON);
+    expect(paidOfferOn()).toBe(true);
+    vi.stubEnv("STRIPE_REFERRAL_COUPON", "other");
+    expect(referralCoupon()).toBe("other");
+    vi.stubEnv("STRIPE_REFERRAL_COUPON", "OFF");
+    expect(referralCoupon()).toBeNull();
+  });
 });
 
 describe("the friend's first month", () => {
