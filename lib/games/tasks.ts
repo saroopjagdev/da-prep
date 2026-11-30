@@ -165,7 +165,7 @@ const MOTIONS: LockMotion[] = ["steady", "surge", "back-and-forth", "erratic"];
 export type LockSpec = {
   target: number;
   segments: number;
-  /** Width of the shaded range in degrees: a press counts when it covers the middle of the highlighted number. */
+  /** Width of the shaded range in degrees: a press counts when it touches the highlighted number. */
   width: number;
   motion: LockMotion;
   /** Base speed, degrees a second. */
@@ -213,8 +213,8 @@ export function lockAngle(spec: LockSpec, t: number): number {
   return spec.dir * a;
 }
 
-/** Whether a press at this moment opens the lock: the shaded range covers the middle of the highlighted number. */
-export const lockHit = (angle: number, spec: LockSpec) => lockError(angle, spec.target, spec.segments) <= spec.width / 2;
+/** Whether a press at this moment opens the lock: the shaded range touches any part of the highlighted number. */
+export const lockHit = (angle: number, spec: LockSpec) => lockError(angle, spec.target, spec.segments) <= spec.width / 2 + 180 / spec.segments;
 
 /** Which segment of the dial the pointer is on, with 0 at the top turning clockwise. */
 export const segmentAt = (angle: number, segments = 10) => Math.floor((((angle % 360) + 360) % 360) / (360 / segments));

@@ -120,7 +120,7 @@ export default function Lock({ seed, onFinish }: GameProps) {
       left={`Stage ${stage + 1} of ${LOCK.stages} · Lock ${round + 1} of ${LOCK.rounds}`}
       right={mmss(seconds)}
       progress={(stage * LOCK.rounds + round) / (LOCK.stages * LOCK.rounds)}
-      status={note || "Stop the shaded range with the highlighted number inside it."}
+      status={note || "Stop it with the shaded range touching the highlighted number."}
     >
       <div className="grid place-items-center">
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-72 w-72" role="img" aria-label={`A lock dial with ${n} numbers. The highlighted number is ${spec.target}. A shaded range sweeps round it: ${PATTERN[stage].toLowerCase()}.`}>
