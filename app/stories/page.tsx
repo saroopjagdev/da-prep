@@ -83,7 +83,7 @@ function StoriesInner() {
       </div>
 
       <section className="space-y-4 card p-4">
-        <h2 className="font-semibold">New story</h2>
+        <h2 className="card-title">New story</h2>
         <input
           className="w-full input text-sm"
           placeholder="Title, e.g. Leading the Duke of Edinburgh expedition"
@@ -162,7 +162,7 @@ function StoriesInner() {
         {shown.map((s) => (
           <article key={s.id} className="space-y-1 card p-4 text-sm">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="font-semibold">{s.title}</h3>
+              <h3 className="card-title">{s.title}</h3>
               <button className="text-muted hover:text-coral-600" onClick={() => update((p) => p.filter((x) => x.id !== s.id))}>
                 Delete
               </button>

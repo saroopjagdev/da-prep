@@ -25,8 +25,8 @@ export default function Calculator() {
   }
 
   return (
-    <div className="w-60 rounded-lg border border-line bg-white p-3 shadow-sm" role="group" aria-label="Calculator">
-      <output className="mb-2 block min-h-8 overflow-x-auto rounded bg-brand-50 px-2 py-1 text-right text-lg tabular-nums" aria-live="polite">
+    <div className="w-60 rounded-xl border border-line bg-white p-3 shadow-sm" role="group" aria-label="Calculator">
+      <output className="mb-2 block min-h-8 overflow-x-auto rounded-full bg-brand-50 px-2 py-1 text-right text-lg tabular-nums" aria-live="polite">
         {shown}
       </output>
       <div className="grid grid-cols-4 gap-1.5">

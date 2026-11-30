@@ -23,7 +23,7 @@ export default function Privacy() {
       <p className="text-muted">Last updated {LEGAL_UPDATED}.</p>
 
       <section aria-labelledby="short-version" className="callout space-y-2 bg-brand-50">
-        <h2 id="short-version" className="text-base font-semibold">
+        <h2 id="short-version" className="card-title">
           The short version
         </h2>
         <ul className="list-disc space-y-1 pl-5">
@@ -35,7 +35,7 @@ export default function Privacy() {
         <p>The full details are below.</p>
       </section>
 
-      <h2 className="text-base font-semibold">Who we are</h2>
+      <h2 className="card-title">Who we are</h2>
       <p>
         {OPERATOR_NAME} runs Level6 and is the controller of your personal data under UK GDPR.
         {CONTACT_EMAIL ? (
@@ -46,14 +46,14 @@ export default function Privacy() {
         ) : null}
       </p>
 
-      <h2 className="text-base font-semibold">Who this is for</h2>
+      <h2 className="card-title">Who this is for</h2>
       <p>
         Level6 is for people aged 16 and over. Many users are under 18, so we collect as little as we can, do not show
         advertising, do not track you across other sites, only count anonymous daily totals that identify no one, and never make your content public.
         You must be 16 or over to create an account.
       </p>
 
-      <h2 className="text-base font-semibold">What we store, and why</h2>
+      <h2 className="card-title">What we store, and why</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>
           <strong>In your browser only (no account):</strong> small settings such as your chosen sector and filters, and anything you saved before accounts were required. We never receive this.
@@ -84,7 +84,7 @@ export default function Privacy() {
         </li>
       </ul>
 
-      <h2 className="text-base font-semibold">What is sent to AI services</h2>
+      <h2 className="card-title">What is sent to AI services</h2>
       <p>
         Job adverts, CV or statement text, STAR notes and your interview answers are sent to OpenAI to generate
         questions and feedback. Text you write is first checked by OpenAI&apos;s moderation service so we can stop
@@ -99,7 +99,7 @@ export default function Privacy() {
         tells you how many details it removed, and does not keep your CV. If you upload a PDF or Word file, it is read in memory to get the text and is not stored.
       </p>
 
-      <h2 className="text-base font-semibold">Voice, speech and camera</h2>
+      <h2 className="card-title">Voice, speech and camera</h2>
       <p>
         In video-style interviews your voice is recorded by your browser while you answer and sent to OpenAI to be
         transcribed. We do not keep the recording; only the transcript you confirm is used. The microphone test runs
@@ -108,14 +108,14 @@ export default function Privacy() {
         or revoke microphone and camera access in your browser at any time.
       </p>
 
-      <h2 className="text-base font-semibold">Cookies and local storage</h2>
+      <h2 className="card-title">Cookies and local storage</h2>
       <p>
         We use only what is strictly necessary: browser storage that keeps you signed in and holds your data on your
         device. We do not use advertising or analytics cookies, and the anonymous daily totals and page-view counts need no cookie or stored identifier, so there is no cookie banner. You can clear this in
         your browser settings, which signs you out and removes local copies.
       </p>
 
-      <h2 className="text-base font-semibold">Who else handles your data</h2>
+      <h2 className="card-title">Who else handles your data</h2>
       {/* Focusable so keyboard users can scroll the table sideways on narrow screens. */}
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Services that handle your data">
         <table className="w-full min-w-[32rem] border-collapse text-left">
@@ -142,13 +142,13 @@ export default function Privacy() {
         or share it with employers.
       </p>
 
-      <h2 className="text-base font-semibold">How long we keep it</h2>
+      <h2 className="card-title">How long we keep it</h2>
       <p>
         Cloud data is kept until you delete it or your account. Usage counts are deleted with your account. Payment
         records are kept by Stripe and by us as long as the law requires for accounting.
       </p>
 
-      <h2 className="text-base font-semibold">Your rights</h2>
+      <h2 className="card-title">Your rights</h2>
       <p>
         You can ask to see, correct, export or delete your data, object to how we use it, or withdraw consent. Signed-in
         users can delete their account and all cloud data themselves on the Sign in page (Account section); this also
@@ -160,21 +160,21 @@ export default function Privacy() {
         , 0303 123 1113.
       </p>
 
-      <h2 className="text-base font-semibold">Automated feedback</h2>
+      <h2 className="card-title">Automated feedback</h2>
       <p>
         Interview questions, marks and feedback are produced automatically by AI. They are practice guidance only, are
         never shared with employers and don&apos;t decide anything about you. If you think feedback was wrong or
         unfair, tell us{CONTACT_EMAIL ? ` at ${CONTACT_EMAIL}` : ""} and we will look into it.
       </p>
 
-      <h2 className="text-base font-semibold">If you contact us</h2>
+      <h2 className="card-title">If you contact us</h2>
       <p>
         If you email us, we keep your message and contact details to reply. If a message raises a concern about
         someone&apos;s safety, we keep a short, secure record of it and may share it with the right service (such as
         children&apos;s services or the police) to keep someone safe.
       </p>
 
-      <h2 className="text-base font-semibold">If you are struggling</h2>
+      <h2 className="card-title">If you are struggling</h2>
       <p>
         Applications can be stressful. If things feel like too much, Childline (0800 1111, under 19s), Samaritans
         (116 123) and Shout (text SHOUT to 85258) are free and confidential.

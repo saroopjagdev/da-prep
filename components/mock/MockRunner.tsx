@@ -211,7 +211,7 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
         </p>
         <ol className="space-y-2">
           {mock.stages.map((s, i) => (
-            <li key={i} className="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-white p-3 text-sm">
+            <li key={i} className="flex flex-wrap items-center gap-2 rounded-xl border border-line bg-white p-3 text-sm">
               <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-brand-50 text-xs font-bold text-brand-700">{i + 1}</span>
               <span className="flex-1 font-medium">{s.name}</span>
               <span className="chip text-xs">{describeStage(s)}</span>
@@ -307,7 +307,7 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
       return (
         <div>
           {header}
-          <h2 className="mx-auto mb-2 max-w-3xl font-bold">{stage.name}</h2>
+          <h2 className="card-title mx-auto mb-2 max-w-3xl">{stage.name}</h2>
           {stage.note && <p className="callout mx-auto mb-3 max-w-3xl bg-brand-50 text-sm">{stage.note}</p>}
           <Runner key={stageIdx} test={test} onComplete={(r) => onTest(stageIdx, stage, r)} />
         </div>
@@ -356,7 +356,7 @@ export default function MockRunner({ mock, firmName, tests }: { mock: MockProces
           if (!r || r.kind === "info") return null;
           return (
             <li key={i} className="card space-y-2 p-4 text-sm">
-              <h2 className="font-bold">
+              <h2 className="card-title">
                 {i + 1}. {s.name}
               </h2>
               {r.kind === "group" && <GroupReport scenarioId={r.scenarioId} picks={r.picks} />}

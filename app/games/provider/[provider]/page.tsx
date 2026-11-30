@@ -30,7 +30,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
   const others = PROVIDERS.filter((o) => o.id !== p.id && o.id !== GENERAL_ID);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-4xl space-y-8">
       <JsonLd
         data={[
           breadcrumbLd([{ name: "Home", path: "/" }, { name: "Practice games", path: "/games" }, { name: p.name, path: `/games/provider/${p.id}` }]),
@@ -48,7 +48,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
       </div>
 
       <section className="space-y-3" aria-labelledby="games">
-        <h2 id="games" className="text-lg font-semibold">
+        <h2 id="games" className="section-title">
           Choose a game
         </h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -59,7 +59,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
       </section>
 
       <section className="space-y-3" aria-labelledby="know">
-        <h2 id="know" className="text-lg font-semibold">
+        <h2 id="know" className="section-title">
           What to expect
         </h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
@@ -81,7 +81,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
 
       {firms.length > 0 && (
         <section className="space-y-3" aria-labelledby="firms">
-          <h2 id="firms" className="text-lg font-semibold">
+          <h2 id="firms" className="section-title">
             Employers that mention it
           </h2>
           <ul className="flex flex-wrap gap-2">
@@ -112,7 +112,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ provi
       </section>
 
       <section className="space-y-2" aria-labelledby="others">
-        <h2 id="others" className="text-lg font-semibold">
+        <h2 id="others" className="section-title">
           Other game-based assessment providers
         </h2>
         <ul className="flex flex-wrap gap-2 text-sm">

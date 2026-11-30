@@ -23,7 +23,7 @@ export default function PracticeHistory({ items }: { items: PracticeRecord[] }) 
 
   return (
     <section className="space-y-5" aria-labelledby="practice-history">
-      <h2 id="practice-history" className="text-lg font-bold">
+      <h2 id="practice-history" className="section-title">
         Practice tests
       </h2>
 
@@ -46,7 +46,7 @@ export default function PracticeHistory({ items }: { items: PracticeRecord[] }) 
 
       {skills.length > 0 && (
         <div className="card space-y-3 p-4">
-          <h3 className="font-semibold">By skill, weakest first</h3>
+          <h3 className="card-title">By skill, weakest first</h3>
           <ul className="space-y-3">
             {skills.map((s) => (
               <li key={s.skill} className="space-y-1">
@@ -70,7 +70,7 @@ export default function PracticeHistory({ items }: { items: PracticeRecord[] }) 
           return (
             <li key={t.key} className="card space-y-3 p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="font-semibold">{t.name}</h3>
+                <h3 className="card-title">{t.name}</h3>
                 <p className="text-sm text-muted">
                   Last {percentOf(t.last)}% · best {t.bestPct}% · average {t.avgPct}% · {t.attempts.length} attempt{t.attempts.length === 1 ? "" : "s"}
                 </p>

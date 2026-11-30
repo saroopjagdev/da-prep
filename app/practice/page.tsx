@@ -137,13 +137,13 @@ function PracticeInner() {
               <span className="flex items-center gap-2 font-bold">
                 {CATEGORY_INFO[c].label}
                 {sector && SECTOR_BY_ID[sector].tests.includes(c) && (
-                  <span className="rounded-md bg-mint-50 px-2 py-0.5 text-xs font-semibold text-mint-600">
+                  <span className="rounded-full bg-mint-50 px-2 py-0.5 text-xs font-semibold text-mint-600">
                     Recommended for {SECTOR_BY_ID[sector].name.toLowerCase()}
                   </span>
                 )}
               </span>
               <p className="mt-1 text-sm text-muted">{CATEGORY_INFO[c].blurb}</p>
-              <p className="mt-3 inline-block rounded-md bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">
+              <p className="mt-3 inline-block rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">
                 {questionsFor(c).length} questions
               </p>
             </button>
@@ -183,7 +183,7 @@ function PracticeInner() {
 
         {missed.length > 0 ? (
           <section className="space-y-3">
-            <h2 className="font-bold">
+            <h2 className="card-title">
               Review: {missed.length} to revisit
             </h2>
             <ul className="space-y-3">
@@ -209,7 +209,7 @@ function PracticeInner() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-2">
         <div className="flex items-center justify-between text-sm font-semibold text-muted">
           <p>
@@ -233,7 +233,7 @@ function PracticeInner() {
         </div>
         <Progress value={i} max={total} label="Test progress" />
       </div>
-      <div key={q.id} className="card animate-pop p-6">
+      <div key={q.id} className="card animate-pop p-5">
         <p className="whitespace-pre-line text-lg font-medium leading-relaxed">{q.prompt}</p>
       </div>
       <ul className="space-y-2.5">

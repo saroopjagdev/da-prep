@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 
 export default function Accessibility() {
   return (
-    <div className="mx-auto max-w-3xl space-y-4 text-sm leading-relaxed">
+    <div className="mx-auto max-w-3xl space-y-8 text-sm leading-relaxed">
       <h1 className="page-title">Accessibility statement</h1>
       <p className="text-muted">Last reviewed 2 October 2026.</p>
       <p>
@@ -19,7 +19,7 @@ export default function Accessibility() {
         Content Accessibility Guidelines (WCAG) 2.2 at level AA.
       </p>
 
-      <h2 className="text-base font-semibold">What we have checked</h2>
+      <h2 className="card-title">What we have checked</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>Automated checks (axe) on every main page, on desktop and phone sizes, with no issues found in our latest run.</li>
         <li>Pages work at phone width without sideways scrolling, and text can be enlarged.</li>
@@ -27,7 +27,7 @@ export default function Accessibility() {
         <li>Text and background colours were checked for contrast.</li>
       </ul>
 
-      <h2 className="text-base font-semibold">Known limitations</h2>
+      <h2 className="card-title">Known limitations</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>We have not yet tested the site with disabled users or with every screen reader. Automated tools miss some problems.</li>
         <li>Some practice tests are timed, like the real employer tests they copy. Untimed and time-recorded versions are available for many formats.</li>
@@ -36,7 +36,7 @@ export default function Accessibility() {
         <li>Real employer assessments may be less accessible than this site. Employers must offer reasonable adjustments, so ask them early if you need any.</li>
       </ul>
 
-      <h2 className="text-base font-semibold">Tell us about a problem</h2>
+      <h2 className="card-title">Tell us about a problem</h2>
       <p>
         If something on Level6 is hard to use,{" "}
         {CONTACT_EMAIL ? (

@@ -26,7 +26,7 @@ export default function StudentComments({ className = "" }: { className?: string
   if (!comments.length) return null;
   return (
     <section className={`space-y-3 ${className}`} aria-labelledby="student-comments">
-      <h2 id="student-comments" className="text-lg font-semibold">
+      <h2 id="student-comments" className="section-title">
         What students say
       </h2>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

@@ -84,9 +84,9 @@ export default function Tips() {
       </div>
 
       {sections.map((s) => (
-        <section key={s.id} id={s.id} className="card scroll-mt-20 space-y-4 p-6">
+        <section key={s.id} id={s.id} className="card scroll-mt-20 space-y-4 p-5">
           <div className="space-y-1">
-            <h2 className="text-xl font-bold tracking-tight">{s.title}</h2>
+            <h2 className="section-title">{s.title}</h2>
             <p className="text-sm text-muted">{s.intro}</p>
           </div>
           <ul className="space-y-2.5 text-sm leading-relaxed">

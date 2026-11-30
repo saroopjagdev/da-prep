@@ -148,7 +148,7 @@ export default function CoverLetterApp({ firms }: { firms: PlannerFirm[] }) {
 
       {firm && (
         <section className="card space-y-2 p-5" aria-label={`What ${firm.name} assesses`}>
-          <h2 className="font-bold">What {firm.name} looks for</h2>
+          <h2 className="card-title">What {firm.name} looks for</h2>
           {firm.values.length > 0 ? (
             <ul className="flex flex-wrap gap-2 text-sm">
               {firm.values.map((v) => (
@@ -194,12 +194,12 @@ export default function CoverLetterApp({ firms }: { firms: PlannerFirm[] }) {
 
       <section className="card space-y-3 p-5" aria-label="Your letter">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-bold">Your letter</h2>
+          <h2 className="card-title">Your letter</h2>
           <p className={`text-sm font-semibold ${total > 400 ? "text-coral-600" : total >= 250 ? "text-mint-600" : "text-muted"}`} aria-live="polite">
             {total} words {total > 400 ? "(a little long: aim for under 400)" : total >= 250 ? "(a good length)" : "(aim for 250 to 350)"}
           </p>
         </div>
-        <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-md border border-line bg-soft p-4 font-sans text-sm leading-relaxed">{letter}</pre>
+        <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-soft p-4 font-sans text-sm leading-relaxed">{letter}</pre>
         <div className="flex flex-wrap items-center gap-3">
           <button type="button" onClick={copy} className="btn btn-primary" disabled={total === 0}>
             Copy letter

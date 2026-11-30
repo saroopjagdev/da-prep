@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 
 export default function FinanceCalendar() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-2">
         <Link className="text-sm underline" href="/sectors/finance">
           Finance
@@ -29,7 +29,7 @@ export default function FinanceCalendar() {
       <ol className="space-y-4">
         {FINANCE_CALENDAR.map((m) => (
           <li key={m.month} className="card space-y-3 p-4">
-            <h2 className="font-semibold">{m.month}</h2>
+            <h2 className="card-title">{m.month}</h2>
             <ul className="space-y-3 text-sm">
               {m.entries.map((e) => (
                 <li key={e.firm + e.text} className="space-y-1">

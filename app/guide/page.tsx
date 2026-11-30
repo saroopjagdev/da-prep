@@ -72,7 +72,7 @@ export default function Guide() {
               {i + 1}
             </span>
             <section className="card p-5">
-              <h2 className="display font-bold">{s.name.replace(/^\d+\.\s*/, "")}</h2>
+              <h2 className="card-title display">{s.name.replace(/^\d+\.\s*/, "")}</h2>
               <p className="mt-1 text-sm">{s.what}</p>
               <p className="callout mt-3 bg-brand-50 text-sm">
                 <strong>Prep:</strong> {s.prep}

@@ -58,8 +58,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         </section>
       ))}
 
-      <aside className="card space-y-2 border-brand-600 p-6">
-        <h2 className="text-lg font-bold tracking-tight">{g.cta.label}</h2>
+      <aside className="card space-y-2 border-brand-600 p-5">
+        <h2 className="section-title">{g.cta.label}</h2>
         <p className="text-sm text-muted">{g.cta.blurb}</p>
         <Link href={g.cta.href} className="btn btn-primary mt-2">
           {g.cta.label}
@@ -68,7 +68,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       {related.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg font-bold tracking-tight">Keep reading</h2>
+          <h2 className="section-title">Keep reading</h2>
           <ul className="space-y-2">
             {related.map((r) => (
               <li key={r.slug}>

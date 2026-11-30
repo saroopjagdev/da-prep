@@ -13,8 +13,8 @@ export default function PracticeLimitCard({ limit, noun = "practice test", body 
     track("limit_hit", { oncePerLoad: true });
   }, []);
   return (
-    <section className="card mx-auto max-w-xl space-y-3 p-6 text-center" aria-label={`Free ${noun} used`}>
-      <h2 className="text-xl font-bold tracking-tight">You have used your {limit} free {noun}{limit === 1 ? "" : "s"}</h2>
+    <section className="card mx-auto max-w-xl space-y-3 p-5 text-center" aria-label={`Free ${noun} used`}>
+      <h2 className="section-title">You have used your {limit} free {noun}{limit === 1 ? "" : "s"}</h2>
       <p className="text-sm text-muted">{body}</p>
       <UnlockProgress className="mx-auto max-w-sm text-left" />
       <div className="flex flex-wrap justify-center gap-3">

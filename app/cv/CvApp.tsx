@@ -87,7 +87,7 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
       {result && (
         <div className="space-y-5 border-t border-line pt-4" aria-live="polite">
           <div>
-            <h2 className="text-xl font-semibold">{result.score}% of the checks passed</h2>
+            <h2 className="section-title">{result.score}% of the checks passed</h2>
             <p className="mt-1">{result.summary}</p>
             {result.removed > 0 && (
               <p className="mt-1 text-xs text-muted">
@@ -98,7 +98,7 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <section className="card p-4">
-              <h3 className="font-semibold">Strengths</h3>
+              <h3 className="card-title">Strengths</h3>
               <ul className="mt-2 list-disc pl-5 text-sm">
                 {result.strengths.map((s, i) => (
                   <li key={i}>{s}</li>
@@ -106,7 +106,7 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
               </ul>
             </section>
             <section className="card p-4">
-              <h3 className="font-semibold">To improve</h3>
+              <h3 className="card-title">To improve</h3>
               <ul className="mt-2 list-disc pl-5 text-sm">
                 {result.improvements.map((s, i) => (
                   <li key={i}>{s}</li>
@@ -117,13 +117,13 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
 
           {result.indicators && (
             <section className="card space-y-3 p-4">
-              <h3 className="font-semibold">What your CV was checked against</h3>
+              <h3 className="card-title">What your CV was checked against</h3>
               <MarkedList items={result.indicators as unknown as IndicatorResult[]} unit="points" />
             </section>
           )}
 
           <section className="space-y-3">
-            <h3 className="font-semibold">Section by section</h3>
+            <h3 className="card-title">Section by section</h3>
             {result.sections.map((s, i) => (
               <div key={i} className="card space-y-1 p-4 text-sm">
                 <p className="font-semibold">{s.name}</p>
@@ -137,7 +137,7 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
 
           {result.bulletRewrites.length > 0 && (
             <section className="space-y-3">
-              <h3 className="font-semibold">Stronger bullets</h3>
+              <h3 className="card-title">Stronger bullets</h3>
               <p className="text-xs text-muted">Rewrites use only what your CV says. Fill in the [add detail] gaps with real facts.</p>
               {result.bulletRewrites.map((b, i) => (
                 <div key={i} className="card space-y-1 p-4 text-sm">

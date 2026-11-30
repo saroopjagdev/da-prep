@@ -56,7 +56,7 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
       </details>
 
       <section className="card space-y-2 p-4" aria-labelledby="dates">
-        <h2 id="dates" className="font-semibold">
+        <h2 id="dates" className="card-title">
           Dates
         </h2>
         {row ? (
@@ -77,7 +77,7 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
       </section>
 
       <section className="space-y-2" aria-labelledby="programmes">
-        <h2 id="programmes" className="text-lg font-semibold">
+        <h2 id="programmes" className="section-title">
           What {e.name} offers
         </h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
@@ -91,7 +91,7 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
       </section>
 
       <section className="card space-y-2 p-4" aria-labelledby="details">
-        <h2 id="details" className="font-semibold">
+        <h2 id="details" className="card-title">
           The details
         </h2>
         <dl className="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[9rem_1fr]">
@@ -136,7 +136,7 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
 
       {e.process && e.process.length > 0 && (
         <section className="space-y-2" aria-labelledby="process">
-          <h2 id="process" className="text-lg font-semibold">
+          <h2 id="process" className="section-title">
             The application process, in order
           </h2>
           <ol className="list-decimal space-y-1 pl-5 text-sm">
@@ -167,7 +167,7 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
 
       {e.notes.length > 0 && (
         <section className="space-y-2" aria-labelledby="notes">
-          <h2 id="notes" className="text-lg font-semibold">
+          <h2 id="notes" className="section-title">
             Good to know
           </h2>
           <ul className="list-disc space-y-1 pl-5 text-sm">
@@ -179,7 +179,7 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
       )}
 
       <section className="card space-y-2 p-4 print:hidden" aria-labelledby="next">
-        <h2 id="next" className="font-semibold">
+        <h2 id="next" className="card-title">
           Keep going
         </h2>
         <ul className="space-y-1 text-sm">

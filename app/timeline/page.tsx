@@ -52,7 +52,7 @@ export default function Timeline() {
       </p>
       {steps.map((s) => (
         <section key={s.when} className="card p-4">
-          <h2 className="font-semibold">{s.when}</h2>
+          <h2 className="card-title">{s.when}</h2>
           <ul className="mt-2 list-disc pl-5 text-sm">
             {s.todo.map((t) => (
               <li key={t}>{t}</li>

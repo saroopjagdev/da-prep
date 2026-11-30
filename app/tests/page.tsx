@@ -54,7 +54,7 @@ export default function Tests() {
       {groups.map((g) => (
         <section key={g.title} className="space-y-2" aria-labelledby={`g-${g.title.replace(/\W+/g, "-").toLowerCase()}`}>
           <div>
-            <h2 id={`g-${g.title.replace(/\W+/g, "-").toLowerCase()}`} className="text-lg font-bold">
+            <h2 id={`g-${g.title.replace(/\W+/g, "-").toLowerCase()}`} className="section-title">
               {g.title}
             </h2>
             {g.blurb && <p className="text-sm text-muted">{g.blurb}</p>}
@@ -62,7 +62,7 @@ export default function Tests() {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {g.tests.map((t) => (
               <li key={t.id} className="card flex flex-col gap-1.5 p-4">
-                <h3 className="font-semibold leading-snug">{t.name}</h3>
+                <h3 className="card-title">{t.name}</h3>
                 <p className="text-sm text-muted">Same format as: {t.replicates}</p>
                 <p className="text-sm font-medium">{summary(t.id)}</p>
                 <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">

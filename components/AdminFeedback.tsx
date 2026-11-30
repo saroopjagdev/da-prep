@@ -38,7 +38,7 @@ export default function AdminFeedback() {
 
   return (
     <section className="space-y-3" aria-labelledby="admin-feedback">
-      <h2 id="admin-feedback" className="text-lg font-semibold">
+      <h2 id="admin-feedback" className="section-title">
         Feedback
       </h2>
       <p className="text-sm text-muted">

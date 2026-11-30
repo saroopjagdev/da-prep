@@ -136,7 +136,7 @@ export default function Pricing() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-2">
         <h1 className="page-title">Plans</h1>
         <p className="lead">Start free. Go Pro when you have specific employers to prepare for.</p>
@@ -169,7 +169,7 @@ export default function Pricing() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         <section className="card space-y-2 p-4">
-          <h2 className="font-semibold">Free account</h2>
+          <h2 className="card-title">Free account</h2>
           <p className="text-2xl font-bold">£0</p>
           <p className="text-sm text-muted">No card. Yours to use in total, not renewed each month.</p>
           <ul className="list-disc space-y-1 pl-5 text-sm">
@@ -179,7 +179,7 @@ export default function Pricing() {
           </ul>
         </section>
         <section className="card space-y-2 p-4 ring-2 ring-brand-500">
-          <h2 className="font-semibold">{pass ? `Pro · ${PASS_PLAN.name}` : "Pro"}</h2>
+          <h2 className="card-title">{pass ? `Pro · ${PASS_PLAN.name}` : "Pro"}</h2>
           <p className="text-2xl font-bold">{pass ? `${PASS_PLAN.price} once` : PRO_PLAN.price}</p>
           <p className="text-sm text-muted">
             {pass
@@ -222,7 +222,7 @@ export default function Pricing() {
         </section>
       ) : (
         <section className="card space-y-4 p-5" aria-labelledby="before-you-pay">
-          <h2 id="before-you-pay" className="text-lg font-semibold">
+          <h2 id="before-you-pay" className="section-title">
             Before you pay
           </h2>
           <p className="text-sm">
@@ -272,7 +272,7 @@ export default function Pricing() {
       )}
 
       <section className="space-y-2" aria-labelledby="compare">
-        <h2 id="compare" className="text-lg font-semibold">
+        <h2 id="compare" className="section-title">
           What each plan includes
         </h2>
         <div className="overflow-x-auto rounded-xl border border-line">
@@ -310,7 +310,7 @@ export default function Pricing() {
       </section>
 
       <section className="space-y-1" aria-labelledby="who">
-        <h2 id="who" className="text-lg font-semibold">
+        <h2 id="who" className="section-title">
           Is Pro for you?
         </h2>
         <p className="text-sm">
@@ -319,7 +319,7 @@ export default function Pricing() {
       </section>
 
       <section className="card space-y-2 p-5" aria-labelledby="example">
-        <h2 id="example" className="text-lg font-semibold">
+        <h2 id="example" className="section-title">
           What marked feedback looks like
         </h2>
         <p className="text-xs text-muted">An invented example to show the format, not a real student&apos;s answer.</p>
@@ -342,7 +342,7 @@ export default function Pricing() {
       <StudentComments />
 
       <section className="space-y-2" aria-labelledby="faq">
-        <h2 id="faq" className="text-lg font-semibold">
+        <h2 id="faq" className="section-title">
           Questions
         </h2>
         {[
@@ -350,7 +350,7 @@ export default function Pricing() {
           ["What happens to my tracker if I stop paying?", "Nothing. Your tracker, notes and scores stay on your free account."],
           ["Can a parent or guardian pay for me?", "Yes. The button above sends them a short explanation of what Pro is and how to cancel."],
         ].map(([q, a]) => (
-          <details key={q} className="rounded-lg border border-line px-3 py-2 text-sm">
+          <details key={q} className="rounded-xl border border-line px-3 py-2 text-sm">
             <summary className="cursor-pointer font-medium">{q}</summary>
             <p className="mt-2 text-muted">{a}</p>
           </details>

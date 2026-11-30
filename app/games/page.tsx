@@ -29,7 +29,7 @@ export default function Games() {
       <AccountNote>Playing a game needs a free account, which also gives you the tracker, deadline emails and your first practice test.</AccountNote>
 
       <section className="space-y-3" aria-labelledby="providers">
-        <h2 id="providers" className="text-lg font-semibold">
+        <h2 id="providers" className="section-title">
           Start with the test provider
         </h2>
         <ul className="grid gap-4 sm:grid-cols-2">
@@ -38,7 +38,7 @@ export default function Games() {
             return (
               <li key={p.id} className="card card-hover flex flex-col gap-3 p-5">
                 <div className="space-y-1">
-                  <h3 className="text-base font-bold">{p.name}</h3>
+                  <h3 className="card-title">{p.name}</h3>
                   <p className="text-sm text-muted">{p.summary}</p>
                 </div>
                 {firms.length > 0 && (
@@ -59,7 +59,7 @@ export default function Games() {
       </section>
 
       <section className="space-y-3" aria-labelledby="all">
-        <h2 id="all" className="text-lg font-semibold">
+        <h2 id="all" className="section-title">
           Or pick any game
         </h2>
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

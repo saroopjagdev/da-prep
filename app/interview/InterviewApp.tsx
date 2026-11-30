@@ -468,7 +468,7 @@ function InterviewInner({
             </button>
           </section>
         )}
-        <div className="card space-y-5 p-6">
+        <div className="card space-y-5 p-5">
           <div className="space-y-2">
             <p className="label">
               Sector <span className="font-normal text-muted">(shapes the questions)</span>
@@ -611,7 +611,7 @@ function InterviewInner({
           </div>
 
           {mode === "video" && (
-            <div className="space-y-4 rounded-lg border border-line p-4">
+            <div className="space-y-4 rounded-xl border border-line p-4">
               <label className="label block">
                 Interview settings
                 <select className="input mt-1.5 font-normal" value={presetId} onChange={(e) => setPresetId(e.target.value)}>
@@ -634,7 +634,7 @@ function InterviewInner({
                 transcribed so it can be marked. Your recording is sent to OpenAI to be transcribed and is not stored by
                 this site.
               </p>
-              <ul className="space-y-1 rounded-md border border-line bg-soft p-3 text-sm" aria-label="What happens to your recording">
+              <ul className="space-y-1 rounded-xl border border-line bg-soft p-3 text-sm" aria-label="What happens to your recording">
                 <li>
                   <strong>Camera:</strong> the picture stays on your device. It is never recorded or uploaded.
                 </li>
@@ -759,7 +759,7 @@ function InterviewInner({
   if (phase === "done" && result) {
     return (
       <div className="mx-auto max-w-3xl space-y-6">
-        <section className="card flex flex-col items-center gap-6 p-6 sm:flex-row">
+        <section className="card flex flex-col items-center gap-5 p-5 sm:flex-row">
           <ScoreRing value={Math.round(result.overall)} size={140} label="percent of behaviours shown" />
           <div className="space-y-2">
             <h1 className="page-title">Your result</h1>
@@ -768,7 +768,7 @@ function InterviewInner({
         </section>
         <div className="grid gap-4 sm:grid-cols-2">
           <section className="card animate-fade-up space-y-2 p-5">
-            <h2 className="font-bold text-mint-600">What worked</h2>
+            <h2 className="card-title text-mint-600">What worked</h2>
             <ul className="list-disc space-y-1 pl-5 text-sm">
               {result.strengths.map((s, i) => (
                 <li key={i}>{s}</li>
@@ -776,7 +776,7 @@ function InterviewInner({
             </ul>
           </section>
           <section className="card animate-fade-up space-y-2 p-5">
-            <h2 className="font-bold text-sun-600">To improve</h2>
+            <h2 className="card-title text-sun-600">To improve</h2>
             <ul className="list-disc space-y-1 pl-5 text-sm">
               {result.improvements.map((s, i) => (
                 <li key={i}>{s}</li>
@@ -786,7 +786,7 @@ function InterviewInner({
         </div>
         <p className="text-xs text-muted">Marked on what you said, not how you looked or sounded. This is practice, not a prediction of any employer&apos;s decision.</p>
         <section className="card animate-fade-up space-y-2 p-5">
-          <h2 className="font-bold">Next 3 things to practise</h2>
+          <h2 className="card-title">Next 3 things to practise</h2>
           <ol className="list-decimal space-y-1 pl-5 text-sm">
             {result.nextSteps.map((s, i) => (
               <li key={i}>{s}</li>
@@ -802,10 +802,10 @@ function InterviewInner({
               className="card animate-fade-up space-y-3 p-5"
             >
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-bold">
+                <h3 className="card-title">
                   <span className="text-brand-600">Q{i + 1}.</span> {t.question}
                 </h3>
-                <span className="shrink-0 rounded-md bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700">
+                <span className="shrink-0 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700">
                   {r.indicators ? `${bandFor(indicatorShare(r.indicators as IndicatorResult[]))}` : `${r.score}/10`}
                 </span>
               </div>
@@ -872,7 +872,7 @@ function InterviewInner({
         </div>
         {!practice && <Progress value={history.length} max={total} label="Interview progress" />}
       </div>
-      <div key={question} className="card animate-pop p-6">
+      <div key={question} className="card animate-pop p-5">
         <p className="mb-2 text-xs font-bold uppercase tracking-wide text-brand-600">Interviewer</p>
         <h1 className="text-xl font-bold leading-snug sm:text-2xl">{question}</h1>
       </div>
@@ -1092,7 +1092,7 @@ function InterviewInner({
             </button>
           )}
           {followUp && (
-            <div className="space-y-2 rounded-lg border border-brand-100 bg-brand-50 p-4">
+            <div className="space-y-2 rounded-xl border border-brand-100 bg-brand-50 p-4">
               <p className="text-sm font-bold text-brand-700">Follow-up question</p>
               <p className="font-semibold">{followUp}</p>
               <textarea
@@ -1134,7 +1134,7 @@ function DeliveryNote({ text, seconds, limit }: { text: string; seconds: number;
   const d = analyseDelivery(text, seconds, limit);
   const paceText = d.pace === null ? null : `${d.wpm} words a minute (${d.pace === "good" ? "a good pace" : d.pace === "fast" ? "fast" : "slow"})`;
   return (
-    <div className="rounded-md border border-line bg-soft p-3 text-xs" aria-label="How you delivered this answer">
+    <div className="rounded-xl border border-line bg-soft p-3 text-xs" aria-label="How you delivered this answer">
       <p className="font-bold text-ink">How you delivered it</p>
       <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-muted">
         <li>

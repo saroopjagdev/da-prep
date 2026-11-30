@@ -56,7 +56,7 @@ export default function EmployerDirectory({ cards }: { cards: DirectoryCard[] })
       {groups.length === 0 && <p className="text-muted">No employer matches &ldquo;{query}&rdquo;.</p>}
       {groups.map(({ sector, cards: list }) => (
         <section key={sector.id} aria-labelledby={`sector-${sector.id}`} className="space-y-3">
-          <h2 id={`sector-${sector.id}`} className="text-lg font-bold">
+          <h2 id={`sector-${sector.id}`} className="section-title">
             {SECTOR_BY_ID[sector.id].name} <span className="font-normal text-muted">({list.length})</span>
           </h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

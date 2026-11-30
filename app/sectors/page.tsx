@@ -32,7 +32,7 @@ export default function Sectors() {
 
       <div className="grid gap-4 md:grid-cols-2">
         <section className="card space-y-3 p-5">
-          <h2 className="display font-bold text-mint-600">The same everywhere</h2>
+          <h2 className="card-title display text-mint-600">The same everywhere</h2>
           <ul className="space-y-2 text-sm leading-relaxed">
             {SHARED.map((s) => (
               <li key={s} className="flex gap-3">
@@ -43,7 +43,7 @@ export default function Sectors() {
           </ul>
         </section>
         <section className="card space-y-3 p-5">
-          <h2 className="display font-bold text-brand-600">Different by sector</h2>
+          <h2 className="card-title display text-brand-600">Different by sector</h2>
           <ul className="space-y-2 text-sm leading-relaxed">
             {DIFFERENT.map((s) => (
               <li key={s} className="flex gap-3">
@@ -60,7 +60,7 @@ export default function Sectors() {
       </div>
 
       <section className="space-y-4">
-        <h2 className="display text-2xl font-bold tracking-tight">Pick your sector</h2>
+        <h2 className="card-title display text-2xl">Pick your sector</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SECTORS.map((s) => (
             <Link
@@ -68,7 +68,7 @@ export default function Sectors() {
               href={`/sectors/${s.id}`}
               className="card card-hover group animate-fade-up space-y-2 p-5"
             >
-              <h3 className="display flex items-center justify-between font-bold">
+              <h3 className="card-title display flex items-center justify-between">
                 {s.name}
                 <Icon
                   name="arrow"

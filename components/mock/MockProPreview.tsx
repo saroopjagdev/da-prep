@@ -22,8 +22,8 @@ export default function MockProPreview({ firmName, preview }: { firmName: string
   return (
     <section className="card mx-auto mb-4 max-w-xl space-y-3 border-brand-600 bg-brand-50 p-5" aria-label="Part of Pro">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-lg font-bold tracking-tight">Run the whole {firmName} process</h2>
-        <span className="rounded bg-sun-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sun-700">Pro</span>
+        <h2 className="section-title">Run the whole {firmName} process</h2>
+        <span className="rounded-full bg-sun-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sun-700">Pro</span>
       </div>
       <p className="text-sm">You can see every stage here. Running them, timed like the real thing and marked, is part of Pro.</p>
       <ol className="space-y-1 text-sm">
@@ -37,7 +37,7 @@ export default function MockProPreview({ firmName, preview }: { firmName: string
         ))}
       </ol>
       {preview.sample && (
-        <div className="rounded-lg bg-white p-3 text-sm">
+        <div className="rounded-xl bg-white p-3 text-sm">
           <p className="text-xs font-bold uppercase tracking-wide text-muted">Sample question: {preview.sample.stage}</p>
           <p className="mt-1">{preview.sample.text}</p>
         </div>
