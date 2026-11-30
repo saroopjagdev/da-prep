@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { postJson } from "@/lib/api";
 import { track } from "@/lib/funnel";
-import { INVITE_TEXT, REFERRAL, inviteLink, type ReferralSummary } from "@/lib/referrals";
+import { INVITE_TEXT, REFERRAL, REFERRAL_PAID, inviteLink, type ReferralSummary } from "@/lib/referrals";
 
 /** The invite page: the person's link, ways to send it, and how many friends have joined. */
 export default function InviteApp() {
@@ -115,6 +115,11 @@ export default function InviteApp() {
           <p className="text-sm text-muted">
             You have <strong className="text-ink">{data.extra} more</strong> of each free allowance from invites{data.referred ? " (including one for being invited)" : ""}.
           </p>
+          {data.paidOffer && (
+            <p className="text-sm text-muted">
+              Friends who subscribed to Pro: <strong className="text-ink">{data.monthsEarned}</strong> {data.monthsEarned === 1 ? "month" : "months"} of Pro earned.
+            </p>
+          )}
         </section>
       )}
 
@@ -125,6 +130,11 @@ export default function InviteApp() {
         <ul className="list-disc space-y-1 pl-5 text-sm">
           <li>Your friend joins with your link and gets {REFERRAL.friendBonus} more of each free allowance straight away: a practice test, a mock interview, a review, a game round and a story draft.</li>
           <li>When they have used something, you get {REFERRAL.perFriend} more of each too, for up to {REFERRAL.maxFriends} friends.</li>
+          {data?.paidOffer && (
+            <li>
+              If your friend goes on to subscribe to Pro, their first month is {REFERRAL_PAID.friendPercentOff}% off, and you get a month of Pro free (up to {REFERRAL_PAID.maxRewards} months). Pro time, never cash.
+            </li>
+          )}
           <li>It only counts for new accounts, and each account can be invited once. Pro members already have fair-use limits instead.</li>
         </ul>
       </section>

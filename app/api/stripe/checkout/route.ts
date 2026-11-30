@@ -3,6 +3,7 @@ import { checkoutInput } from "@/lib/plans";
 import { SITE_URL } from "@/lib/site";
 import { admin, userFromRequest } from "@/lib/server/auth";
 import { countServer } from "@/lib/server/funnel";
+import { friendCoupon } from "@/lib/server/referral-rewards";
 import { checkStripePrice } from "@/lib/server/stripe-price";
 
 const priceId = () => process.env.STRIPE_PRICE_ID || process.env.STRIPE_PRICE_MONTHLY;
@@ -63,12 +64,22 @@ export async function POST(req: Request) {
       cancel_url: `${SITE_URL}/pricing`,
       ...customer,
     };
-    const session = await stripe.checkout.sessions.create(
+    const build = (coupon: string | null) =>
       plan === "pass"
         ? // One payment, no renewal. The metadata is copied onto the charge so a full refund can end the pass.
-          { ...common, mode: "payment", payment_intent_data: { metadata: consent }, ...(profile?.stripe_customer_id ? {} : { customer_creation: "always" as const }) }
-        : { ...common, mode: "subscription", subscription_data: { metadata: consent } },
-    );
+          { ...common, mode: "payment" as const, payment_intent_data: { metadata: consent }, ...(profile?.stripe_customer_id ? {} : { customer_creation: "always" as const }) }
+        : { ...common, mode: "subscription" as const, subscription_data: { metadata: consent }, ...(coupon ? { discounts: [{ coupon }] } : {}) };
+    // An invited friend's first month is discounted. If Stripe rejects the coupon (a wrong id), sell at the normal price rather than lose the sale.
+    const a = admin();
+    const coupon = a && plan !== "pass" ? await friendCoupon(a, user.id) : null;
+    let session;
+    try {
+      session = await stripe.checkout.sessions.create(build(coupon));
+    } catch (e) {
+      if (!coupon) throw e;
+      console.error("Referral coupon rejected, selling at the normal price", (e as Error)?.message);
+      session = await stripe.checkout.sessions.create(build(null));
+    }
     await countServer("checkout_session", plan === "pass" ? "pass" : "");
     return Response.json({ url: session.url });
   } catch (e) {

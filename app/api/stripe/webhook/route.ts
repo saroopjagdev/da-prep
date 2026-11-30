@@ -2,6 +2,7 @@ import Stripe from "stripe";
 import { passEnds } from "@/lib/plans";
 import { admin } from "@/lib/server/auth";
 import { countServer } from "@/lib/server/funnel";
+import { rewardReferrer } from "@/lib/server/referral-rewards";
 
 // Subscription states that should keep Pro access. past_due keeps it while Stripe retries the card.
 const ACTIVE = new Set<Stripe.Subscription.Status>(["active", "trialing", "past_due"]);
@@ -33,13 +34,20 @@ export async function POST(req: Request) {
     const uid = s.client_reference_id ?? s.metadata?.user_id ?? null;
     // Only grant Pro once the money has actually arrived (bank-based methods can complete as "unpaid" first).
     if (uid && s.mode === "subscription" && s.payment_status === "paid") {
-      ({ error } = await db.from("profiles").upsert({ id: uid, plan: "pro", stripe_customer_id: idOf(s.customer) }));
-      if (!error) await countServer("pro_started");
+      // A subscription replaces any Pro days they were given (an invite reward or a Season Pass), so the daily job never ends it.
+      ({ error } = await db.from("profiles").upsert({ id: uid, plan: "pro", stripe_customer_id: idOf(s.customer), pro_until: null }));
+      if (!error) {
+        await countServer("pro_started");
+        await rewardReferrer(db, stripe, uid);
+      }
     } else if (uid && s.mode === "payment" && s.metadata?.plan === "pass" && s.payment_status === "paid") {
       // A Season Pass: Pro for a fixed length from the day it was bought. The daily job (lib/server/passes.ts) ends it after that.
       const bought = s.created ? new Date(s.created * 1000) : new Date();
       ({ error } = await db.from("profiles").upsert({ id: uid, plan: "pro", stripe_customer_id: idOf(s.customer), pro_until: passEnds(bought).toISOString() }));
-      if (!error) await countServer("pro_started", "pass");
+      if (!error) {
+        await countServer("pro_started", "pass");
+        await rewardReferrer(db, stripe, uid);
+      }
     }
   } else if (event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
     const sub = event.data.object as Stripe.Subscription;

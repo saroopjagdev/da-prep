@@ -20,6 +20,16 @@ vi.mock("stripe", () => ({
   },
 }));
 
+const ref = vi.hoisted(() => ({ coupon: null as string | null, rewarded: [] as string[] }));
+vi.mock("@/lib/server/referral-rewards", () => ({
+  friendCoupon: async () => ref.coupon,
+  rewardReferrer: async (_a: unknown, _s: unknown, uid: string) => {
+    ref.rewarded.push(uid);
+    return null;
+  },
+  paidOfferOn: () => false,
+}));
+
 const calls: { op: string; table: string; args: unknown[] }[] = [];
 let dbError: unknown = null;
 let profileRow: unknown = null;
@@ -56,6 +66,8 @@ const hook = () => webhook(new Request("http://x/api/stripe/webhook", { method: 
 const goodPrice = { id: "price_pro", active: true, unit_amount: 999, currency: "gbp", recurring: { interval: "month" } };
 
 beforeEach(() => {
+  ref.coupon = null;
+  ref.rewarded.length = 0;
   calls.length = 0;
   rpcCalls.length = 0;
   dbError = null;
@@ -81,6 +93,20 @@ describe("stripe webhook", () => {
     event = { type: "checkout.session.completed", data: { object: { mode: "subscription", payment_status: "paid", client_reference_id: "u1", customer: "cus_1" } } };
     expect((await hook()).status).toBe(200);
     expect(calls[0]).toMatchObject({ op: "upsert", table: "profiles", args: [{ id: "u1", plan: "pro", stripe_customer_id: "cus_1" }] });
+  });
+
+  it("clears any Pro days they were given when a subscription starts, and rewards whoever invited them", async () => {
+    event = { type: "checkout.session.completed", data: { object: { mode: "subscription", payment_status: "paid", client_reference_id: "u1", customer: "cus_1" } } };
+    await hook();
+    expect(calls[0]).toMatchObject({ op: "upsert", args: [{ id: "u1", plan: "pro", pro_until: null }] });
+    expect(ref.rewarded).toEqual(["u1"]);
+  });
+
+  it("does not reward anyone when the database write failed", async () => {
+    event = { type: "checkout.session.completed", data: { object: { mode: "subscription", payment_status: "paid", client_reference_id: "u1", customer: "cus_1" } } };
+    dbError = { message: "boom" };
+    await hook();
+    expect(ref.rewarded).toEqual([]);
   });
 
   it("does not grant anything until the payment is actually paid", async () => {
@@ -355,5 +381,34 @@ describe("the Season Pass", () => {
     event = { type: "charge.refunded", data: { object: { refunded: false, customer: "cus_1", metadata: { plan: "pass" } } } };
     await hook();
     expect(calls).toHaveLength(0);
+  });
+});
+
+describe("an invited friend's first month", () => {
+  const buy = (body: unknown) => checkout(new Request("http://x/api/stripe/checkout", { method: "POST", body: JSON.stringify(body) }));
+  const monthly = { startNow: true, acceptTerms: true, plan: "monthly" };
+  beforeEach(() => {
+    vi.stubEnv("STRIPE_PRICE_ID", "price_pro");
+  });
+
+  it("puts the coupon on the subscription checkout when the account has an invite and has not paid", async () => {
+    ref.coupon = "ref50";
+    expect((await buy(monthly)).status).toBe(200);
+    expect(sessionCreate.mock.calls[0][0]).toMatchObject({ mode: "subscription", discounts: [{ coupon: "ref50" }] });
+  });
+
+  it("sells at the normal price when there is no coupon", async () => {
+    expect((await buy(monthly)).status).toBe(200);
+    expect(sessionCreate.mock.calls[0][0].discounts).toBeUndefined();
+  });
+
+  it("still sells, at the normal price, if Stripe rejects the coupon", async () => {
+    ref.coupon = "wrong";
+    sessionCreate.mockRejectedValueOnce(new Error("No such coupon"));
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await buy(monthly);
+    expect(res.status).toBe(200);
+    expect(sessionCreate).toHaveBeenCalledTimes(2);
+    expect(sessionCreate.mock.calls[1][0].discounts).toBeUndefined();
   });
 });
