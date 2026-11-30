@@ -57,15 +57,17 @@ export async function referralSummary(a: Db, uid: string): Promise<ReferralSumma
   };
 }
 
-export type ClaimResult = { ok: true } | { ok: false; reason: "bad-code" | "unknown-code" | "own-code" | "not-new" | "already" | "error" };
+export type ClaimResult = { ok: true } | { ok: false; reason: "bad-code" | "unknown-code" | "own-code" | "not-new" | "not-confirmed" | "already" | "error" };
 
 /**
  * Record that this new account joined with a friend's code. Only a code that exists, that is not their own, and only for an
  * account created in the last few days; an account can be invited once. The friend's bonus applies from now.
  */
-export async function claim(a: Db, user: { id: string; created_at?: string }, raw: unknown, now = new Date()): Promise<ClaimResult> {
+export async function claim(a: Db, user: { id: string; created_at?: string; email_confirmed_at?: string | null }, raw: unknown, now = new Date()): Promise<ClaimResult> {
   const code = cleanCode(raw);
   if (!code) return { ok: false, reason: "bad-code" };
+  // Only an account whose email address has been confirmed, so a pile of made-up addresses cannot be used to farm rewards.
+  if (!user.email_confirmed_at) return { ok: false, reason: "not-confirmed" };
   const created = user.created_at ? new Date(user.created_at).getTime() : 0;
   if (!created || now.getTime() - created > REFERRAL.newAccountDays * 864e5) return { ok: false, reason: "not-new" };
   const { data: owner, error: findError } = await a.from("referral_codes").select("user_id").eq("code", code).maybeSingle();

@@ -38,7 +38,10 @@ export async function friendCoupon(a: Db, uid: string): Promise<string | null> {
   }
 }
 
-export type RewardKind = "days" | "credit" | "capped" | "failed";
+export type RewardKind = "days" | "credit" | "capped" | "skipped" | "failed";
+
+/** A refund or a dispute inside this many days of the reward takes the reward back (the 14-day right to cancel, with room). */
+export const CLAWBACK_DAYS = 30;
 
 /**
  * A friend has paid: reward the person who invited them, once. If the inviter pays monthly they get a credit of one month's
@@ -76,6 +79,12 @@ export async function rewardReferrer(
     const { data: p } = await a.from("profiles").select("plan, pro_until, stripe_customer_id").eq("id", referrer).maybeSingle();
     let kind: RewardKind;
     try {
+      // Pro with no end date and no Stripe customer was given by hand: never put an end date on it.
+      if (p?.plan === "pro" && !p.pro_until && !p.stripe_customer_id) {
+        await a.from("referrals").update({ reward: "skipped" }).eq("referred_id", referredId);
+        await countServer("referral_paid", "skipped");
+        return "skipped";
+      }
       if (p?.plan === "pro" && !p.pro_until && p.stripe_customer_id) {
         await stripe.customers.createBalanceTransaction(p.stripe_customer_id as string, {
           amount: -PRO_PLAN.pence,
@@ -102,5 +111,38 @@ export async function rewardReferrer(
   } catch (e) {
     console.error("referral reward failed", (e as Error)?.message);
     return "failed";
+  }
+}
+
+/**
+ * A friend's first payment was refunded or disputed soon after the inviter was rewarded: take the reward back, once. A
+ * credit is cancelled with an equal charge against the inviter's balance; Pro days are taken off the end of their Pro time
+ * (and Pro ends if none are left). Refunds later than CLAWBACK_DAYS are ordinary, so they leave the reward alone. Never throws.
+ */
+export async function reverseReward(
+  a: Db,
+  stripe: Pick<Stripe, "customers">,
+  referredId: string,
+  now = new Date(),
+): Promise<"reversed" | null> {
+  try {
+    const { data: row } = await a.from("referrals").select("referrer_id, rewarded_at, reward").eq("referred_id", referredId).maybeSingle();
+    if (!row || !row.rewarded_at || !["days", "credit"].includes(row.reward as string)) return null;
+    if (now.getTime() - new Date(row.rewarded_at as string).getTime() > CLAWBACK_DAYS * 864e5) return null;
+    const { data: claimed } = await a.from("referrals").update({ reward: "reversed" }).eq("referred_id", referredId).in("reward", ["days", "credit"]).select("referred_id");
+    if (!claimed || claimed.length === 0) return null;
+    const { data: p } = await a.from("profiles").select("plan, pro_until, stripe_customer_id").eq("id", row.referrer_id as string).maybeSingle();
+    if (row.reward === "credit" && p?.stripe_customer_id) {
+      await stripe.customers.createBalanceTransaction(p.stripe_customer_id as string, { amount: PRO_PLAN.pence, currency: PRO_PLAN.currency, description: "Level6 invite reward reversed: the payment was refunded" });
+    } else if (row.reward === "days" && p?.pro_until) {
+      const left = new Date(new Date(p.pro_until as string).getTime() - REFERRAL_PAID.referrerDays * 864e5);
+      if (left > now) await a.from("profiles").update({ pro_until: left.toISOString() }).eq("id", row.referrer_id as string);
+      else await a.from("profiles").update({ plan: "free", pro_until: null }).eq("id", row.referrer_id as string);
+    }
+    await countServer("referral_paid", "reversed");
+    return "reversed";
+  } catch (e) {
+    console.error("referral reversal failed", (e as Error)?.message);
+    return null;
   }
 }

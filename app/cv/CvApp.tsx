@@ -7,6 +7,7 @@ import AreaTabs from "@/components/AreaTabs";
 import MarkedList from "@/components/MarkedList";
 import type { IndicatorResult } from "@/lib/marking";
 import FeedbackAsk from "@/components/FeedbackAsk";
+import InviteStrip from "@/components/InviteStrip";
 import DocumentInput from "@/components/DocumentInput";
 import { postJson } from "@/lib/api";
 import type { CvOutput } from "@/lib/cv";
@@ -134,6 +135,7 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
             </section>
           )}
           <FeedbackAsk />
+          <InviteStrip placement="cv" />
         </div>
       )}
     </div>

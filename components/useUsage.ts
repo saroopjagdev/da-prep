@@ -15,6 +15,8 @@ export type Usage = {
   /** The engagement reward (limits above already include it once unlocked): the three steps and how far along they are. */
   /** How many more of each allowance invited friends have added (already in the limits above). */
   invited?: number;
+  /** An invited account that has not paid yet: its first month of Pro is discounted at checkout. */
+  firstMonthOffer?: boolean;
   bonus?: { unlocked: boolean; extra: number; steps: { applied: boolean; interview: boolean; practice: boolean } };
 };
 

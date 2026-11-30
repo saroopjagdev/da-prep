@@ -20,11 +20,15 @@ vi.mock("stripe", () => ({
   },
 }));
 
-const ref = vi.hoisted(() => ({ coupon: null as string | null, rewarded: [] as string[] }));
+const ref = vi.hoisted(() => ({ coupon: null as string | null, rewarded: [] as string[], reversed: [] as string[] }));
 vi.mock("@/lib/server/referral-rewards", () => ({
   friendCoupon: async () => ref.coupon,
   rewardReferrer: async (_a: unknown, _s: unknown, uid: string) => {
     ref.rewarded.push(uid);
+    return null;
+  },
+  reverseReward: async (_a: unknown, _s: unknown, uid: string) => {
+    ref.reversed.push(uid);
     return null;
   },
   paidOfferOn: () => false,
@@ -68,6 +72,7 @@ const goodPrice = { id: "price_pro", active: true, unit_amount: 999, currency: "
 beforeEach(() => {
   ref.coupon = null;
   ref.rewarded.length = 0;
+  ref.reversed.length = 0;
   calls.length = 0;
   rpcCalls.length = 0;
   dbError = null;
@@ -380,7 +385,18 @@ describe("the Season Pass", () => {
     await hook();
     event = { type: "charge.refunded", data: { object: { refunded: false, customer: "cus_1", metadata: { plan: "pass" } } } };
     await hook();
-    expect(calls).toHaveLength(0);
+    // Looking up who paid is allowed; changing anyone's plan is not.
+    expect(calls.filter((c) => ["upsert", "update", "delete"].includes(c.op))).toHaveLength(0);
+  });
+
+  it("takes back an inviter's reward when a payment is fully refunded or disputed, and not for a partial refund", async () => {
+    profileRow = { id: "friend1" };
+    event = { type: "charge.refunded", data: { object: { refunded: true, customer: "cus_f", metadata: {} } } };
+    await hook();
+    expect(ref.reversed).toEqual(["friend1"]);
+    event = { type: "charge.refunded", data: { object: { refunded: false, customer: "cus_f", metadata: {} } } };
+    await hook();
+    expect(ref.reversed).toEqual(["friend1"]);
   });
 });
 

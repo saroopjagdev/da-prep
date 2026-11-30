@@ -75,7 +75,7 @@ describe("the reward", () => {
 
 describe("claiming an invite", () => {
   const now = new Date("2026-12-01T12:00:00Z");
-  const fresh = { id: "new", created_at: "2026-11-30T12:00:00Z" };
+  const fresh = { id: "new", created_at: "2026-11-30T12:00:00Z", email_confirmed_at: "2026-11-30T12:01:00Z" };
   const owner = (userId: string | null) => fakeDb((c) => (c.table === "referral_codes" ? { data: userId ? { user_id: userId } : null } : { error: null }));
 
   it("records a new account that joins with a real code", async () => {
@@ -90,10 +90,14 @@ describe("claiming an invite", () => {
     expect(await claim(owner(null).db, fresh, "ABCD2345", now)).toEqual({ ok: false, reason: "unknown-code" });
     expect(await claim(owner("new").db, fresh, "ABCD2345", now)).toEqual({ ok: false, reason: "own-code" });
   });
+  it("refuses an account whose email address is not confirmed", async () => {
+    const unconfirmed = { id: "new", created_at: "2026-11-30T12:00:00Z", email_confirmed_at: null };
+    expect(await claim(owner("friend").db, unconfirmed, "ABCD2345", now)).toEqual({ ok: false, reason: "not-confirmed" });
+  });
   it("refuses an account that is not new, so a link cannot be added to an old account", async () => {
-    const old = { id: "old", created_at: "2026-11-01T12:00:00Z" };
+    const old = { id: "old", created_at: "2026-11-01T12:00:00Z", email_confirmed_at: "2026-11-01T12:01:00Z" };
     expect(await claim(owner("friend").db, old, "ABCD2345", now)).toEqual({ ok: false, reason: "not-new" });
-    expect(await claim(owner("friend").db, { id: "x" }, "ABCD2345", now)).toEqual({ ok: false, reason: "not-new" });
+    expect(await claim(owner("friend").db, { id: "x", email_confirmed_at: "2026-11-30T12:01:00Z" }, "ABCD2345", now)).toEqual({ ok: false, reason: "not-new" });
   });
   it("lets an account be invited only once", async () => {
     const dup = fakeDb((c) => (c.table === "referral_codes" ? { data: { user_id: "friend" } } : { error: { code: "23505" } }));

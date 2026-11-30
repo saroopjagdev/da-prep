@@ -1,6 +1,7 @@
 import { BONUS_EXTRA, FREE_GAMES, FREE_INTERVIEWS, FREE_PERIOD, FREE_PRACTICE, FREE_REVIEWS, FREE_STORIES, bonusSteps, bonusUnlocked, withBonus } from "@/lib/plans";
 import { admin, userFromRequest } from "@/lib/server/auth";
 import { limitsEnforced } from "@/lib/server/guard";
+import { friendCoupon } from "@/lib/server/referral-rewards";
 import { extraAllowance } from "@/lib/server/referrals";
 
 /**
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
     a.from("usage").select("interviews, reviews, practice, games, stories, applied").eq("user_id", user.id).eq("period", FREE_PERIOD).maybeSingle(),
   ]);
   if (profile?.plan === "pro") return Response.json({ plan: "pro", enforced: true });
-  const invited = await extraAllowance(a, user.id);
+  const [invited, offer] = await Promise.all([extraAllowance(a, user.id), friendCoupon(a, user.id)]);
   return Response.json({
     plan: "free",
     enforced: true,
@@ -30,5 +31,6 @@ export async function GET(req: Request) {
     stories: { used: counts?.stories ?? 0, limit: withBonus(FREE_STORIES, counts) + invited },
     bonus: { unlocked: bonusUnlocked(counts), extra: BONUS_EXTRA, steps: bonusSteps(counts) },
     invited,
+    firstMonthOffer: offer !== null,
   });
 }

@@ -14,5 +14,8 @@ export async function POST(req: Request) {
   } catch {
     /* an empty body is a bad code */
   }
-  return Response.json(await claim(a, user, body.code));
+  // The reason stays on the server: telling a caller whether a code exists would help someone guessing codes.
+  const result = await claim(a, user, body.code);
+  if (!result.ok && result.reason === "error") console.error("referral claim failed");
+  return Response.json({ ok: result.ok });
 }

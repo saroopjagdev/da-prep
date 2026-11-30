@@ -4,7 +4,7 @@ vi.mock("@/lib/server/funnel", () => ({ countServer: vi.fn(async () => {}) }));
 
 import { PRO_PLAN } from "@/lib/plans";
 import { REFERRAL_PAID } from "@/lib/referrals";
-import { LIVE_REFERRAL_COUPON, friendCoupon, paidOfferOn, referralCoupon, rewardReferrer } from "@/lib/server/referral-rewards";
+import { CLAWBACK_DAYS, LIVE_REFERRAL_COUPON, friendCoupon, paidOfferOn, referralCoupon, reverseReward, rewardReferrer } from "@/lib/server/referral-rewards";
 import { countServer } from "@/lib/server/funnel";
 
 type Op = [string, unknown[]];
@@ -130,5 +130,55 @@ describe("rewarding the inviter when a friend pays", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     expect(await rewardReferrer(sc.db, { customers: { createBalanceTransaction } } as never, "friend", NOW)).toBe("failed");
     expect(countServer).toHaveBeenCalledWith("webhook_failed", "referral-reward");
+  });
+});
+
+describe("never ending a permanent Pro account", () => {
+  it("skips the reward for Pro with no end date and no Stripe customer, and gives it no end date", async () => {
+    const sc = scenario({ profile: { plan: "pro", pro_until: null, stripe_customer_id: null } });
+    expect(await rewardReferrer(sc.db, stripe().stripe, "friend", NOW)).toBe("skipped");
+    expect(sc.calls.some((c) => c.table === "profiles" && has(c, "upsert"))).toBe(false);
+    expect(countServer).toHaveBeenCalledWith("referral_paid", "skipped");
+  });
+});
+
+describe("taking a reward back after a refund or dispute", () => {
+  const rewardedAt = (daysAgo: number) => new Date(NOW.getTime() - daysAgo * 864e5).toISOString();
+  /** The referral row, the claim of the reversal, and the inviter's profile. */
+  function reversal(row: unknown, profile: unknown, claimed = true) {
+    return fakeDb((c) => {
+      if (c.table === "referrals") {
+        if (has(c, "update")) return { data: claimed ? [{ referred_id: "friend" }] : [] };
+        return { data: row };
+      }
+      return { data: profile };
+    });
+  }
+  it("cancels a credit with an equal charge on the inviter's balance", async () => {
+    const sc = reversal({ referrer_id: "inviter", rewarded_at: rewardedAt(3), reward: "credit" }, { plan: "pro", pro_until: null, stripe_customer_id: "cus_9" });
+    const { stripe: s, createBalanceTransaction } = stripe();
+    expect(await reverseReward(sc.db, s, "friend", NOW)).toBe("reversed");
+    expect(createBalanceTransaction).toHaveBeenCalledWith("cus_9", expect.objectContaining({ amount: PRO_PLAN.pence }));
+    expect(countServer).toHaveBeenCalledWith("referral_paid", "reversed");
+  });
+  it("takes the Pro days back, and ends Pro if none are left", async () => {
+    const shortLeft = new Date(NOW.getTime() + 10 * 864e5).toISOString();
+    const a = reversal({ referrer_id: "inviter", rewarded_at: rewardedAt(2), reward: "days" }, { plan: "pro", pro_until: shortLeft, stripe_customer_id: null });
+    expect(await reverseReward(a.db, stripe().stripe, "friend", NOW)).toBe("reversed");
+    const upd = a.calls.filter((c) => c.table === "profiles").flatMap((c) => c.ops.filter(([o]) => o === "update").map(([, x]) => x[0] as Record<string, unknown>));
+    expect(upd[0]).toMatchObject({ plan: "free", pro_until: null });
+    const longLeft = new Date(NOW.getTime() + 50 * 864e5);
+    const b = reversal({ referrer_id: "inviter", rewarded_at: rewardedAt(2), reward: "days" }, { plan: "pro", pro_until: longLeft.toISOString(), stripe_customer_id: null });
+    await reverseReward(b.db, stripe().stripe, "friend", NOW);
+    const upd2 = b.calls.filter((c) => c.table === "profiles").flatMap((c) => c.ops.filter(([o]) => o === "update").map(([, x]) => x[0] as Record<string, unknown>));
+    expect(new Date(upd2[0].pro_until as string).getTime()).toBe(longLeft.getTime() - REFERRAL_PAID.referrerDays * 864e5);
+  });
+  it("leaves the reward alone for a late refund, a reward that was never given, or one already reversed", async () => {
+    const { stripe: s, createBalanceTransaction } = stripe();
+    expect(await reverseReward(reversal({ referrer_id: "i", rewarded_at: rewardedAt(CLAWBACK_DAYS + 5), reward: "credit" }, null).db, s, "friend", NOW)).toBeNull();
+    expect(await reverseReward(reversal({ referrer_id: "i", rewarded_at: rewardedAt(1), reward: "capped" }, null).db, s, "friend", NOW)).toBeNull();
+    expect(await reverseReward(reversal(null, null).db, s, "friend", NOW)).toBeNull();
+    expect(await reverseReward(reversal({ referrer_id: "i", rewarded_at: rewardedAt(1), reward: "credit" }, { plan: "pro", stripe_customer_id: "c" }, false).db, s, "friend", NOW)).toBeNull();
+    expect(createBalanceTransaction).not.toHaveBeenCalled();
   });
 });

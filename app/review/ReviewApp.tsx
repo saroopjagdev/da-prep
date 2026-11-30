@@ -8,6 +8,7 @@ import AreaTabs from "@/components/AreaTabs";
 import MarkedList from "@/components/MarkedList";
 import type { IndicatorResult } from "@/lib/marking";
 import FeedbackAsk from "@/components/FeedbackAsk";
+import InviteStrip from "@/components/InviteStrip";
 import DocumentInput from "@/components/DocumentInput";
 import { postJson } from "@/lib/api";
 import { AI_RULES, COMMON_QUESTIONS, countWords, type AppQuestion } from "@/lib/application-questions";
@@ -253,6 +254,7 @@ function ReviewInner({ firms }: { firms: ReviewFirm[] }) {
             <strong>A stronger opening:</strong> {review.rewrittenOpening}
           </p>
           <FeedbackAsk />
+          <InviteStrip placement="review" />
         </div>
       )}
     </div>
