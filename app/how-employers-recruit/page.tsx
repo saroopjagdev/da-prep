@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Disclosure from "@/components/Disclosure";
 import JsonLd from "@/components/JsonLd";
 import { pct, recruitmentStats } from "@/lib/recruitment-stats";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
@@ -130,7 +131,7 @@ export default function HowEmployersRecruit() {
           What employers ask
         </h2>
         <p className="text-sm">
-          We hold {s.reportedQuestions} interview questions reported by candidates across {s.employersWithQuestions} employers, each with its source.{" "}
+          We hold {s.reportedQuestions} interview questions reported by candidates across {s.employersWithQuestions} employers, {" "}
           <Link href="/interview-questions" className="underline">
             Read them by type and employer
           </Link>
@@ -138,18 +139,14 @@ export default function HowEmployersRecruit() {
         </p>
       </section>
 
-      <section className="card space-y-2 p-4 text-sm" aria-labelledby="method">
-        <h2 id="method" className="card-title">
-          How we counted, and what this does not show
-        </h2>
+      <Disclosure title="How we counted, and what this does not show">
         <ul className="list-disc space-y-1 pl-5">
           <li>Each count is how many researched employer guides record that stage or feature. A guide that does not record a stage may still have one: the research reads public employer pages and candidate reports, and some processes are not published.</li>
           <li>The {s.employers} researched employers are mostly large banks, professional services, engineering and technology firms, not every employer, so the figures describe those, not apprenticeships in general.</li>
           <li>The closed Civil Service Fast Track is left out because it is a historic process.</li>
         </ul>
-      </section>
+      </Disclosure>
 
-      <p className="text-xs text-muted">Independent research by Level6, not affiliated with any employer named.</p>
     </div>
   );
 }

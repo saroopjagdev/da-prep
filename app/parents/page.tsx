@@ -25,16 +25,13 @@ export default function Parents() {
         </p>
       </section>
 
-      <section className="card space-y-1 p-4" aria-labelledby="new-to-it">
-        <h2 id="new-to-it" className="card-title">New to degree apprenticeships?</h2>
-        <p className="text-sm text-muted">
-          Our guide for parents and carers answers the questions most families ask: whether it is a real degree, who pays, what an apprentice earns and what to check before applying.{" "}
-          <Link href="/learn/degree-apprenticeships-for-parents" className="underline">
-            Read the parents&apos; guide
-          </Link>
-          .
-        </p>
-      </section>
+      <p className="callout bg-brand-50 text-sm">
+        New to degree apprenticeships?{" "}
+        <Link href="/learn/degree-apprenticeships-for-parents" className="font-semibold underline">
+          Read the parents&apos; guide
+        </Link>{" "}
+        on whether it is a real degree, who pays and what an apprentice earns.
+      </p>
 
       <section className="space-y-2" aria-labelledby="free">
         <h2 id="free" className="section-title">What is free</h2>

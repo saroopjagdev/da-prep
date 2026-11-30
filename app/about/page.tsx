@@ -21,21 +21,17 @@ export default function About() {
         Level6 is run by {OPERATOR_NAME}. It is independent: it is not affiliated with, or endorsed by, any employer, test provider or university it mentions.
       </p>
 
-      <h2 className="card-title">How the employer information is kept current</h2>
-      <ul className="list-disc space-y-1 pl-5">
-        <li>Every opening and closing date comes from the employer&apos;s own page or the government&apos;s Find an Apprenticeship service, never from guesswork, and each row shows the day it was last checked.</li>
-        <li>A check runs every day. When a page still says what it said before, its checked date is refreshed. When an employer&apos;s page changes, a person reads it before the date on Level6 changes. Dates taken from official government adverts update from the advert itself.</li>
-        <li>Employers can close early once they have enough applicants, so always confirm on the employer&apos;s own site before you rely on a date.</li>
-      </ul>
+      <h2 className="card-title">Where dates come from</h2>
+      <p>
+        The employer&apos;s own page or the government&apos;s Find an Apprenticeship service, checked every day. Employers can close early, so confirm on their site before you rely on a date.
+      </p>
 
       <h2 className="card-title">How the practice works</h2>
       <ul className="list-disc space-y-1 pl-5">
+        <li>Tests and games use original questions in the same format and timing as the real ones. They are not the real tests.</li>
+        <li>Mock interviews and CV reviews are marked by AI. Treat the score as guidance for what to improve, not a prediction of an employer&apos;s decision.</li>
         <li>
-          Practice tests and games use original questions in the same format and timing as the real ones. They are not the real tests, and each says where a detail is approximated.
-        </li>
-        <li>Mock interviews and CV reviews are marked by AI against the question or advert you give. Treat the score as guidance for what to improve, not as a prediction of an employer&apos;s decision.</li>
-        <li>
-          What is free and what is Pro is on the <Link href="/pricing" className="underline">plans page</Link>. Your tracker and scores stay on your free account whether or not you pay.
+          What is free and what is Pro is on the <Link href="/pricing" className="underline">plans page</Link>.
         </li>
       </ul>
 
