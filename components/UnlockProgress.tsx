@@ -42,6 +42,13 @@ export default function UnlockProgress({ className = "" }: { className?: string 
           </li>
         ))}
       </ul>
+      <p>
+        Or{" "}
+        <Link href="/invite" className="underline">
+          invite a friend
+        </Link>{" "}
+        for more.
+      </p>
     </div>
   );
 }

@@ -66,6 +66,9 @@ export default function Privacy() {
           <strong>If you ask for deadline emails:</strong> the employers you chose to follow in the tracker, which emails we have already sent you (so nothing is sent twice) and a private code in the unsubscribe link. We email you when a followed employer opens and a week before it closes, and use your account email address to do it. Every email has a one-click link to stop them all, and everything here is deleted if you delete your account (consent, which you can withdraw at any time).
         </li>
         <li>
+          <strong>If you use Invite a friend:</strong> a short invite code for your account, and, when a new account joins with a code, a record linking the two accounts and whether the new account has used something (so the reward counts). Neither person is shown the other&apos;s email or name. It is deleted with either account.
+        </li>
+        <li>
           <strong>If you send us feedback:</strong> what you wrote, the rating if you gave one, and the date, kept with your account so we can read it and fix things. If you tick the box to let us show your comment on the site, we may publish
           your words with the name you typed (a first name or nickname is enough; please do not give a surname or school). We choose which comments to show, and we show only those with that permission. Ask us and we will take yours down, and it is deleted if you delete your account (consent for showing it; our legitimate interest in improving the service for reading it).
           {" "}We may ask for feedback with a small banner under your results, which remembers in your browser if you chose &ldquo;Maybe later&rdquo; or &ldquo;Don&apos;t ask again&rdquo; (nothing is sent to us), and with at most one email, sent once to an account that has used the site for a few days and never sent feedback. That email has the same one-click link to stop it as the deadline emails, and we log that it was sent so it does not go twice.
@@ -111,7 +114,7 @@ export default function Privacy() {
       <h2 className="card-title">Cookies and local storage</h2>
       <p>
         We use only what is strictly necessary: browser storage that keeps you signed in and holds your data on your
-        device. We do not use advertising or analytics cookies, and the anonymous daily totals and page-view counts need no cookie or stored identifier, so there is no cookie banner. You can clear this in
+        device, and, if you open an invite link, the invite code until you have an account. We do not use advertising or analytics cookies, and the anonymous daily totals and page-view counts need no cookie or stored identifier, so there is no cookie banner. You can clear this in
         your browser settings, which signs you out and removes local copies.
       </p>
 

@@ -38,6 +38,8 @@ export const FUNNEL_EVENTS = [
   "pro_offer_click", // they followed a Pro offer shown for a stage or a mock process (the label says which)
   "feedback_ask_view", // the "how is Level6 going?" banner was shown under a result
   "feedback_ask_click", // they pressed Great, OK or Not great in it
+  "invite_view", // the Invite a friend page was opened
+  "invite_share", // they copied or shared their invite link (the label says how)
 ] as const;
 
 /**
@@ -51,6 +53,8 @@ export const SERVER_EVENTS = [
   "pro_started", // the payment arrived and the account became Pro
   "pro_ended", // a subscription ended or lapsed and the account went back to Free
   "webhook_failed", // a Stripe webhook could not be applied (label: why), so a payer may have stayed on Free
+  "referral_joined", // a new account joined with a friend's invite code
+  "referral_qualified", // that friend used something, so the inviter's reward counted
 ] as const;
 
 export type ServerFunnelEvent = (typeof SERVER_EVENTS)[number];
@@ -112,13 +116,28 @@ const REFERRER_HOSTS: [RegExp, Source][] = [
 ];
 
 /**
+ * The social apps open links in their own browser, which sends no referrer, so a visit from them would look "direct". The
+ * browser's own name for itself still says which app it is. Only used when there is no utm_source and no referrer.
+ */
+const IN_APP: [RegExp, Source][] = [
+  [/musical_ly|bytedancewebview|tiktok|trill_/i, "tiktok"],
+  [/instagram/i, "instagram"],
+  [/FBAN|FBAV|FB_IAB|FBIOS/, "facebook"],
+  [/snapchat/i, "snapchat"],
+  [/linkedinapp/i, "linkedin"],
+];
+export function inAppSource(userAgent: string): Source | null {
+  return IN_APP.find(([re]) => re.test(userAgent))?.[1] ?? null;
+}
+
+/**
  * Which channel a visit came from. A utm_source on the link wins (when it is on the list, otherwise "other"); then the
  * referrer's host; an empty referrer is "direct". Referrers from our own site are "direct" too: they are not a source.
  */
-export function sourceFrom(referrer: string, search: string, ownHost = ""): Source {
+export function sourceFrom(referrer: string, search: string, ownHost = "", userAgent = ""): Source {
   const utm = new URLSearchParams(search).get("utm_source")?.trim().toLowerCase();
   if (utm) return isSource(utm) ? utm : "other";
-  if (!referrer) return "direct";
+  if (!referrer) return inAppSource(userAgent) ?? "direct";
   let host = "";
   try {
     host = new URL(referrer).hostname.toLowerCase();
@@ -161,7 +180,7 @@ let currentCampaign: string | null = null;
 /** The source of this page load, worked out once from the browser's own referrer and URL. */
 function source(): Source {
   if (currentSource) return currentSource;
-  currentSource = sourceFrom(document.referrer, window.location.search, window.location.hostname);
+  currentSource = sourceFrom(document.referrer, window.location.search, window.location.hostname, navigator.userAgent);
   return currentSource;
 }
 
