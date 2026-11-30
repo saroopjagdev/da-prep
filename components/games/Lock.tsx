@@ -3,23 +3,25 @@
 import { useEffect, useRef, useState } from "react";
 import { GameStage, Key, StageButton, useKeys } from "@/components/games/stage";
 import type { GameProps, GameResult } from "@/components/games/types";
-import { LOCK, lockError, lockSpec, lockTrend, segmentAt } from "@/lib/games/tasks";
+import { LOCK, lockAngle, lockError, lockHit, lockSpec, lockTrend } from "@/lib/games/tasks";
 
 const SIZE = 240;
 const C = SIZE / 2;
 const R = 100;
 
 const polar = (deg: number, r: number) => [C + r * Math.sin((deg * Math.PI) / 180), C - r * Math.cos((deg * Math.PI) / 180)] as const;
-function wedge(i: number, n: number) {
-  const [x0, y0] = polar((i * 360) / n, R);
-  const [x1, y1] = polar(((i + 1) * 360) / n, R);
-  return `M${C} ${C} L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z`;
+function wedge(from: number, to: number, r: number) {
+  const [x0, y0] = polar(from, r);
+  const [x1, y1] = polar(to, r);
+  return `M${C} ${C} L${x0} ${y0} A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x1} ${y1} Z`;
 }
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const PATTERN = ["Steady", "Speeds up and slows down", "Swings forward and back", "Unpredictable"];
 
 /**
- * Four stages of four locks, each stage harder. It is not meant to be finished: it looks at how long you stay with a hard
- * task and how you adjust. A miss sends you back to the first lock of the stage you are on.
+ * Four stages of four locks. A shaded range sweeps the dial and you stop it with the highlighted number inside it. Each
+ * stage narrows the range and changes how it moves. Missing sends you back to the very first lock. It is not meant to be
+ * finished: it looks at how long you stay with a hard task and how you adjust.
  */
 export default function Lock({ seed, onFinish }: GameProps) {
   const [stage, setStage] = useState(0);
@@ -27,10 +29,11 @@ export default function Lock({ seed, onFinish }: GameProps) {
   const [angle, setAngle] = useState(0);
   const [note, setNote] = useState("");
   const [seconds, setSeconds] = useState(0);
+  const [tries, setTries] = useState(1);
   const angleRef = useRef(0);
   const begun = useRef(0);
   const turned = useRef(0);
-  const run = useRef({ presses: 0, misses: 0, opened: 0, stagesCleared: 0, furthest: 0, errors: [] as number[], done: false });
+  const run = useRef({ presses: 0, misses: 0, opened: 0, furthest: 0, errors: [] as number[], done: false });
   const spec = lockSpec(seed, stage, round);
 
   useEffect(() => {
@@ -43,13 +46,14 @@ export default function Lock({ seed, onFinish }: GameProps) {
     turned.current = performance.now();
     let raf = 0;
     const tick = () => {
-      angleRef.current = (((performance.now() - turned.current) / 1000) * spec.speed) % 360;
+      angleRef.current = lockAngle(spec, (performance.now() - turned.current) / 1000);
       setAngle(angleRef.current);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [stage, round, spec.speed]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stage, round, tries, seed]);
 
   function finish() {
     const r = run.current;
@@ -59,19 +63,20 @@ export default function Lock({ seed, onFinish }: GameProps) {
     const trend = lockTrend(r.errors);
     const fs = Math.floor(r.furthest / LOCK.rounds);
     const fr = r.furthest % LOCK.rounds;
+    const cleared = r.furthest >= LOCK.stages * LOCK.rounds;
     const result: GameResult = {
-      headline: r.stagesCleared >= LOCK.stages ? "Every stage cleared" : `${r.opened} lock${r.opened === 1 ? "" : "s"} opened in ${mmss(secs)}`,
+      headline: cleared ? "Every lock opened" : `Furthest: stage ${fs + 1}, lock ${fr + 1}, after ${mmss(secs)}`,
       stats: [
         { label: "Time spent", value: mmss(secs) },
-        { label: "Furthest point", value: `Stage ${fs + 1}, lock ${fr + 1}` },
-        { label: "Stages cleared", value: `${r.stagesCleared} of ${LOCK.stages}` },
-        { label: "Presses", value: `${r.presses} (${r.misses} missed)` },
-        ...(trend ? [{ label: "How far off the middle you pressed", value: `${Math.round(trend.first)}° at the start, ${Math.round(trend.last)}° at the end` }] : []),
+        { label: "Furthest point", value: cleared ? "Every lock" : `Stage ${fs + 1}, lock ${fr + 1}` },
+        { label: "Fresh starts after a miss", value: String(r.misses) },
+        { label: "Presses", value: String(r.presses) },
+        ...(trend ? [{ label: "How far from the middle you pressed", value: `${Math.round(trend.first)}° at the start, ${Math.round(trend.last)}° at the end` }] : []),
       ],
       reading: [
-        "This task gets harder at every stage and is not designed to be finished. What it looks at is how long you stay with a hard task and how you adjust, not whether you complete it.",
-        secs < 60 ? "You stopped within a minute. Employers using this kind of task look at how long candidates stay with it, so it is worth noticing whether you stopped because it was hard or because you had finished with it." : secs < 180 ? `You stayed with it for ${mmss(secs)}, through a task that kept getting harder.` : `You stayed with a hard, repetitive task for ${mmss(secs)}: a persistent pattern.`,
-        trend ? (trend.last < trend.first * 0.8 ? "Your presses got closer to the middle of the number as you went: you adjusted your approach." : "Your timing did not change much as you went. A common adjustment is to watch the pointer enter the number and press a touch earlier, rather than reacting to it.") : "You made too few presses to see whether your timing changed.",
+        "This task gets harder at every stage and sends you back to the start when you miss. It is not designed to be finished. What it looks at is how long you stay with a hard task and how you adjust, not whether you complete it.",
+        secs < 60 ? "You stopped within a minute. Employers using this kind of task look at how long candidates stay with it, so it is worth noticing whether you stopped because it was hard or because you had finished with it." : secs < 180 ? `You stayed with it for ${mmss(secs)}, through a task that kept getting harder and sent you back.` : `You stayed with a hard, repetitive task for ${mmss(secs)} and started again ${r.misses} time${r.misses === 1 ? "" : "s"}: a persistent pattern.`,
+        trend ? (trend.last < trend.first * 0.8 ? "Your presses got closer to the middle of the number as you went: you adjusted your approach." : "Your timing did not change much as you went. A common adjustment is to learn each pattern: watch how the range speeds up or swings back, and press as it comes round, not once you see it.") : "You made too few presses to see whether your timing changed.",
       ],
     };
     onFinish(result);
@@ -81,45 +86,47 @@ export default function Lock({ seed, onFinish }: GameProps) {
     const r = run.current;
     if (r.done) return;
     r.presses++;
-    const hit = segmentAt(angleRef.current, spec.segments) === spec.target;
+    const hit = lockHit(angleRef.current, spec);
     r.errors.push(lockError(angleRef.current, spec.target, spec.segments));
     if (hit) {
       r.opened++;
-      if (round + 1 >= LOCK.rounds) {
-        r.stagesCleared++;
-        r.furthest = Math.max(r.furthest, Math.min(stage + 1, LOCK.stages - 1) * LOCK.rounds);
-        if (stage + 1 >= LOCK.stages) return finish();
-        setNote(`Stage ${stage + 1} cleared. The next one is harder.`);
+      r.furthest = Math.max(r.furthest, stage * LOCK.rounds + round + 1);
+      if (round + 1 < LOCK.rounds) {
+        setNote(`Lock ${round + 1} opened.`);
+        setRound(round + 1);
+      } else if (stage + 1 < LOCK.stages) {
+        setNote(`Stage ${stage + 1} cleared. The next one moves differently.`);
         setStage(stage + 1);
         setRound(0);
       } else {
-        r.furthest = Math.max(r.furthest, stage * LOCK.rounds + round + 1);
-        setNote(`Lock ${round + 1} opened.`);
-        setRound(round + 1);
+        finish();
       }
     } else {
       r.misses++;
-      setNote(`Missed. Back to the first lock of stage ${stage + 1}.`);
+      setNote("Missed. Starting again from the first lock.");
+      setStage(0);
       setRound(0);
+      setTries((t) => t + 1);
     }
   }
   useKeys((k) => k === " " && press());
 
-  const [px, py] = polar(angle, R + 6);
   const n = spec.segments;
+  const half = spec.width / 2;
+  const segWidth = 360 / n;
   return (
     <GameStage
       title="Security"
       left={`Stage ${stage + 1} of ${LOCK.stages} · Lock ${round + 1} of ${LOCK.rounds}`}
       right={mmss(seconds)}
       progress={(stage * LOCK.rounds + round) / (LOCK.stages * LOCK.rounds)}
-      status={note || "Stop the pointer on the highlighted number."}
+      status={note || "Stop the shaded range with the highlighted number inside it."}
     >
       <div className="grid place-items-center">
-        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-72 w-72" role="img" aria-label={`A lock dial with ${n} numbers. The highlighted number is ${spec.target}.`}>
+        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} className="h-72 w-72" role="img" aria-label={`A lock dial with ${n} numbers. The highlighted number is ${spec.target}. A shaded range sweeps round it: ${PATTERN[stage].toLowerCase()}.`}>
           <circle cx={C} cy={C} r={R + 8} fill="#0b1c2b" stroke="#ffffff33" strokeWidth="2" />
           {Array.from({ length: n }, (_, i) => (
-            <path key={i} d={wedge(i, n)} fill={i === spec.target ? "#14b8a6" : i % 2 ? "#1f3b52" : "#274a66"} stroke="#0b1c2b" strokeWidth="1.5" />
+            <path key={i} d={wedge(i * segWidth, (i + 1) * segWidth, R)} fill={i === spec.target ? "#14b8a6" : i % 2 ? "#1f3b52" : "#274a66"} stroke="#0b1c2b" strokeWidth="1.5" />
           ))}
           {Array.from({ length: n }, (_, i) => {
             const [x, y] = polar(((i + 0.5) * 360) / n, R * (n > 12 ? 0.8 : 0.72));
@@ -129,11 +136,11 @@ export default function Lock({ seed, onFinish }: GameProps) {
               </text>
             );
           })}
+          <path d={wedge(angle - half, angle + half, R + 6)} fill="#fbbf24" fillOpacity="0.42" stroke="#fbbf24" strokeOpacity="0.9" strokeWidth="1.5" strokeLinejoin="round" />
           <circle cx={C} cy={C} r="14" fill="#0b1c2b" />
-          <line x1={C} y1={C} x2={px} y2={py} stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />
-          <circle cx={px} cy={py} r="6" fill="#fbbf24" />
         </svg>
       </div>
+      <p className="mt-1 text-center text-xs text-white/60">{PATTERN[stage]}</p>
       <div className="mt-3 flex flex-wrap justify-center gap-3">
         <StageButton kind="primary" onClick={press}>
           Stop <Key>Space</Key>

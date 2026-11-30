@@ -25,6 +25,7 @@ import { MAX_QUESTIONS, STAGE_LABEL, STAGES, type ScoreResult, type Stage, type 
 import MarkedList from "@/components/MarkedList";
 import { bandFor, indicatorShare, type IndicatorResult } from "@/lib/interview-anchors";
 import { useSector } from "@/lib/prefs";
+import DocumentInput from "@/components/DocumentInput";
 import { SECTOR_BY_ID, SECTORS } from "@/lib/sectors";
 import { useCollection } from "@/lib/store";
 import type { SessionRecord } from "@/lib/types";
@@ -542,25 +543,8 @@ function InterviewInner({
               </Link>
             </p>
           )}
-          <label className="label">
-            Job advert {firm && <span className="font-normal text-muted">(optional when you pick an employer)</span>}
-            <textarea
-              className="input mt-1.5 h-40 font-normal"
-              placeholder="Paste the degree apprenticeship job advert here"
-              value={jobAd}
-              onChange={(e) => setJobAd(e.target.value)}
-              maxLength={6000}
-            />
-          </label>
-          <label className="label">
-            CV or personal statement <span className="font-normal text-muted">(optional)</span>
-            <textarea
-              className="input mt-1.5 h-28 font-normal"
-              value={cv}
-              onChange={(e) => setCv(e.target.value)}
-              maxLength={6000}
-            />
-          </label>
+          <DocumentInput what="job advert" note={firm ? "(optional when you pick an employer)" : undefined} value={jobAd} onChange={setJobAd} maxChars={6000} rows={8} />
+          <DocumentInput what="CV or personal statement" note="(optional)" value={cv} onChange={setCv} maxChars={6000} rows={6} />
           <p className="text-xs text-muted">
             Don&apos;t include your address, phone number or other personal details. Text is sent to an AI service to
             generate questions and feedback.

@@ -7,7 +7,7 @@ import AreaTabs from "@/components/AreaTabs";
 import MarkedList from "@/components/MarkedList";
 import type { IndicatorResult } from "@/lib/marking";
 import FeedbackAsk from "@/components/FeedbackAsk";
-import FileTextPicker from "@/components/FileTextPicker";
+import DocumentInput from "@/components/DocumentInput";
 import { postJson } from "@/lib/api";
 import type { CvOutput } from "@/lib/cv";
 
@@ -44,11 +44,7 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
         want your own words.
       </p>
 
-      <FileTextPicker what="CV" onText={setText} maxChars={8000} />
-      <label className="block text-sm font-medium">
-        Your CV (upload above, or paste the text here)
-        <textarea className="mt-2.5 h-64 w-full input font-normal" value={text} onChange={(e) => setText(e.target.value)} maxLength={8000} />
-      </label>
+      <DocumentInput what="CV" value={text} onChange={setText} maxChars={8000} rows={12} />
       <label className="block text-sm font-medium">
         Employer (optional, to check tailoring)
         <select className="input mt-2.5 block !w-auto font-normal" value={firm} onChange={(e) => setFirm(e.target.value)}>
@@ -60,10 +56,7 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
           ))}
         </select>
       </label>
-      <label className="block text-sm font-medium">
-        Job advert (optional)
-        <textarea className="mt-2.5 h-28 w-full input font-normal" value={jobAd} onChange={(e) => setJobAd(e.target.value)} maxLength={6000} />
-      </label>
+      <DocumentInput what="job advert" note="(optional, for tailoring)" value={jobAd} onChange={setJobAd} maxChars={6000} rows={6} />
 
       <p className="callout bg-brand-50 text-sm">
         <strong>Your privacy.</strong> Before anything is analysed we automatically remove email addresses, phone
