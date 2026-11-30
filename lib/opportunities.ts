@@ -528,6 +528,31 @@ export const WINDOWS: WindowEntry[] = [
     confidence: "official",
     checked: "2026-11-30",
   },
+  {
+    name: "Binnies",
+    source: "https://www.binnies.com/careers/early-careers/",
+    state: "not-announced",
+    note: "The early careers page describes Level 6 degree apprenticeships but gives no dates, and its vacancies page showed no apprenticeship roles when we read it.",
+    confidence: "official",
+    checked: "2026-11-30",
+  },
+  {
+    name: "Cala Group",
+    source: "https://cala.co.uk/careers/early-careers/degree-apprenticeships",
+    state: "not-announced",
+    opensLabel: "Advertised throughout the year",
+    note: "The page says degree apprenticeship placements are advertised on the vacancies page throughout the year. It gives no dates.",
+    confidence: "official",
+    checked: "2026-11-30",
+  },
+  {
+    name: "Accenture",
+    source: "https://www.accenture.com/gb-en/careers/local/apprenticeships",
+    state: "not-announced",
+    note: "The apprenticeships page gives no dates and the job board listed no roles when we read it. The 2027 Newcastle Software Engineering degree apprenticeship advert closed on 16 July 2026.",
+    confidence: "official",
+    checked: "2026-11-30",
+  },
 ];
 
 export type Status = "open" | "opening-soon" | "not-announced" | "closed" | "not-confirmed";
