@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Disclosure from "@/components/Disclosure";
 
 export const metadata = {
   title: "Tips",
@@ -71,8 +72,7 @@ export default function Tips() {
       <div className="space-y-3">
         <h1 className="page-title">Tips for each stage</h1>
         <p className="lead">
-          Practical advice for the parts of a degree apprenticeship application that most people find hardest. Formats
-          vary between employers, so check the instructions you are sent.
+          Practical advice for the parts of an application most people find hardest.
         </p>
         <nav aria-label="On this page" className="flex flex-wrap gap-2 pt-1">
           {sections.map((s) => (
@@ -90,26 +90,31 @@ export default function Tips() {
             <p className="text-sm text-muted">{s.intro}</p>
           </div>
           <ul className="space-y-2.5 text-sm leading-relaxed">
-            {s.tips.map((t) => (
+            {s.tips.slice(0, 3).map((t) => (
               <li key={t} className="flex gap-3">
                 <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" />
                 {t}
               </li>
             ))}
           </ul>
+          {s.tips.length > 3 && (
+            <Disclosure title={`${s.tips.length - 3} more tips`}>
+              <ul className="space-y-2.5 leading-relaxed">
+                {s.tips.slice(3).map((t) => (
+                  <li key={t} className="flex gap-3">
+                    <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </Disclosure>
+          )}
           <Link href={s.cta.href} className="btn btn-secondary">
             {s.cta.label}
           </Link>
         </section>
       ))}
 
-      <p className="text-xs text-muted">
-        General guidance drawn from common practice. It isn&apos;t specific to any employer.{" "}
-        <Link href="/guide" className="underline">
-          See the full process
-        </Link>
-        .
-      </p>
     </div>
   );
 }

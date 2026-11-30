@@ -46,11 +46,9 @@ export default function Tests() {
       <AreaTabs area="tests" current="/tests" />
       <div className="max-w-2xl space-y-2">
         <h1 className="page-title">Employer-style practice tests</h1>
-        <p className="lead">
-          Practise the online assessments employers use, in the same format and timing, with original questions. They are not the real tests. Tests marked &ldquo;Some details approximated&rdquo; follow what the provider publishes and say on the test where it does not.
-        </p>
+        <p className="lead">Original questions in the same format and timing as the real tests.</p>
       </div>
-      <AccountNote>Taking a test needs a free account: you get 1 free practice test (2 more when you do any two of: apply through the tracker, take a mock interview, start a practice test), and Pro is unlimited.</AccountNote>
+      <AccountNote>A free account includes a free practice test, and Pro is unlimited.</AccountNote>
       {groups.map((g) => (
         <section key={g.title} className="space-y-2" aria-labelledby={`g-${g.title.replace(/\W+/g, "-").toLowerCase()}`}>
           <div>

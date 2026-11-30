@@ -156,14 +156,65 @@ export function ticketTrials(seed: number, count: number): Ticket[] {
  * first lock of that stage. It is built so that most people cannot finish: what it looks at is how long you stay with a hard
  * task and how you adjust, not whether you complete it.
  */
-export const LOCK = { stages: 4, rounds: 4, segments: [10, 12, 16, 20] } as const;
+export const LOCK = { stages: 4, rounds: 4, segments: [10, 12, 16, 20], widths: [64, 44, 30, 18] } as const;
 
-/** A lock's highlighted number, how many numbers are on the dial, and how fast it turns (degrees a second). */
-export function lockSpec(seed: number, stage: number, round: number): { target: number; speed: number; segments: number } {
-  const segments = LOCK.segments[Math.min(stage, LOCK.stages - 1)];
-  const r = rng(seed + stage * 7919 + round * 977);
-  return { target: r.int(0, segments - 1), speed: 140 + stage * 95 + round * 25, segments };
+/** How the shaded range moves. Each stage adds a harder pattern. */
+export type LockMotion = "steady" | "surge" | "back-and-forth" | "erratic";
+const MOTIONS: LockMotion[] = ["steady", "surge", "back-and-forth", "erratic"];
+
+export type LockSpec = {
+  target: number;
+  segments: number;
+  /** Width of the shaded range in degrees: a press counts when it covers the middle of the highlighted number. */
+  width: number;
+  motion: LockMotion;
+  /** Base speed, degrees a second. */
+  speed: number;
+  /** Seconds for one cycle of the speed-up or swing. */
+  period: number;
+  dir: 1 | -1;
+  phase: number;
+};
+
+/** A lock: the highlighted number, the width of the shaded range, and the pattern it moves in. Later stages are narrower, faster and less regular. */
+export function lockSpec(seed: number, stage: number, round: number): LockSpec {
+  const st = Math.min(stage, LOCK.stages - 1);
+  const r = rng(seed + st * 7919 + round * 977);
+  return {
+    target: r.int(0, LOCK.segments[st] - 1),
+    segments: LOCK.segments[st],
+    width: LOCK.widths[st] * (1 - 0.14 * round),
+    motion: MOTIONS[st],
+    speed: 120 + st * 40 + round * 22,
+    period: 2.4 - st * 0.3 - round * 0.1,
+    dir: r.next() < 0.5 ? 1 : -1,
+    phase: r.next() * Math.PI * 2,
+  };
 }
+
+/** Where the middle of the shaded range is, in degrees (0 at the top, clockwise positive), t seconds after the lock appeared. */
+export function lockAngle(spec: LockSpec, t: number): number {
+  const w = (2 * Math.PI) / spec.period;
+  const v = spec.speed;
+  let a: number;
+  switch (spec.motion) {
+    case "steady":
+      a = v * t;
+      break;
+    case "surge": // slow, then fast: the speed swings between about 15% and 185% of the base
+      a = v * t + (v * 0.85 * (1 - Math.cos(w * t))) / w;
+      break;
+    case "back-and-forth": // drifts forward, but swings back hard enough to reverse
+      a = v * 0.35 * t + ((v * 1.6) / w) * Math.sin(w * t);
+      break;
+    default: // erratic: a drift with two swings of different lengths, so it speeds up, stalls and reverses unevenly
+      a = v * 0.4 * t + ((v * 1.5) / w) * Math.sin(w * t + spec.phase) + ((v * 0.9) / (w * 2.7)) * Math.sin(w * 2.7 * t);
+  }
+  return spec.dir * a;
+}
+
+/** Whether a press at this moment opens the lock: the shaded range covers the middle of the highlighted number. */
+export const lockHit = (angle: number, spec: LockSpec) => lockError(angle, spec.target, spec.segments) <= spec.width / 2;
 
 /** Which segment of the dial the pointer is on, with 0 at the top turning clockwise. */
 export const segmentAt = (angle: number, segments = 10) => Math.floor((((angle % 360) + 360) % 360) / (360 / segments));

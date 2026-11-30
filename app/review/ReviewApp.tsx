@@ -8,7 +8,7 @@ import AreaTabs from "@/components/AreaTabs";
 import MarkedList from "@/components/MarkedList";
 import type { IndicatorResult } from "@/lib/marking";
 import FeedbackAsk from "@/components/FeedbackAsk";
-import FileTextPicker from "@/components/FileTextPicker";
+import DocumentInput from "@/components/DocumentInput";
 import { postJson } from "@/lib/api";
 import { AI_RULES, COMMON_QUESTIONS, countWords, type AppQuestion } from "@/lib/application-questions";
 import { FIRM_GROUPS, type FirmOption } from "@/lib/firms/groups";
@@ -179,18 +179,13 @@ function ReviewInner({ firms }: { firms: ReviewFirm[] }) {
         </div>
       )}
 
-      <FileTextPicker what="document" onText={setText} maxChars={6000} />
-      <label className="block text-sm font-medium">
-        Your text
-        <textarea className="mt-2.5 h-48 w-full input font-normal" value={text} onChange={(e) => setText(e.target.value)} maxLength={6000} />
-        <span className={`mt-1 block text-xs ${wordLimit && words > wordLimit ? "text-coral-600" : "text-muted"}`}>
+      <DocumentInput what="text to review" value={text} onChange={setText} maxChars={6000} rows={10} />
+      {text && (
+        <p className={`text-xs ${wordLimit && words > wordLimit ? "text-coral-600" : "text-muted"}`}>
           {words} words{wordLimit ? ` of ${wordLimit}${words > wordLimit ? ": over the limit" : ""}` : ""}
-        </span>
-      </label>
-      <label className="block text-sm font-medium">
-        Job advert (optional, for tailoring)
-        <textarea className="mt-2.5 h-28 w-full input font-normal" value={jobAd} onChange={(e) => setJobAd(e.target.value)} maxLength={6000} />
-      </label>
+        </p>
+      )}
+      <DocumentInput what="job advert" note="(optional, for tailoring)" value={jobAd} onChange={setJobAd} maxChars={6000} rows={6} />
       <p className="text-xs text-muted">Remove names, addresses and contact details first. Text is sent to an AI service.</p>
 
       <details className="card p-4 text-sm">

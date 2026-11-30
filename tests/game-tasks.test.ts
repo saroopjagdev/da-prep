@@ -4,7 +4,9 @@ import {
   BALLOON_COLOURS,
   EEFRT,
   LOCK,
+  lockAngle,
   lockError,
+  lockHit,
   lockTrend,
   TOWER_DISCS,
   TOWER_DISTANCES,
@@ -118,23 +120,59 @@ describe("lock", () => {
     expect(segmentAt(359, 20)).toBe(19);
     expect(segmentAt(18, 20)).toBe(1);
   });
-  it("has four stages of four locks, each stage with more and narrower numbers and a faster dial, so the last is out of reach", () => {
+  it("has four stages of four locks, each with a narrower range, a faster base speed and a harder movement pattern", () => {
     expect(LOCK.stages).toBe(4);
     expect(LOCK.rounds).toBe(4);
-    for (let stage = 0; stage < LOCK.stages; stage++)
+    const motions: string[] = [];
+    for (let stage = 0; stage < LOCK.stages; stage++) {
+      motions.push(lockSpec(9, stage, 0).motion);
       for (let round = 0; round < LOCK.rounds; round++) {
         const s = lockSpec(9, stage, round);
         expect(s.segments).toBe(LOCK.segments[stage]);
         expect(s.target).toBeGreaterThanOrEqual(0);
         expect(s.target).toBeLessThan(s.segments);
-        if (round > 0) expect(s.speed).toBeGreaterThan(lockSpec(9, stage, round - 1).speed);
-        if (stage > 0) expect(s.speed).toBeGreaterThan(lockSpec(9, stage - 1, round).speed);
+        if (round > 0) {
+          expect(s.speed).toBeGreaterThan(lockSpec(9, stage, round - 1).speed);
+          expect(s.width).toBeLessThan(lockSpec(9, stage, round - 1).width);
+        }
+        if (stage > 0) expect(s.width).toBeLessThan(lockSpec(9, stage - 1, round).width);
       }
-    // How long the pointer is inside the highlighted number: shrinks every stage, and in the last stage is well under a human reaction time.
-    const window = (stage: number, round: number) => (360 / lockSpec(1, stage, round).segments / lockSpec(1, stage, round).speed) * 1000;
-    for (let stage = 1; stage < LOCK.stages; stage++) expect(window(stage, 0)).toBeLessThan(window(stage - 1, 0));
-    expect(window(LOCK.stages - 1, LOCK.rounds - 1)).toBeLessThan(60);
-    expect(window(0, 0)).toBeGreaterThan(150);
+    }
+    expect(motions).toEqual(["steady", "surge", "back-and-forth", "erratic"]);
+    expect(lockSpec(1, 3, 3).width).toBeLessThan(12);
+    expect(lockSpec(1, 0, 0).width).toBeGreaterThan(55);
+  });
+  it("moves steadily in stage one, speeds up and slows in stage two, and reverses in stages three and four", () => {
+    const velocities = (stage: number) => {
+      const s = lockSpec(4, stage, 1);
+      const v: number[] = [];
+      for (let t = 0; t < 6; t += 0.01) v.push((lockAngle(s, t + 0.01) - lockAngle(s, t)) / 0.01 / s.dir);
+      return v;
+    };
+    const steady = velocities(0);
+    expect(Math.max(...steady) - Math.min(...steady)).toBeLessThan(1e-6);
+    const surge = velocities(1);
+    expect(Math.min(...surge)).toBeGreaterThan(0);
+    expect(Math.max(...surge) / Math.min(...surge)).toBeGreaterThan(5);
+    for (const stage of [2, 3]) {
+      const v = velocities(stage);
+      expect(Math.min(...v)).toBeLessThan(0);
+      expect(Math.max(...v)).toBeGreaterThan(0);
+    }
+  });
+  it("is deterministic and can turn either way", () => {
+    expect(lockAngle(lockSpec(5, 2, 1), 1.7)).toBe(lockAngle(lockSpec(5, 2, 1), 1.7));
+    const dirs = new Set(Array.from({ length: 40 }, (_, i) => lockSpec(i, 0, 0).dir));
+    expect(dirs.size).toBe(2);
+  });
+  it("opens the lock when the shaded range covers the middle of the highlighted number", () => {
+    const s = { ...lockSpec(1, 0, 0), target: 0, segments: 10, width: 20 };
+    expect(lockHit(18, s)).toBe(true);
+    expect(lockHit(26, s)).toBe(true);
+    expect(lockHit(29, s)).toBe(false);
+    expect(lockHit(180, s)).toBe(false);
+    expect(lockHit(-5, s)).toBe(false);
+    expect(lockHit(10, { ...s, width: 60 })).toBe(true);
   });
   it("measures how far a press landed from the middle of the highlighted number", () => {
     expect(lockError(18, 0, 10)).toBeCloseTo(0);

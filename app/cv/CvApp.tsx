@@ -7,7 +7,7 @@ import AreaTabs from "@/components/AreaTabs";
 import MarkedList from "@/components/MarkedList";
 import type { IndicatorResult } from "@/lib/marking";
 import FeedbackAsk from "@/components/FeedbackAsk";
-import FileTextPicker from "@/components/FileTextPicker";
+import DocumentInput from "@/components/DocumentInput";
 import { postJson } from "@/lib/api";
 import type { CvOutput } from "@/lib/cv";
 
@@ -38,17 +38,9 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
       <AreaTabs area="feedback" current="/cv" />
       <h1 className="page-title">CV checker</h1>
       <SignInNotice what="the CV checker" />
-      <p className="text-muted">
-        Get feedback on your CV for a degree apprenticeship application. It is written for school leavers: grades first,
-        evidence over claims, and clear results. Write your CV yourself and use the feedback to improve it. Employers
-        want your own words.
-      </p>
+      <p className="lead">Feedback on your CV for degree apprenticeship applications: grades first, evidence over claims, clear results.</p>
 
-      <FileTextPicker what="CV" onText={setText} maxChars={8000} />
-      <label className="block text-sm font-medium">
-        Your CV (upload above, or paste the text here)
-        <textarea className="mt-2.5 h-64 w-full input font-normal" value={text} onChange={(e) => setText(e.target.value)} maxLength={8000} />
-      </label>
+      <DocumentInput what="CV" value={text} onChange={setText} maxChars={8000} rows={12} />
       <label className="block text-sm font-medium">
         Employer (optional, to check tailoring)
         <select className="input mt-2.5 block !w-auto font-normal" value={firm} onChange={(e) => setFirm(e.target.value)}>
@@ -60,20 +52,10 @@ function CvInner({ firms }: { firms: { slug: string; name: string }[] }) {
           ))}
         </select>
       </label>
-      <label className="block text-sm font-medium">
-        Job advert (optional)
-        <textarea className="mt-2.5 h-28 w-full input font-normal" value={jobAd} onChange={(e) => setJobAd(e.target.value)} maxLength={6000} />
-      </label>
+      <DocumentInput what="job advert" note="(optional, for tailoring)" value={jobAd} onChange={setJobAd} maxChars={6000} rows={6} />
 
       <p className="callout bg-brand-50 text-sm">
-        <strong>Your privacy.</strong> Before anything is analysed we automatically remove email addresses, phone
-        numbers, postcodes, links and dates of birth. We can&apos;t spot names or street addresses, so please take those
-        out yourself. The text is then sent to an AI service, and we don&apos;t keep your CV.
-      </p>
-      <p className="text-xs text-muted">
-        Some employers restrict AI help or outside coaching in applications. Check their rules, and use this feedback to
-        improve your own writing rather than to replace it. Feedback is practice only and can&apos;t promise any
-        result.
+        <strong>Privacy.</strong> We remove emails, phone numbers, postcodes, links and dates of birth before analysis, and we don&apos;t keep your CV. Take out names and street addresses yourself. Some employers restrict AI help, so check their rules and use this to improve your own writing.
       </p>
       {error && (
         <p role="alert" className="callout bg-coral-50 text-coral-600">
