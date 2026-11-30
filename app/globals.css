@@ -113,6 +113,52 @@ body {
     transform: translateY(-2px);
   }
 
+  /* Any card that is itself a link or button responds to the pointer, without each page opting in. */
+  a.card,
+  button.card {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  a.card:hover,
+  button.card:hover {
+    border-color: var(--color-brand-600);
+    box-shadow: 0 2px 4px rgba(27, 40, 41, 0.06), 0 14px 28px -12px rgba(27, 40, 41, 0.24);
+    transform: translateY(-2px);
+  }
+  a.card:active,
+  button.card:active,
+  .card-hover:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(27, 40, 41, 0.08);
+  }
+  a.card:focus-visible,
+  .card-hover:focus-visible {
+    outline: 3px solid rgba(26, 144, 150, 0.45);
+    outline-offset: 2px;
+  }
+
+  /* Collapsible blocks and table rows light up under the pointer. */
+  details > summary {
+    transition: background 0.15s ease, color 0.15s ease;
+    border-radius: 0.75rem;
+  }
+  details > summary:hover {
+    background: var(--color-brand-50);
+    color: var(--color-brand-700);
+  }
+  details[open] > summary {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  tbody tr {
+    transition: background 0.12s ease;
+  }
+  tbody tr:hover {
+    background: rgba(0, 126, 130, 0.04);
+  }
+  .chip:active {
+    transform: scale(0.97);
+  }
+
   .btn {
     display: inline-flex;
     align-items: center;
