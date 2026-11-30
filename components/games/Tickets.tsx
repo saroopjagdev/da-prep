@@ -13,7 +13,7 @@ const pct = (n: number, d: number) => (d ? `${Math.round((100 * n) / d)}%` : "no
 function Shape({ shape }: { shape: TicketShape }) {
   const f = { fill: "#0f766e" };
   return (
-    <svg viewBox="0 0 100 100" className="h-16 w-16" aria-label={`A ${shape}`} role="img">
+    <svg viewBox="0 0 100 100" className="h-12 w-12" aria-label={`A ${shape}`} role="img">
       {shape === "circle" && <circle cx="50" cy="50" r="36" {...f} />}
       {shape === "oval" && <ellipse cx="50" cy="50" rx="42" ry="28" {...f} />}
       {shape === "square" && <rect x="16" y="16" width="68" height="68" {...f} />}
@@ -56,20 +56,22 @@ export default function Tickets({ seed, onFinish }: GameProps) {
   const hint = i < HINT_TRIALS;
   return (
     <GameStage title="Tickets" left={`Ticket ${i + 1} of ${COUNT}`} progress={i / COUNT} status={hint ? "Top of the screen: is the number low (left) or high (right)? Bottom: does the shape have corners (right) or none (left)?" : "The reminders have gone. Where the ticket sits tells you what to judge."}>
-      <div className="relative mx-auto h-64 max-w-sm rounded-2xl border border-white/20 bg-white/5">
-        <div className="absolute inset-x-0 top-1/2 border-t border-dashed border-white/25" aria-hidden="true" />
-        {hint && (
-          <>
-            <span className="absolute left-3 top-2 text-xs font-semibold text-white/60">NUMBER: low ← → high</span>
-            <span className="absolute bottom-2 left-3 text-xs font-semibold text-white/60">SHAPE: no corners ← → corners</span>
-          </>
-        )}
-        {live && (
-          <div className={`absolute left-1/2 grid w-40 -translate-x-1/2 place-items-center gap-1 rounded-xl bg-white py-3 shadow-lg ${t.where === "top" ? "top-7" : "bottom-7"}`} role="img" aria-label={`A ticket with the number ${t.number} and a ${t.shape}, ${t.where === "top" ? "at the top" : "at the bottom"}`}>
-            <span className="text-3xl font-extrabold text-slate-800">{t.number}</span>
-            <Shape shape={t.shape} />
+      <div className="mx-auto grid max-w-sm grid-rows-2 overflow-hidden rounded-2xl border border-white/20 bg-white/5">
+        {(["top", "bottom"] as const).map((half) => (
+          <div key={half} className={`relative flex h-36 items-center justify-center ${half === "top" ? "border-b border-dashed border-white/25" : ""}`}>
+            {hint && (
+              <span className={`absolute left-3 text-xs font-semibold text-white/60 ${half === "top" ? "top-2" : "bottom-2"}`}>
+                {half === "top" ? "NUMBER: low ← → high" : "SHAPE: no corners ← → corners"}
+              </span>
+            )}
+            {live && t.where === half && (
+              <div className="flex items-center gap-5 rounded-xl bg-white px-7 py-2 shadow-lg" role="img" aria-label={`Ticket: number ${t.number}, ${t.shape}, in the ${half} half`}>
+                <span className="text-4xl font-extrabold text-slate-800">{t.number}</span>
+                <Shape shape={t.shape} />
+              </div>
+            )}
           </div>
-        )}
+        ))}
       </div>
       <div className="mt-5 flex justify-center gap-3">
         <StageButton onClick={() => respond("L")} label="Left answer">

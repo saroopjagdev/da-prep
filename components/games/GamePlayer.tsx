@@ -20,6 +20,7 @@ import Lengths from "@/components/games/Lengths";
 import Lock from "@/components/games/Lock";
 import { MoneyShare, MoneyTrust } from "@/components/games/Money";
 import Stop from "@/components/games/Stop";
+import NightDay from "@/components/games/NightDay";
 import Tickets from "@/components/games/Tickets";
 import Tower from "@/components/games/Tower";
 import type { GameComponent, GameResult } from "@/components/games/types";
@@ -42,6 +43,7 @@ const COMPONENTS: Record<string, GameComponent> = {
   arrows: Arrows,
   direction: Direction,
   tickets: Tickets,
+  "night-day": NightDay,
   security: Lock,
   "easy-or-hard": Effort,
   lengths: Lengths,

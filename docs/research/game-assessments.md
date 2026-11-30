@@ -19,7 +19,8 @@ Up to nine tasks, chosen by the employer. Practice sites list 10 to 16 names; no
 | Sequence | Tiles light in order; click back in order. | Medium |
 | Analysis | Timed multiple choice from tables and charts. | Low |
 | Emotions | Read an expression. | Low |
-| Team Sales, Energy, Balance, Predict (Night and Day), Pattern | Names reported; mechanics not described in any source we could read. | Very low |
+| Team Sales, Energy, Balance, Pattern | Names reported; mechanics not described in any source we could read. | Very low |
+| Predict ("Night and Day") | Eight abstract icons shown two at a time (each icon in two pairs), 3 seconds to pick Night (left) or Day (right), changeable until time ends; the real outcome fills the screen for about 2 seconds with no points or ticks; 8 unscored practice rounds then 80 scored; a 0 to 10 confidence slider on the last 8. Each pair leans one way most of the time, not always (strongest about 4 in 5; Arctic Shores publishes no probabilities, ours are our own). Scored on how often the likelier side is backed after the first 16 scored rounds. Sources: benchkithq.com Predict guide (candidate recording, Sept 2026) and gametestprep.com Predict page, which describes a different cue-card variant (1 to 3 of 4 cards, about 60 forecasts); candidatefalcon.com returned only a description. | Low to medium (one detailed source, one differing) |
 
 ### pymetrics / Harver Behavioural (Unilever, BCG, JP Morgan, Accenture, Goldman reported)
 Harver says "12+" games, about 25 minutes, no right answers, traits: effort, risk tolerance, decision making, attention, focus, learning, fairness, generosity, emotion. Most games are classic neuroscience paradigms.
