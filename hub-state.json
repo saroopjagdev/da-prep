@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29",
+ "checked": "2026-11-30",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -451,16 +451,6 @@
    "status": "open",
    "apply": "https://higherin.com/jobs/46292/forvis-mazars/tax-indirect-tax-school-leaver-apprenticeship-leeds-september-2027"
   },
-  "910ad731-9670-4dcb-8937-8de231e9e8bb": {
-   "id": "910ad731-9670-4dcb-8937-8de231e9e8bb",
-   "employer": "Forvis Mazars",
-   "title": "Audit Mid Market School Leaver Apprenticeship 2027",
-   "level": "7",
-   "location": "Leeds, Glasgow, Milton Keynes",
-   "deadline": "2026-11-30",
-   "status": "closing_soon",
-   "apply": "https://higherin.com/jobs/46247/forvis-mazars/audit-mid-market-school-leaver-leeds-september-2027"
-  },
   "999348b1-4966-461c-95e2-ddba84b35694": {
    "id": "999348b1-4966-461c-95e2-ddba84b35694",
    "employer": "PwC",
@@ -500,6 +490,16 @@
    "deadline": "",
    "status": "open",
    "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipreadingautumn2027/c64431b0-934c-5407-5f5b-7afe72394d87"
+  },
+  "574b6df9-1012-4022-8cb9-ce2257d79d69": {
+   "id": "574b6df9-1012-4022-8cb9-ce2257d79d69",
+   "employer": "KPMG",
+   "title": "2027 Audit Apprenticeship",
+   "level": "7",
+   "location": "Multiple UK locations",
+   "deadline": "",
+   "status": "open",
+   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipsauditapprenticeshiplondonautumn2027/638ea412-944f-86c7-dff0-85e72feb1095"
   },
   "b62fe570-0c05-48cc-9fbb-420634dcb7df": {
    "id": "b62fe570-0c05-48cc-9fbb-420634dcb7df",
@@ -590,6 +590,16 @@
    "deadline": "2026-10-31",
    "status": "reference_only",
    "apply": "https://search.jobs.barclays/job/northampton/2027-business-banking-degree-apprenticeship-programme-northampton/13015/100491335424"
+  },
+  "910ad731-9670-4dcb-8937-8de231e9e8bb": {
+   "id": "910ad731-9670-4dcb-8937-8de231e9e8bb",
+   "employer": "Forvis Mazars",
+   "title": "Audit Mid Market School Leaver Apprenticeship 2027",
+   "level": "7",
+   "location": "Leeds, Glasgow, Milton Keynes",
+   "deadline": "2026-11-30",
+   "status": "reference_only",
+   "apply": "https://higherin.com/jobs/46247/forvis-mazars/audit-mid-market-school-leaver-leeds-september-2027"
   },
   "169c254a-ffac-4328-a284-7b2b48891f23": {
    "id": "169c254a-ffac-4328-a284-7b2b48891f23",
@@ -990,16 +1000,6 @@
    "deadline": "",
    "status": "reference_only",
    "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipleedsautumn2027/b52cb116-84a4-da22-3515-3491c4a9e46f"
-  },
-  "1d362583-30c5-4197-b688-cf695bef3a31": {
-   "id": "1d362583-30c5-4197-b688-cf695bef3a31",
-   "employer": "KPMG",
-   "title": "Tax Apprenticeship Bristol Autumn 2027",
-   "level": "7",
-   "location": "Bristol",
-   "deadline": "",
-   "status": "reference_only",
-   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipbristolautumn2027/05535102-b525-2c44-857f-9368f7006e33"
   }
  }
 }
