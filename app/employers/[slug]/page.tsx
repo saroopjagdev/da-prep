@@ -11,6 +11,8 @@ import { LITE_EMPLOYERS, liteBySlug } from "@/lib/lite-employers";
 import Disclosure from "@/components/Disclosure";
 import ShareButton from "@/components/ShareButton";
 import { logoPath } from "@/lib/logos";
+import FollowBox from "@/components/FollowBox";
+import { alertKey } from "@/lib/alerts";
 import { opportunityRows } from "@/lib/opportunities";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
 import { pageMeta } from "@/lib/site";
@@ -88,6 +90,7 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
   const oaTests = extraOaTests(firm);
   const advice = extraAdvice(firm);
   const status = statusOf(firm.slug);
+  const followRow = opportunityRows(new Date()).find((x) => x.slug === firm.slug);
   const family = sectorFamily(firm.sector);
   const similar = FIRMS.filter((f) => f.slug !== firm.slug && sectorFamily(f.sector) === family).slice(0, 8);
   const links = practiceLinks(firm);
@@ -143,6 +146,8 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
           <ShareButton title={`${firm.name} degree apprenticeship guide`} text={`How the ${firm.name} degree apprenticeship application works, with dates and tips`} label="Share" />
         </div>
       </header>
+
+      {followRow && <FollowBox employerKey={alertKey(followRow)} name={firm.name} path={`/employers/${firm.slug}`} placement="guide-top" />}
 
       <section aria-label="Key facts" className={`grid gap-3 sm:grid-cols-2 ${facts.length % 3 === 0 ? "lg:grid-cols-3" : "[&>*:last-child:nth-child(odd)]:sm:col-span-2"}`}>
         {facts.map((r) => (
@@ -220,8 +225,10 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
         </ol>
       </section>
 
+      {followRow && <FollowBox employerKey={alertKey(followRow)} name={firm.name} path={`/employers/${firm.slug}`} placement="guide-process" />}
+
       {otherLinks.length > 0 && (
-        <section aria-labelledby="practise" className="space-y-3">
+      <section aria-labelledby="practise" className="space-y-3">
           <h2 id="practise" className="section-title">
             Practise for {firm.name}
           </h2>

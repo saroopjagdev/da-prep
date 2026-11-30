@@ -40,6 +40,9 @@ export const FUNNEL_EVENTS = [
   "feedback_ask_click", // they pressed Great, OK or Not great in it
   "invite_view", // the Invite a friend page was opened
   "invite_share", // they copied or shared their invite link (the label says how)
+  "follow_view", // the "email me when this employer opens" box was shown (the label says where)
+  "follow_click", // a signed-out visitor pressed it and went to sign up
+  "follow_done", // a signed-in person turned the emails on for an employer
 ] as const;
 
 /**
