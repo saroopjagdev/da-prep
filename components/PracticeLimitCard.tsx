@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
+import InviteStrip from "@/components/InviteStrip";
 import { track } from "@/lib/funnel";
 import { PRO_PLAN } from "@/lib/plans";
 import ParentShare from "@/components/ParentShare";
@@ -27,6 +28,7 @@ export default function PracticeLimitCard({ limit, noun = "practice test", body 
         </Link>
       </div>
       <p className="text-xs text-muted">Pro is {PRO_PLAN.price}, and you can cancel any time.</p>
+      <InviteStrip placement="limit-card" />
     </section>
   );
 }

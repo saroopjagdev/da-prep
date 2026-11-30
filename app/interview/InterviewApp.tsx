@@ -9,6 +9,7 @@ import CameraPreview from "@/components/CameraPreview";
 import LevelMeter from "@/components/LevelMeter";
 import Progress from "@/components/Progress";
 import FeedbackAsk from "@/components/FeedbackAsk";
+import InviteStrip from "@/components/InviteStrip";
 import ScoreRing from "@/components/ScoreRing";
 import { speak, stopSpeaking, useDictation } from "@/components/speech";
 import DiagPanel from "@/components/DiagPanel";
@@ -778,6 +779,7 @@ function InterviewInner({
           </ol>
         </section>
         <FeedbackAsk />
+        <InviteStrip placement="interview" />
         {history.map((t, i) => {
           const r = result.turns[i];
           return (

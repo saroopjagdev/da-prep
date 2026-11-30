@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import AuthProvider from "@/components/AuthProvider";
+import InviteBanner from "@/components/InviteBanner";
 import ReferralCapture from "@/components/ReferralCapture";
+import { paidOfferOn } from "@/lib/server/referral-rewards";
 import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <AuthProvider>
           <Nav />
+          <InviteBanner paid={paidOfferOn()} />
           <main id="main" className="flex-1">
             {children}
           </main>

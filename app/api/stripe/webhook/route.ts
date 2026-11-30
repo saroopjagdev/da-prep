@@ -2,7 +2,7 @@ import Stripe from "stripe";
 import { passEnds } from "@/lib/plans";
 import { admin } from "@/lib/server/auth";
 import { countServer } from "@/lib/server/funnel";
-import { rewardReferrer } from "@/lib/server/referral-rewards";
+import { reverseReward, rewardReferrer } from "@/lib/server/referral-rewards";
 
 // Subscription states that should keep Pro access. past_due keeps it while Stripe retries the card.
 const ACTIVE = new Set<Stripe.Subscription.Status>(["active", "trialing", "past_due"]);
@@ -66,6 +66,25 @@ export async function POST(req: Request) {
     if (c.refunded && c.metadata?.plan === "pass" && customer) {
       ({ error } = await db.from("profiles").update({ plan: "free", pro_until: null }).eq("stripe_customer_id", customer).not("pro_until", "is", null));
       if (!error) await countServer("pro_ended", "pass-refund");
+    }
+  }
+  // A refund or a dispute soon after an invited friend paid takes back what their inviter earned. Never fails the webhook.
+  if (!error && (event.type === "charge.refunded" || event.type === "charge.dispute.created")) {
+    try {
+      const obj = event.data.object as Stripe.Charge | Stripe.Dispute;
+      const charge = event.type === "charge.refunded" ? (obj as Stripe.Charge) : null;
+      const customer = charge ? idOf(charge.customer) : null;
+      let cust = customer;
+      if (!cust && event.type === "charge.dispute.created") {
+        const chargeId = idOf((obj as Stripe.Dispute).charge);
+        if (chargeId) cust = idOf((await stripe.charges.retrieve(chargeId)).customer);
+      }
+      if (cust && (event.type === "charge.dispute.created" || charge?.refunded)) {
+        const { data: friend } = await db.from("profiles").select("id").eq("stripe_customer_id", cust).maybeSingle();
+        if (friend?.id) await reverseReward(db, stripe, friend.id as string);
+      }
+    } catch (e) {
+      console.error("referral clawback failed", (e as Error)?.message);
     }
   }
   if (error) {

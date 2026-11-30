@@ -23,6 +23,7 @@ import Stop from "@/components/games/Stop";
 import NightDay from "@/components/games/NightDay";
 import Tickets from "@/components/games/Tickets";
 import Tower from "@/components/games/Tower";
+import InviteStrip from "@/components/InviteStrip";
 import type { GameComponent, GameResult } from "@/components/games/types";
 import { GAMES, type Game } from "@/lib/games/catalog";
 import { postJson } from "@/lib/api";
@@ -148,6 +149,7 @@ export default function GamePlayer({ game }: { game: Game }) {
             </Link>
           </div>
         </section>
+        <InviteStrip placement="game" />
 
         <section className="space-y-2" aria-label="Try another game">
           <h2 className="card-title">Try another</h2>

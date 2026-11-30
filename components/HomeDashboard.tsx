@@ -26,6 +26,7 @@ import { useSector } from "@/lib/prefs";
 import { SECTOR_BY_ID } from "@/lib/sectors";
 import { useCollection } from "@/lib/store";
 import { fromTemplate } from "@/lib/tracker-item";
+import InviteStrip from "@/components/InviteStrip";
 import { nextPrompt } from "@/lib/tracker-prompts";
 import { welcomeProgress, welcomeSteps } from "@/lib/welcome";
 import type {
@@ -493,6 +494,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
           )}
 
           {limitReached(usage) && planCard}
+          {limitReached(usage) && <InviteStrip placement="dashboard-limit" />}
 
           {tracked.length > 0 && (
             <Section
@@ -696,6 +698,8 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
           {!limitReached(usage) && planCard}
         </div>
       </div>
+
+      <InviteStrip placement="dashboard" variant="card" />
       <p className="pt-2 text-center text-sm text-muted">
         How is Level6 going?{" "}
         <Link href="/feedback" className="font-semibold text-brand-700 underline underline-offset-4">

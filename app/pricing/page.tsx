@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { useUsage } from "@/components/useUsage";
+import { REFERRAL_PAID } from "@/lib/referrals";
 import ParentShare from "@/components/ParentShare";
 import StudentComments from "@/components/StudentComments";
 import { postJson } from "@/lib/api";
@@ -47,6 +49,7 @@ const MAX_RECHECKS = 10;
 // Pre-contract information and the cancellation wording are a draft for legal review before launch (docs/LAUNCH.md).
 export default function Pricing() {
   const { enabled, user } = useAuth();
+  const usage = useUsage();
   const [plan, setPlan] = useState<"free" | "pro" | null>(null);
   // When the end date is set the plan is a Season Pass (nothing to cancel); monthly subscribers have none.
   const [proUntil, setProUntil] = useState<string | null>(null);
@@ -165,6 +168,12 @@ export default function Pricing() {
             ))}
           </div>
         </fieldset>
+      )}
+
+      {usage?.firstMonthOffer && plan !== "pro" && choice === "monthly" && (
+        <p className="callout bg-brand-50 text-sm" role="note">
+          <strong>A friend invited you.</strong> Your first month of Pro is {REFERRAL_PAID.friendPercentOff}% off: £{((PRO_PLAN.pence * (100 - REFERRAL_PAID.friendPercentOff)) / 10000).toFixed(2)} instead of {PRO_PLAN.price.replace(/ a month$/, "")}. It is taken off automatically at checkout.
+        </p>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2">

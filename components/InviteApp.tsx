@@ -1,59 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useAuth } from "@/components/AuthProvider";
-import { postJson } from "@/lib/api";
+import { useEffect } from "react";
+import { useInvite } from "@/components/useInvite";
 import { track } from "@/lib/funnel";
-import { INVITE_TEXT, REFERRAL, REFERRAL_PAID, inviteLink, type ReferralSummary } from "@/lib/referrals";
+import { REFERRAL, REFERRAL_PAID } from "@/lib/referrals";
 
 /** The invite page: the person's link, ways to send it, and how many friends have joined. */
 export default function InviteApp() {
-  const { user, enabled } = useAuth();
-  const [data, setData] = useState<ReferralSummary | null>(null);
-  const [error, setError] = useState("");
-  const [copied, setCopied] = useState(false);
+  const inv = useInvite("page");
+  const { data } = inv;
 
   useEffect(() => {
-    track("invite_view", { oncePerLoad: true });
+    track("invite_view", { label: "page", oncePerLoad: true });
   }, []);
 
-  useEffect(() => {
-    if (!enabled || !user) return;
-    let alive = true;
-    postJson<ReferralSummary>("/api/referral", undefined, "GET")
-      .then((d) => alive && setData(d))
-      .catch((e) => alive && setError((e as Error).message));
-    return () => {
-      alive = false;
-    };
-  }, [enabled, user]);
-
-  const link = data ? inviteLink(window.location.origin, data.code) : "";
-  const message = `${INVITE_TEXT} ${link}`;
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(link);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      setError("Could not copy. Select the link and copy it.");
-    }
-    track("invite_share", { label: "copy" });
-  }
-
-  async function share() {
-    track("invite_share", { label: "share" });
-    try {
-      await navigator.share({ title: "Level6", text: INVITE_TEXT, url: link });
-    } catch {
-      /* they closed the share sheet */
-    }
-  }
-
-  if (!enabled) return <p className="text-muted">Accounts are not available right now.</p>;
-  if (!user) {
+  if (!inv.enabled) return <p className="text-muted">Accounts are not available right now.</p>;
+  if (!inv.user) {
     return (
       <div className="card space-y-3 p-5">
         <p>Create a free account to get your own invite link. When a friend joins with it and uses something, you both get more free tries.</p>
@@ -73,31 +36,25 @@ export default function InviteApp() {
         {data ? (
           <>
             <div className="flex flex-wrap gap-2">
-              <input readOnly value={link} aria-label="Your invite link" className="input min-w-0 flex-1 font-mono text-sm" onFocus={(e) => e.currentTarget.select()} />
-              <button type="button" onClick={copy} className="btn btn-primary">
-                {copied ? "Copied" : "Copy link"}
+              <input readOnly value={inv.link} aria-label="Your invite link" className="input min-w-0 flex-1 font-mono text-sm" onFocus={(e) => e.currentTarget.select()} />
+              <button type="button" onClick={inv.copy} className="btn btn-primary">
+                {inv.copied ? "Copied" : "Copy link"}
               </button>
             </div>
             <div className="flex flex-wrap gap-2">
-              <a
-                className="btn btn-secondary"
-                href={`https://wa.me/?text=${encodeURIComponent(message)}`}
-                target="_blank"
-                rel="noreferrer"
-                onClick={() => track("invite_share", { label: "whatsapp" })}
-              >
+              <a className="btn btn-secondary" href={inv.whatsapp} target="_blank" rel="noreferrer" onClick={inv.sentWhatsapp}>
                 Send on WhatsApp
               </a>
-              {typeof navigator !== "undefined" && "share" in navigator && (
-                <button type="button" onClick={share} className="btn btn-secondary">
+              {inv.canShare && (
+                <button type="button" onClick={inv.share} className="btn btn-secondary">
                   Share
                 </button>
               )}
             </div>
           </>
-        ) : error ? (
+        ) : inv.error ? (
           <p role="alert" className="text-coral-600">
-            {error}
+            {inv.error}
           </p>
         ) : (
           <p className="text-muted">Getting your link...</p>
@@ -132,10 +89,10 @@ export default function InviteApp() {
           <li>When they have used something, you get {REFERRAL.perFriend} more of each too, for up to {REFERRAL.maxFriends} friends.</li>
           {data?.paidOffer && (
             <li>
-              If your friend goes on to subscribe to Pro, their first month is {REFERRAL_PAID.friendPercentOff}% off, and you get a month of Pro free (up to {REFERRAL_PAID.maxRewards} months). Pro time, never cash.
+              If your friend goes on to subscribe to Pro, their first month is {REFERRAL_PAID.friendPercentOff}% off, and you get a month of Pro free (up to {REFERRAL_PAID.maxRewards} months). Pro time, never cash. If a payment is refunded within {30} days, the free month is taken back.
             </li>
           )}
-          <li>It only counts for new accounts, and each account can be invited once. Pro members already have fair-use limits instead.</li>
+          <li>It only counts for new accounts, with a confirmed email, and each account can be invited once. Pro members already have fair-use limits instead of free allowances.</li>
         </ul>
       </section>
     </div>
