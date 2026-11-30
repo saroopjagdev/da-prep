@@ -146,7 +146,7 @@ export default async function SectorPage({
       </div>
 
       <section className="card space-y-2 p-5">
-        <h2 className="font-bold">Example degree apprenticeships</h2>
+        <h2 className="card-title">Example degree apprenticeships</h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
           {sector.examples.map((e) => (
             <li key={e}>{e}</li>
@@ -155,7 +155,7 @@ export default async function SectorPage({
       </section>
 
       <section className="card space-y-2 p-5">
-        <h2 className="font-bold">What&apos;s different in this sector</h2>
+        <h2 className="card-title">What&apos;s different in this sector</h2>
         <ul className="list-disc space-y-1.5 pl-5 text-sm">
           {sector.differs.map((d) => (
             <li key={d}>{d}</li>
@@ -164,12 +164,12 @@ export default async function SectorPage({
       </section>
 
       <section className="card space-y-3 p-5">
-        <h2 className="font-bold">Show these in your examples</h2>
+        <h2 className="card-title">Show these in your examples</h2>
         <div className="flex flex-wrap gap-2">
           {sector.showcase.map((s) => (
             <span
               key={s}
-              className="rounded-md bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700"
+              className="rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700"
             >
               {s}
             </span>
@@ -178,7 +178,7 @@ export default async function SectorPage({
       </section>
 
       <section className="card space-y-3 p-5">
-        <h2 className="font-bold">Tests to practise first</h2>
+        <h2 className="card-title">Tests to practise first</h2>
         <div className="flex flex-wrap gap-2">
           {sector.tests.map((t) => (
             <Link key={t} href="/practice" className="chip">
@@ -190,7 +190,7 @@ export default async function SectorPage({
 
       {rows.length > 0 && (
         <section className="space-y-3" aria-labelledby="employers-table">
-          <h2 id="employers-table" className="text-lg font-bold">
+          <h2 id="employers-table" className="section-title">
             Employers ({rows.length})
           </h2>
           <p className="text-sm text-muted">
@@ -210,7 +210,7 @@ export default async function SectorPage({
 
       {rows.length === 0 && (
         <section className="card space-y-3 p-5">
-          <h2 className="font-bold">Employers in our list</h2>
+          <h2 className="card-title">Employers in our list</h2>
           {employers.length ? (
             <ul className="grid gap-2 text-sm sm:grid-cols-2">
               {employers.map((e) => (

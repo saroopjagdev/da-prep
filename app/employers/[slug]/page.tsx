@@ -121,7 +121,7 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
         </Link>
         <div className="flex items-center gap-4">
           {logo && (
-            <span className="flex h-16 w-28 shrink-0 items-center justify-center rounded-lg border border-line bg-white p-2">
+            <span className="flex h-16 w-28 shrink-0 items-center justify-center rounded-xl border border-line bg-white p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={logo} alt={`${firm.name} logo`} className="max-h-full max-w-full object-contain" height={48} />
             </span>
@@ -154,7 +154,7 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
       </section>
 
       <section aria-labelledby="process" className="space-y-3">
-        <h2 id="process" className="text-lg font-bold tracking-tight">
+        <h2 id="process" className="section-title">
           The process, {stages.length} stages
         </h2>
         <ol className="space-y-2">
@@ -171,14 +171,14 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
             );
             if (!hasMore)
               return (
-                <li key={s.order} className="rounded-lg border border-line bg-white px-4 py-3 text-sm">
+                <li key={s.order} className="rounded-xl border border-line bg-white px-4 py-3 text-sm">
                   <p>{label}</p>
                   <p className="mt-1 text-muted">{first(s.format)}</p>
                 </li>
               );
             return (
               <li key={s.order}>
-                <details className="group rounded-lg border border-line bg-white">
+                <details className="group rounded-xl border border-line bg-white">
                   <summary className="cursor-pointer list-none px-4 py-3 text-sm">
                     <span className="flex items-start justify-between gap-3">
                       <span>
@@ -222,7 +222,7 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
 
       {otherLinks.length > 0 && (
         <section aria-labelledby="practise" className="space-y-3">
-          <h2 id="practise" className="text-lg font-bold tracking-tight">
+          <h2 id="practise" className="section-title">
             Practise for {firm.name}
           </h2>
           <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -239,7 +239,7 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
 
       {firm.values.length > 0 && (
         <section aria-labelledby="values" className="space-y-3">
-          <h2 id="values" className="text-lg font-bold tracking-tight">
+          <h2 id="values" className="section-title">
             What they assess you on
           </h2>
           <ul className="flex flex-wrap gap-2">
@@ -326,7 +326,7 @@ export default async function FirmPage({ params }: { params: Promise<{ slug: str
 
       {similar.length > 0 && (
         <section aria-labelledby="similar" className="space-y-3">
-          <h2 id="similar" className="text-lg font-bold tracking-tight">
+          <h2 id="similar" className="section-title">
             Compare with similar employers
           </h2>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">

@@ -40,7 +40,7 @@ export default function HowEmployersRecruit() {
       </div>
 
       <section className="space-y-3" aria-labelledby="stages">
-        <h2 id="stages" className="text-lg font-semibold">
+        <h2 id="stages" className="section-title">
           What the processes include
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-sm">
@@ -76,7 +76,7 @@ export default function HowEmployersRecruit() {
 
       {s.providers.length > 0 && (
         <section className="space-y-3" aria-labelledby="providers">
-          <h2 id="providers" className="text-lg font-semibold">
+          <h2 id="providers" className="section-title">
             Which test providers employers name
           </h2>
           <p className="text-sm text-muted">The number of the {s.employers} researched employers whose guide names each provider for its online assessment. Many employers do not name their provider, so these are minimum counts.</p>
@@ -101,7 +101,7 @@ export default function HowEmployersRecruit() {
       )}
 
       <section className="space-y-3" aria-labelledby="level">
-        <h2 id="level" className="text-lg font-semibold">
+        <h2 id="level" className="section-title">
           Is it a degree apprenticeship at all?
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-sm">
@@ -126,7 +126,7 @@ export default function HowEmployersRecruit() {
       </section>
 
       <section className="space-y-3" aria-labelledby="questions">
-        <h2 id="questions" className="text-lg font-semibold">
+        <h2 id="questions" className="section-title">
           What employers ask
         </h2>
         <p className="text-sm">
@@ -139,7 +139,7 @@ export default function HowEmployersRecruit() {
       </section>
 
       <section className="card space-y-2 p-4 text-sm" aria-labelledby="method">
-        <h2 id="method" className="font-semibold">
+        <h2 id="method" className="card-title">
           How we counted, and what this does not show
         </h2>
         <ul className="list-disc space-y-1 pl-5">

@@ -202,7 +202,7 @@ export function DigitChallenge({ seed, onFinish }: GameProps) {
         </p>
         <div className="mx-auto grid max-w-xs grid-cols-9 gap-1.5">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => (
-            <button key={d} type="button" onClick={() => put(d)} disabled={fill.includes(d)} className="rounded-lg bg-white/10 py-3 font-bold text-white ring-1 ring-white/25 hover:bg-white/20 disabled:opacity-30">
+            <button key={d} type="button" onClick={() => put(d)} disabled={fill.includes(d)} className="rounded-xl bg-white/10 py-3 font-bold text-white ring-1 ring-white/25 hover:bg-white/20 disabled:opacity-30">
               {d}
             </button>
           ))}
@@ -279,7 +279,7 @@ export function GridChallenge({ seed, onFinish }: GameProps) {
     <GameStage title="Grid challenge" left={`Task ${t + 1} of ${GRID.setSizes.length}`} right={`Remember ${trial.cells.length} cells`} progress={t / GRID.setSizes.length} status={note || (phase.name === "recall" ? "Tap the cells in the order they lit up." : phase.name === "sym" ? "Is the pattern a mirror image left to right?" : "Watch the cells light up.")}>
       {sym ? (
         <div className="space-y-4 text-center">
-          <div className="mx-auto grid w-48 gap-0.5 rounded-lg bg-white p-1.5" style={{ gridTemplateColumns: `repeat(${GRID.symmetrySize}, 1fr)` }} role="img" aria-label="A pattern of filled squares">
+          <div className="mx-auto grid w-48 gap-0.5 rounded-xl bg-white p-1.5" style={{ gridTemplateColumns: `repeat(${GRID.symmetrySize}, 1fr)` }} role="img" aria-label="A pattern of filled squares">
             {sym.pattern.flat().map((v, i) => (
               <span key={i} className={`aspect-square rounded-sm ${v ? "bg-slate-800" : "bg-slate-100"}`} />
             ))}

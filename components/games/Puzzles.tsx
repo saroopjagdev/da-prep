@@ -197,7 +197,7 @@ export function Pathfinder({ seed, onFinish }: GameProps) {
         <div className="grid flex-1 gap-1" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
           {grid.map((row, r) =>
             row.map((t, c) => (
-              <button key={`${r}-${c}`} type="button" onClick={() => turn(r, c)} aria-label={`Tile ${r + 1},${c + 1}: turn`} className="aspect-square rounded-lg bg-white/10 ring-1 ring-white/20 hover:bg-white/20">
+              <button key={`${r}-${c}`} type="button" onClick={() => turn(r, c)} aria-label={`Tile ${r + 1},${c + 1}: turn`} className="aspect-square rounded-xl bg-white/10 ring-1 ring-white/20 hover:bg-white/20">
                 <TileArt sides={tileSides(t)} />
               </button>
             )),
@@ -217,7 +217,7 @@ const PICTURE_ROUNDS = 2;
 
 function Piece({ cell, size = 52 }: { cell: PictureCell; size?: number }) {
   return (
-    <span className="grid place-items-center rounded-lg bg-white" style={{ width: size, height: size }}>
+    <span className="grid place-items-center rounded-xl bg-white" style={{ width: size, height: size }}>
       <ShapeArt shape={cell.shape} colour={cell.colour} size={size - 12} />
     </span>
   );
@@ -337,7 +337,7 @@ export function Singularity({ seed, onFinish }: GameProps) {
     <GameStage title="Singularity" left={`Level ${level + 1}`} right={mmss(left)} progress={1 - left / 180} status={note || "Click the shape that is different from the rest."}>
       <div className="mx-auto grid max-w-sm gap-3 rounded-2xl bg-white p-4" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)` }}>
         {round.items.map((it, i) => (
-          <button key={i} type="button" onClick={() => pick(i)} aria-label={`Shape ${i + 1}`} className="grid place-items-center rounded-lg py-2 hover:bg-slate-100">
+          <button key={i} type="button" onClick={() => pick(i)} aria-label={`Shape ${i + 1}`} className="grid place-items-center rounded-xl py-2 hover:bg-slate-100">
             <ShapeArt shape={it.shape} colour={it.colour} turn={it.turn} size={48} />
           </button>
         ))}

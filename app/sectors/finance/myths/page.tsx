@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 
 export default function FinanceMyths() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-8">
       <div className="space-y-2">
         <Link className="text-sm underline" href="/sectors/finance">
           Finance
@@ -21,7 +21,7 @@ export default function FinanceMyths() {
       <ul className="space-y-4">
         {FINANCE_MYTHS.map((m) => (
           <li key={m.myth} className="card space-y-2 p-4">
-            <h2 className="font-semibold">
+            <h2 className="card-title">
               <span className="text-coral-600">Myth:</span> {m.myth}
             </h2>
             <p className="text-sm">

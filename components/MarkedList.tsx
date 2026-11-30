@@ -5,7 +5,7 @@ export default function MarkedList({ items, title, unit = "points" }: { items: I
   if (!items.length) return null;
   const shown = items.filter((i) => i.status === "shown").length;
   return (
-    <div className="rounded-md border border-line p-3" aria-label={title ?? "What this was marked against"}>
+    <div className="rounded-xl border border-line p-3" aria-label={title ?? "What this was marked against"}>
       <p className="text-sm font-semibold">
         {shown} of {items.length} {unit} shown
       </p>

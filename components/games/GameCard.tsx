@@ -6,7 +6,7 @@ export default function GameCard({ game }: { game: Game }) {
   return (
     <li className="card card-hover flex flex-col gap-3 p-4">
       <div className="space-y-1">
-        <h3 className="font-bold">{game.name}</h3>
+        <h3 className="card-title">{game.name}</h3>
         <p className="text-sm text-muted">{game.tagline}</p>
       </div>
       <div className="mt-auto flex items-center justify-between gap-3 pt-1">

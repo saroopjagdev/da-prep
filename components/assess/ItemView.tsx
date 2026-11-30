@@ -91,7 +91,7 @@ export default function ItemView({ item, response, onChange, locked }: Props) {
       return (
         <div className="space-y-4">
           {item.actions.map((a, i) => (
-            <fieldset key={i} className="space-y-2 rounded-lg border border-line bg-white p-3">
+            <fieldset key={i} className="space-y-2 rounded-xl border border-line bg-white p-3">
               <legend className="px-1 text-sm font-medium">{a}</legend>
               <div className="grid gap-2 sm:grid-cols-4">
                 {RATING_LABELS.map((label, v) => (
@@ -123,7 +123,7 @@ export default function ItemView({ item, response, onChange, locked }: Props) {
           <p className="text-sm text-muted">Put the options in order, {item.orderLabel ?? "best first"}. Use the arrows to move an option.</p>
           <ol className="space-y-2">
             {order.map((optIdx, pos) => (
-              <li key={optIdx} className="flex items-center gap-3 rounded-lg border border-line bg-white p-3 text-sm">
+              <li key={optIdx} className="flex items-center gap-3 rounded-xl border border-line bg-white p-3 text-sm">
                 <span className="grid h-6 w-6 shrink-0 place-items-center rounded bg-brand-50 text-xs font-bold text-brand-700">{pos + 1}</span>
                 <span className="flex-1">{item.options[optIdx]}</span>
                 <button type="button" disabled={locked || pos === 0} onClick={() => move(pos, -1)} className="btn btn-secondary px-2 py-1" aria-label={`Move up: ${item.options[optIdx]}`}>↑</button>

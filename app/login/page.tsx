@@ -22,7 +22,7 @@ function NewPassword() {
   const [busy, setBusy] = useState(false);
   return (
     <section className="card max-w-sm space-y-3 p-5">
-      <h2 className="text-lg font-bold">Choose a new password</h2>
+      <h2 className="section-title">Choose a new password</h2>
       <form
         className="space-y-2"
         onSubmit={async (e) => {
@@ -75,7 +75,7 @@ export default function Login() {
   if (enabled && !ready) return <p className="text-muted">Loading...</p>;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-2xl space-y-8">
       <h1 className="page-title">{user ? "Your account" : enabled ? "Sign in or create an account" : "Your data"}</h1>
 
       {!enabled && (
@@ -119,7 +119,7 @@ export default function Login() {
       {enabled && user && recovery && <NewPassword />}
 
       {enabled && !user && (
-        <section className="card max-w-sm space-y-4 p-6">
+        <section className="card max-w-sm space-y-4 p-5">
           <p className="text-sm text-muted">
             An account is needed for practice tests, mock processes and the AI features (mock interviews, CV and statement review), and it syncs your progress across devices. It is free, and you stay signed in on this device.
           </p>

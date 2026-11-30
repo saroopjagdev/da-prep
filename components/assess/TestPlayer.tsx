@@ -91,7 +91,7 @@ function Results({ test, result, onRetry, after }: { test: Test; result: TestRes
 
       {written.length > 0 && (
         <section className="space-y-3">
-          <h2 className="font-bold">Your written replies</h2>
+          <h2 className="card-title">Your written replies</h2>
           <p className="text-sm text-muted">These aren&apos;t marked automatically. Compare each reply with the checklist.</p>
           <ul className="space-y-3">
             {written.map(({ item }) => (
@@ -109,7 +109,7 @@ function Results({ test, result, onRetry, after }: { test: Test; result: TestRes
 
       {missed.length > 0 && (
         <section className="space-y-3">
-          <h2 className="font-bold">Review: {missed.length} to revisit</h2>
+          <h2 className="card-title">Review: {missed.length} to revisit</h2>
           <ul className="space-y-3">
             {missed.map(({ item, section, score }) => {
               const stim = item.stimulus ? section.stimuli?.[item.stimulus] : undefined;

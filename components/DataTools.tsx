@@ -37,7 +37,7 @@ export default function DataTools() {
   return (
     <section className="card space-y-3 p-5">
       <div>
-        <h2 className="font-bold">Your data</h2>
+        <h2 className="card-title">Your data</h2>
         <p className="text-sm text-muted">
           Your tracker, stories and history live in this browser. Download a backup to keep them safe or move them to
           another device.

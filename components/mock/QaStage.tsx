@@ -204,10 +204,10 @@ export default function QaStage({ stage, onDone }: { stage: Qa; onDone: (turns: 
           {voice ? (
             <div className="space-y-1">
               <p className="text-sm font-medium">What we heard</p>
-              <p className="whitespace-pre-line rounded-lg border border-line bg-white p-3 text-sm">{answer || "Nothing was transcribed."}</p>
+              <p className="whitespace-pre-line rounded-xl border border-line bg-white p-3 text-sm">{answer || "Nothing was transcribed."}</p>
             </div>
           ) : (
-            <p className="whitespace-pre-line rounded-lg border border-line bg-white p-3 text-sm">{answer || "No answer given."}</p>
+            <p className="whitespace-pre-line rounded-xl border border-line bg-white p-3 text-sm">{answer || "No answer given."}</p>
           )}
           <div className="flex flex-wrap gap-3">
             <button className="btn btn-primary" onClick={accept}>

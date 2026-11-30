@@ -30,7 +30,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
       <p className="font-medium">{game.tagline}</p>
       <p className="text-sm">{game.about}</p>
       <div className="space-y-1 text-sm">
-        <h2 className="font-semibold">What this kind of task is reported to look at</h2>
+        <h2 className="card-title">What this kind of task is reported to look at</h2>
         <ul className="list-disc pl-5">
           {game.looksAt.map((l) => (
             <li key={l}>{l}</li>
@@ -38,7 +38,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         </ul>
       </div>
       <div className="space-y-1 text-sm">
-        <h2 className="font-semibold">Where this style is reported</h2>
+        <h2 className="card-title">Where this style is reported</h2>
         <ul className="list-disc pl-5">
           {game.reportedWith.map((l) => (
             <li key={l}>{l}</li>
@@ -47,7 +47,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         <p className="text-xs text-muted">Not announced by employers. Check your own invitation for what you will actually face.</p>
       </div>
       <div className="space-y-1 text-sm">
-        <h2 className="font-semibold">Tips</h2>
+        <h2 className="card-title">Tips</h2>
         <ul className="list-disc pl-5">
           {game.tips.map((t) => (
             <li key={t}>{t}</li>
@@ -58,7 +58,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   );
 
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="mx-auto max-w-2xl space-y-8">
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Practice games", path: "/games" }, { name: game.name, path: `/games/${game.id}` }])} />
       <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <Link href="/games" className="underline">

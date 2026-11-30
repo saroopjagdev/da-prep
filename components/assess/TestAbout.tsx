@@ -20,7 +20,7 @@ export default function TestAbout({ test }: { test: Test }) {
   const guide = GUIDE_FOR[family];
   return (
     <section className="mx-auto max-w-3xl space-y-4 border-t border-line pt-6" aria-labelledby="about-test">
-      <h2 id="about-test" className="text-lg font-semibold">
+      <h2 id="about-test" className="section-title">
         About this practice test
       </h2>
       <p className="text-sm">
@@ -28,7 +28,7 @@ export default function TestAbout({ test }: { test: Test }) {
       </p>
 
       <div className="space-y-1">
-        <h3 className="text-sm font-semibold">What we know about the real format</h3>
+        <h3 className="card-title">What we know about the real format</h3>
         <ul className="list-disc space-y-1 pl-5 text-sm">
           {test.formatNotes.map((n) => (
             <li key={n}>{n}</li>
@@ -37,7 +37,7 @@ export default function TestAbout({ test }: { test: Test }) {
       </div>
 
       <div className="space-y-1">
-        <h3 className="text-sm font-semibold">How to prepare</h3>
+        <h3 className="card-title">How to prepare</h3>
         <ul className="list-disc space-y-1 pl-5 text-sm">
           {prepTips(test).map((t) => (
             <li key={t}>{t}</li>

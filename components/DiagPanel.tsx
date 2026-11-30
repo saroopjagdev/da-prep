@@ -11,7 +11,7 @@ export default function DiagPanel() {
   useEffect(() => installErrorLogging(), []);
 
   return (
-    <details className="rounded-lg border border-line bg-soft p-3 text-sm">
+    <details className="rounded-xl border border-line bg-soft p-3 text-sm">
       <summary className="cursor-pointer font-semibold">Having trouble? Show diagnostics</summary>
       <div className="mt-3 space-y-2">
         <p className="text-xs text-muted">

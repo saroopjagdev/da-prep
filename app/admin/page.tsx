@@ -108,7 +108,7 @@ function LinkBuilder() {
   const url = `${origin}${path.startsWith("/") ? path : `/${path}`}?utm_source=${source}`;
   return (
     <section className="card space-y-3 p-4" aria-label="Tracked link builder">
-      <h2 className="font-bold">Link to use in your TikTok bio</h2>
+      <h2 className="card-title">Link to use in your TikTok bio</h2>
       <p className="text-sm text-muted">TikTok usually hides where a click came from, so a plain link would be counted as &ldquo;direct&rdquo;. This link ends in <code>?utm_source=tiktok</code>, which is what puts those visits in the TikTok row below.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="space-y-1 text-sm">
@@ -197,7 +197,7 @@ function Dashboard() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-bold">What accounts actually do</h2>
+        <h2 className="card-title">What accounts actually do</h2>
         {stats.engagement ? (
           <>
             <Table
@@ -234,7 +234,7 @@ function Dashboard() {
       <LinkBuilder />
 
       <section className="space-y-2">
-        <h2 className="font-bold">Paying users</h2>
+        <h2 className="card-title">Paying users</h2>
         <Table
           caption="Users with a Stripe customer id"
           head={["Email", "Plan", "Joined"]}
@@ -243,7 +243,7 @@ function Dashboard() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-bold">Where visits came from</h2>
+        <h2 className="card-title">Where visits came from</h2>
         <Table
           caption="Visits and conversions by source"
           head={["Source", "Visits", "Home visits", "Signup submits", "Signed in", "Pricing views", "Checkouts started"]}
@@ -252,7 +252,7 @@ function Dashboard() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-bold">Day by day</h2>
+        <h2 className="card-title">Day by day</h2>
         <Table
           caption="Funnel steps per day"
           head={["Day", "New accounts", ...STEPS.map(([, label]) => label)]}

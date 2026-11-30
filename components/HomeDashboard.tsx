@@ -80,7 +80,7 @@ const Chip = ({
 );
 
 const ProBadge = () => (
-  <span className="rounded bg-sun-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sun-700">
+  <span className="rounded-full bg-sun-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sun-700">
     Pro
   </span>
 );
@@ -144,7 +144,7 @@ function WelcomeCard({ tracked, practice, sessions }: { tracked: number; practic
             <Link
               href={s.href}
               onClick={() => track("welcome_click", { label: s.key })}
-              className="flex items-start gap-3 rounded-lg py-2 hover:bg-soft/60"
+              className="flex items-start gap-3 rounded-xl py-2 hover:bg-soft/60"
             >
               <span
                 className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border text-xs font-bold ${
@@ -197,7 +197,7 @@ function Section({
   return (
     <section className={`card p-5 ${className}`} aria-label={title}>
       <div className="mb-3 flex items-baseline justify-between gap-3">
-        <h2 className="text-base font-bold tracking-tight">{title}</h2>
+        <h2 className="card-title">{title}</h2>
         {aside}
       </div>
       {children}
@@ -319,7 +319,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
       className={`card space-y-3 p-5 ${out ? "border-brand-600 bg-brand-50" : ""}`}
       aria-label="Your plan"
     >
-      <h2 className="text-base font-bold tracking-tight">
+      <h2 className="card-title">
         {out ? "You have used a free allowance" : "Free plan"}
       </h2>
       <p className="text-sm text-muted">
@@ -382,7 +382,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
               <p className="text-xs font-bold uppercase tracking-wider text-brand-100">
                 Start here
               </p>
-              <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+              <h2 className="section-title mt-1 sm:text-2xl">
                 {tracked.length === 0
                   ? "Pick the employers you are aiming for"
                   : `Track ${STARTER_TARGET - tracked.length} more to build your list`}
@@ -421,7 +421,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
                       </div>
                       <button
                         onClick={() => trackIt(o)}
-                        className="shrink-0 rounded-lg bg-white px-3.5 py-2 text-sm font-bold text-navy hover:bg-brand-50"
+                        className="shrink-0 rounded-xl bg-white px-3.5 py-2 text-sm font-bold text-navy hover:bg-brand-50"
                         aria-label={`Track ${o.name}`}
                       >
                         Track
@@ -453,7 +453,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
               <p className="text-xs font-bold uppercase tracking-wider text-brand-100">
                 Your next step
               </p>
-              <h2 className="mt-1 text-xl font-bold tracking-tight sm:text-2xl">
+              <h2 className="section-title mt-1 sm:text-2xl">
                 {prompt?.title ?? "Practise for your next stage"}
               </h2>
               <p className="mt-1 max-w-xl text-sm text-white/80">
@@ -463,7 +463,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <Link
                   href={prompt?.href ?? "/interview"}
-                  className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-bold text-navy hover:bg-brand-50"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-navy hover:bg-brand-50"
                 >
                   {prompt?.cta ?? "Start practising"}
                   <Icon name="arrow" className="h-4 w-4" />
@@ -656,7 +656,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
                     className="flex items-start gap-3 py-3 hover:bg-soft/60"
                   >
                     <span
-                      className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand-50 text-brand-700"
+                      className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"
                       aria-hidden
                     >
                       <Icon name={r.icon} className="h-5 w-5" />

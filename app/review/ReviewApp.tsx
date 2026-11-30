@@ -225,20 +225,20 @@ function ReviewInner({ firms }: { firms: ReviewFirm[] }) {
 
       {review && (
         <div className="space-y-4 border-t border-line pt-4">
-          <h2 className="text-xl font-semibold">{review.score}% of the checks passed</h2>
+          <h2 className="section-title">{review.score}% of the checks passed</h2>
           <p>{review.summary}</p>
           <p className={`text-sm ${review.wordLimit && review.wordCount > review.wordLimit ? "text-coral-600" : "text-muted"}`}>
             {review.wordCount} words{review.wordLimit ? ` (limit ${review.wordLimit})` : ""}
           </p>
           {review.indicators && (
             <section className="card space-y-3 p-4">
-              <h3 className="font-semibold">What your text was checked against</h3>
+              <h3 className="card-title">What your text was checked against</h3>
               <MarkedList items={review.indicators} unit="points" />
             </section>
           )}
           <div className="grid gap-4 sm:grid-cols-2">
             <section className="card p-4">
-              <h3 className="font-semibold">Strengths</h3>
+              <h3 className="card-title">Strengths</h3>
               <ul className="mt-2 list-disc pl-5 text-sm">
                 {review.strengths.map((s, i) => (
                   <li key={i}>{s}</li>
@@ -246,7 +246,7 @@ function ReviewInner({ firms }: { firms: ReviewFirm[] }) {
               </ul>
             </section>
             <section className="card p-4">
-              <h3 className="font-semibold">To improve</h3>
+              <h3 className="card-title">To improve</h3>
               <ul className="mt-2 list-disc pl-5 text-sm">
                 {review.improvements.map((s, i) => (
                   <li key={i}>{s}</li>

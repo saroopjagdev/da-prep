@@ -20,7 +20,7 @@ const SCALE = [0.6, 0.85, 1.1];
 function FrameArt({ f, px = 96 }: { f: Frame; px?: number }) {
   const [x, y] = SPOTS[f.place];
   return (
-    <svg viewBox="0 0 100 100" width={px} height={px} role="img" aria-label="A frame with one shape in it" className="rounded-lg bg-white">
+    <svg viewBox="0 0 100 100" width={px} height={px} role="img" aria-label="A frame with one shape in it" className="rounded-xl bg-white">
       <g transform={`translate(${x} ${y}) rotate(${f.turn * 90}) scale(${SCALE[f.size]})`}>
         <polygon points="0,-20 15,16 -15,16" fill={ORDER_COLOURS[f.colour]} />
         <circle cx="0" cy="6" r="3.5" fill="#fff" opacity="0.85" />
@@ -182,7 +182,7 @@ const GLYPH_COLOUR: Record<Weight, string> = { circle: "#38bdf8", square: "#fbbf
 function PanView({ pan, label }: { pan: Pan; label?: string }) {
   const items = WEIGHTS.flatMap((w) => Array.from({ length: pan[w] }, (_, k) => ({ w, k })));
   return (
-    <div className="min-h-12 min-w-24 rounded-lg bg-white/10 p-2 text-center ring-1 ring-white/20" aria-label={label}>
+    <div className="min-h-12 min-w-24 rounded-xl bg-white/10 p-2 text-center ring-1 ring-white/20" aria-label={label}>
       {items.length ? items.map(({ w, k }) => (
         <span key={`${w}${k}`} className="mx-0.5 text-2xl" style={{ color: GLYPH_COLOUR[w] }} aria-label={w}>
           {GLYPH[w]}
@@ -245,13 +245,13 @@ export function Balance({ seed, onFinish }: GameProps) {
         <div className="flex flex-wrap justify-center gap-3">
           {WEIGHTS.map((w) => (
             <div key={w} className="flex items-center gap-1 rounded-xl bg-white/10 px-2 py-1">
-              <button type="button" onClick={() => bump(w, -1)} aria-label={`Remove a ${w}`} className="h-9 w-9 rounded-lg text-xl hover:bg-white/20">
+              <button type="button" onClick={() => bump(w, -1)} aria-label={`Remove a ${w}`} className="h-9 w-9 rounded-xl text-xl hover:bg-white/20">
                 −
               </button>
               <span className="w-8 text-center text-2xl" style={{ color: GLYPH_COLOUR[w] }} aria-label={w}>
                 {GLYPH[w]}
               </span>
-              <button type="button" onClick={() => bump(w, 1)} aria-label={`Add a ${w}`} className="h-9 w-9 rounded-lg text-xl hover:bg-white/20">
+              <button type="button" onClick={() => bump(w, 1)} aria-label={`Add a ${w}`} className="h-9 w-9 rounded-xl text-xl hover:bg-white/20">
                 +
               </button>
             </div>

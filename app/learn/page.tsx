@@ -26,7 +26,7 @@ export default function Learn() {
       {GUIDE_TOPICS.map((t) => (
         <section key={t.id} id={t.id} className="scroll-mt-20 space-y-4" aria-labelledby={`${t.id}-h`}>
           <div className="space-y-1">
-            <h2 id={`${t.id}-h`} className="text-xl font-bold tracking-tight">
+            <h2 id={`${t.id}-h`} className="section-title">
               {t.label}
             </h2>
             <p className="text-sm text-muted">{t.blurb}</p>
@@ -35,7 +35,7 @@ export default function Learn() {
             {guidesInTopic(t.id).map((g) => (
               <li key={g.slug}>
                 <Link href={`/learn/${g.slug}`} className="card card-hover group flex h-full flex-col gap-1.5 p-4">
-                  <h3 className="font-bold tracking-tight">{g.title}</h3>
+                  <h3 className="card-title">{g.title}</h3>
                   <p className="line-clamp-2 flex-1 text-sm text-muted">{g.description}</p>
                 </Link>
               </li>
@@ -43,12 +43,12 @@ export default function Learn() {
           </ul>
         </section>
       ))}
-      <h2 className="text-xl font-bold tracking-tight">More resources</h2>
+      <h2 className="section-title">More resources</h2>
       <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {RESOURCE_LINKS.map((l) => (
           <li key={l.href}>
             <Link href={l.href} className="card card-hover group flex h-full flex-col gap-1.5 p-4">
-              <h3 className="font-bold tracking-tight">{l.label}</h3>
+              <h3 className="card-title">{l.label}</h3>
               <p className="line-clamp-2 flex-1 text-sm text-muted">{l.blurb}</p>
             </Link>
           </li>

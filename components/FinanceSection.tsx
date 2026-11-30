@@ -21,7 +21,7 @@ export default function FinanceSection() {
   );
   return (
     <section className="space-y-6" aria-labelledby="finance-resources">
-      <h2 id="finance-resources" className="text-xl font-semibold">
+      <h2 id="finance-resources" className="section-title">
         Finance resources
       </h2>
   <ul className="grid gap-3 sm:grid-cols-2">
@@ -36,12 +36,12 @@ export default function FinanceSection() {
         </ul>
 
         <section className="space-y-2">
-          <h3 className="font-semibold">Banks, insurers and regulators</h3>
+          <h3 className="card-title">Banks, insurers and regulators</h3>
           <ul className="flex flex-wrap gap-2">{banks.map(chip)}</ul>
         </section>
 
         <section className="space-y-2">
-          <h3 className="font-semibold">Accountancy and professional services</h3>
+          <h3 className="card-title">Accountancy and professional services</h3>
           <ul className="flex flex-wrap gap-2">{accountancy.map(chip)}</ul>
         </section>
 

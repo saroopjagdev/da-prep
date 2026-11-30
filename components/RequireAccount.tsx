@@ -34,7 +34,7 @@ export default function RequireAccount({ what, children, preview, heading: Headi
   if (!ready) return <div aria-busy="true">{preview}</div>;
   return (
     <div className="space-y-6">
-    <section className="card mx-auto max-w-xl space-y-4 p-6" aria-label="Create a free account">
+    <section className="card mx-auto max-w-xl space-y-4 p-5" aria-label="Create a free account">
       <div className="space-y-1">
         <Heading className="text-xl font-bold tracking-tight">Create a free account to {what}</Heading>
         <p className="text-sm text-muted">It takes a minute and needs no card: an email and a password. You must be 16 or over.</p>

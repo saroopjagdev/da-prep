@@ -69,7 +69,7 @@ export default function Deadlines() {
   const unconfirmed = rows.filter((r) => r.status === "not-confirmed" || r.status === "not-announced").length;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-8">
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Deadlines", path: "/deadlines" }])} />
       <div className="space-y-2">
         <h1 className="page-title">Degree apprenticeship deadlines, 2027 intake</h1>
@@ -83,21 +83,21 @@ export default function Deadlines() {
       </div>
 
       <section className="space-y-3" aria-labelledby="open-now">
-        <h2 id="open-now" className="text-lg font-semibold">
+        <h2 id="open-now" className="section-title">
           {STATUS_LABEL.open} now ({open.length})
         </h2>
         {open.length ? <Table rows={open} caption="Employers open now, soonest closing date first" /> : <p className="text-sm text-muted">Nothing confirmed open at the moment. See opening soon below.</p>}
       </section>
 
       <section className="space-y-3" aria-labelledby="opening-soon">
-        <h2 id="opening-soon" className="text-lg font-semibold">
+        <h2 id="opening-soon" className="section-title">
           {STATUS_LABEL["opening-soon"]} ({soon.length})
         </h2>
         {soon.length ? <Table rows={soon} caption="Employers opening soon" /> : <p className="text-sm text-muted">No opening dates confirmed yet.</p>}
       </section>
 
       <section className="space-y-2" aria-labelledby="when-open">
-        <h2 id="when-open" className="text-lg font-semibold">
+        <h2 id="when-open" className="section-title">
           When do degree apprenticeships open for 2027?
         </h2>
         <p className="text-sm text-muted">
@@ -111,7 +111,7 @@ export default function Deadlines() {
       </section>
 
       <section className="card space-y-2 p-5 print:hidden">
-        <h2 className="text-lg font-semibold">Keep track of the ones you want</h2>
+        <h2 className="section-title">Keep track of the ones you want</h2>
         <p className="text-sm text-muted">
           Create a free account to add employers to your own tracker, see your closing dates in one place, and practise the tests and interviews each one uses.
         </p>

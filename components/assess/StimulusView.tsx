@@ -149,7 +149,7 @@ function Email({ s }: { s: Extract<Stimulus, { type: "email" }> }) {
 
 export default function StimulusView({ stimulus }: { stimulus: Stimulus }) {
   return (
-    <div className="space-y-2 rounded-lg border border-line bg-white p-4 text-sm">
+    <div className="space-y-2 rounded-xl border border-line bg-white p-4 text-sm">
       {stimulus.title && <p className="font-semibold">{stimulus.title}</p>}
       {stimulus.type === "text" && <p className="whitespace-pre-line leading-relaxed">{stimulus.body}</p>}
       {stimulus.type === "email" && <Email s={stimulus} />}

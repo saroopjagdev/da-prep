@@ -103,7 +103,7 @@ export default function FeedbackForm() {
           maxLength={MAX_MESSAGE}
           rows={5}
           required
-          className="w-full rounded-lg border border-line p-3 text-sm"
+          className="w-full rounded-xl border border-line p-3 text-sm"
           placeholder="Anything helps: what you used, what was useful, what confused you or put you off."
         />
         <p className="text-xs text-muted">
@@ -112,7 +112,7 @@ export default function FeedbackForm() {
       </div>
 
       {offerQuote && (
-        <div className="space-y-2 rounded-lg bg-soft p-3 text-sm">
+        <div className="space-y-2 rounded-xl bg-soft p-3 text-sm">
           <label className="flex items-start gap-2">
             <input
               type="checkbox"
@@ -137,7 +137,7 @@ export default function FeedbackForm() {
                 onChange={(e) => setDisplayName(e.target.value)}
                 maxLength={MAX_NAME}
                 required
-                className="w-full rounded-lg border border-line p-2"
+                className="w-full rounded-xl border border-line p-2"
                 placeholder="For example: Aisha, Year 13"
               />
               <p className="text-xs text-muted">

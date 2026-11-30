@@ -335,7 +335,7 @@ export default function OpportunitiesApp({ rows }: { rows: OpportunityRow[] }) {
                         Mock
                       </Link>
                       {usage?.plan === "free" && usage.enforced && (
-                        <span className="ml-1 rounded bg-sun-50 px-1 text-[10px] font-bold uppercase text-sun-700" title="Firm mock processes are part of Pro">
+                        <span className="ml-1 rounded-full bg-sun-50 px-1 text-[10px] font-bold uppercase text-sun-700" title="Firm mock processes are part of Pro">
                           Pro
                         </span>
                       )}
@@ -532,12 +532,12 @@ export default function OpportunitiesApp({ rows }: { rows: OpportunityRow[] }) {
 
       {onlyMine && unlisted.length > 0 && (
         <section className="space-y-2" aria-labelledby="others">
-          <h2 id="others" className="text-sm font-semibold">
+          <h2 id="others" className="card-title">
             Other applications I added
           </h2>
           <ul className="space-y-2">
             {unlisted.map((a) => (
-              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-white p-2 text-sm">
+              <li key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-white p-2 text-sm">
                 <span>
                   <strong>{a.employer}</strong> <span className="text-muted">{a.role || "No role set"}</span>
                 </span>
@@ -559,7 +559,7 @@ export default function OpportunitiesApp({ rows }: { rows: OpportunityRow[] }) {
       )}
 
       {canTrack && (
-      <details className="rounded-lg border border-line bg-white p-3">
+      <details className="rounded-xl border border-line bg-white p-3">
         <summary className="cursor-pointer text-sm font-semibold">Add an employer that is not listed</summary>
         <form
           className="mt-3 grid gap-3 sm:grid-cols-[1.2fr_1.2fr_auto_auto]"

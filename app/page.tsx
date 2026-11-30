@@ -55,7 +55,7 @@ function Feature({
     <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
       <div className={`space-y-4 ${flip ? "md:order-2" : ""}`}>
         <span className="grid h-10 w-10 place-items-center rounded-full bg-navy text-sm font-bold text-white">{n}</span>
-        <h3 className="text-3xl font-bold leading-tight tracking-tight">{title}</h3>
+        <h3 className="card-title text-3xl leading-tight">{title}</h3>
         <p className="lead max-w-md">{body}</p>
         <Link href={href} className="inline-block text-sm font-bold text-brand-700 underline underline-offset-4">
           {cta} →
@@ -109,7 +109,7 @@ export default function Home() {
                 </div>
                 <div className="space-y-4 p-5">
                   <p className="text-[17px] font-bold leading-snug">Tell us about a time you worked in a team.</p>
-                  <p className="rounded-md border border-line bg-soft p-3 text-sm leading-relaxed">
+                  <p className="rounded-xl border border-line bg-soft p-3 text-sm leading-relaxed">
                     In Year 11 I led a four-person robotics group. We were behind on the build, so I split the jobs by who was strongest at each, and we finished
                     two days early.
                   </p>
@@ -117,9 +117,9 @@ export default function Home() {
                     <ScoreRing value={64} size={84} label="% of behaviours shown" />
                     <div className="space-y-2 text-xs font-semibold">
                       <div className="flex flex-wrap gap-1.5">
-                        <span className="rounded bg-mint-50 px-2 py-1 text-mint-600">✓ Situation</span>
-                        <span className="rounded bg-mint-50 px-2 py-1 text-mint-600">✓ Action</span>
-                        <span className="rounded bg-coral-50 px-2 py-1 text-coral-600">✗ Result</span>
+                        <span className="rounded-full bg-mint-50 px-2 py-1 text-mint-600">✓ Situation</span>
+                        <span className="rounded-full bg-mint-50 px-2 py-1 text-mint-600">✓ Action</span>
+                        <span className="rounded-full bg-coral-50 px-2 py-1 text-coral-600">✗ Result</span>
                       </div>
                       <p className="text-sm font-normal text-muted">Add a number: how did you measure &quot;early&quot;?</p>
                     </div>
@@ -155,7 +155,7 @@ export default function Home() {
         {/* Four ways */}
         <section className="mx-auto max-w-6xl space-y-24 px-4 py-20" aria-labelledby="ways">
           <div className="space-y-3 text-center">
-            <h2 id="ways" className="text-3xl font-bold tracking-tight sm:text-5xl">
+            <h2 id="ways" className="card-title text-3xl sm:text-5xl">
               Four ways Level6 gets you ahead
             </h2>
             <p className="lead mx-auto max-w-xl">From finding the right employer to walking into the final interview.</p>
@@ -246,11 +246,11 @@ export default function Home() {
             <div className="space-y-3 rounded-xl border border-line bg-white p-5 shadow-[0_18px_40px_-24px_rgba(27,40,41,0.35)]">
               <div className="flex items-center justify-between text-xs font-semibold text-muted">
                 <span>Personal statement</span>
-                <span className="rounded bg-sun-50 px-2 py-1 font-bold text-sun-600">68 / 100</span>
+                <span className="rounded-full bg-sun-50 px-2 py-1 font-bold text-sun-600">68 / 100</span>
               </div>
               <p className="text-sm leading-relaxed">
                 I am a hard-working student who{" "}
-                <mark className="rounded bg-coral-50 px-1 text-coral-600">enjoys working in a team</mark>. In Year 12 I rebuilt our school robotics scoring system.
+                <mark className="rounded-full bg-coral-50 px-1 text-coral-600">enjoys working in a team</mark>. In Year 12 I rebuilt our school robotics scoring system.
               </p>
               <p className="rounded-md bg-soft p-3 text-xs text-muted">
                 Replace &quot;enjoys working in a team&quot; with what you did and what changed. Your robotics example already does this, so lead with it.
@@ -261,8 +261,8 @@ export default function Home() {
 
         {/* Employer guides */}
         <section className="band border-y border-line">
-          <div className="mx-auto max-w-3xl space-y-5 px-4 py-20 text-center">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{stats.guides} employer guides, stage by stage</h2>
+          <div className="mx-auto max-w-3xl space-y-8 px-4 py-20 text-center">
+            <h2 className="card-title text-3xl sm:text-4xl">{stats.guides} employer guides, stage by stage</h2>
             <p className="lead">What each employer tests, in what order, and what candidates say about it: online tests, video interviews, assessment centres and final interviews.</p>
             <Link href="/opportunities?guides=1" className="btn btn-primary !px-7 !py-3">
               Browse employer guides
@@ -274,20 +274,20 @@ export default function Home() {
 
         {/* Plans */}
         <section className="mx-auto max-w-6xl space-y-8 px-4 py-20" aria-labelledby="plans">
-          <h2 id="plans" className="text-center text-3xl font-bold tracking-tight sm:text-4xl">Free to start. Pro if you want more.</h2>
+          <h2 id="plans" className="card-title text-center text-3xl sm:text-4xl">Free to start. Pro if you want more.</h2>
           <div className="grid gap-5 md:grid-cols-3">
-            <div className="card space-y-2 p-6">
-              <h3 className="text-lg font-bold">No account</h3>
+            <div className="card space-y-2 p-5">
+              <h3 className="section-title">No account</h3>
               <p className="text-sm text-muted">See who is open and when they close, read every employer guide and the advice guides. Tracking applications needs a free account.</p>
             </div>
-            <div className="card space-y-2 border-brand-600 p-6">
-              <h3 className="text-lg font-bold">Free account</h3>
+            <div className="card space-y-2 border-brand-600 p-5">
+              <h3 className="section-title">Free account</h3>
               <p className="text-sm text-muted">
                 Everything above, plus your own tracker, {FREE_PRACTICE} practice test, {FREE_INTERVIEWS} marked AI mock interview, {FREE_REVIEWS} CV and statement review, {FREE_GAMES} practice game round and {FREE_STORIES} AI-drafted story, with your scores kept for you, and {BONUS_EXTRA} more of each when you do any two of: apply through the tracker, take a mock interview, start a practice test. No card.
               </p>
             </div>
-            <div className="card space-y-2 p-6">
-              <h3 className="text-lg font-bold">Pro: {PRO_PLAN.price}</h3>
+            <div className="card space-y-2 p-5">
+              <h3 className="section-title">Pro: {PRO_PLAN.price}</h3>
               <p className="text-sm text-muted">Unlimited practice tests and games, as many AI mock interviews as you need (fair use), every firm mock process, and much higher CV and statement review limits. Cancel any time.</p>
               {passOffered() && (
                 <p className="text-sm font-medium">
@@ -302,8 +302,8 @@ export default function Home() {
         </section>
 
         {/* Quick answers */}
-        <section className="mx-auto max-w-3xl space-y-6 px-4 pb-20" aria-labelledby="quick">
-          <h2 id="quick" className="text-center text-3xl font-bold tracking-tight sm:text-4xl">Quick answers</h2>
+        <section className="mx-auto max-w-3xl space-y-8 px-4 pb-20" aria-labelledby="quick">
+          <h2 id="quick" className="card-title text-center text-3xl sm:text-4xl">Quick answers</h2>
           <div className="divide-y divide-line rounded-2xl border border-line bg-white">
             {ANSWERS.map(([q, a]) => (
               <details key={q} className="group px-5 py-4">
@@ -326,7 +326,7 @@ export default function Home() {
         <section className="bg-navy">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 md:flex-row md:items-center">
             <div className="max-w-md space-y-2">
-              <h2 className="text-3xl font-bold tracking-tight text-white">Start with a free account</h2>
+              <h2 className="card-title text-3xl text-white">Start with a free account</h2>
               <p className="flex items-center gap-2 text-white/75">
                 <Icon name="arrow" className="h-4 w-4" />
                 Your first marked mock interview takes about ten minutes.

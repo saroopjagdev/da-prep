@@ -118,10 +118,10 @@ export default function GamePlayer({ game }: { game: Game }) {
     return (
       <div className="space-y-5">
         <section className="card space-y-3 p-5" aria-label="Your result">
-          <h2 className="text-xl font-bold tracking-tight">{result.headline}</h2>
+          <h2 className="section-title">{result.headline}</h2>
           <dl className="grid gap-3 sm:grid-cols-2">
             {result.stats.map((s) => (
-              <div key={s.label} className="rounded-lg bg-brand-50 p-3">
+              <div key={s.label} className="rounded-xl bg-brand-50 p-3">
                 <dt className="text-xs uppercase tracking-wide text-muted">{s.label}</dt>
                 <dd className="text-lg font-bold tabular-nums">{s.value}</dd>
               </div>
@@ -148,7 +148,7 @@ export default function GamePlayer({ game }: { game: Game }) {
         </section>
 
         <section className="space-y-2" aria-label="Try another game">
-          <h2 className="font-semibold">Try another</h2>
+          <h2 className="card-title">Try another</h2>
           <ul className="grid gap-2 sm:grid-cols-2">
             {others.map((g) => (
               <li key={g.id}>
@@ -161,7 +161,7 @@ export default function GamePlayer({ game }: { game: Game }) {
           </ul>
         </section>
         <section className="card space-y-2 border-brand-600 p-5" aria-label="Get marked feedback">
-          <h2 className="font-semibold">Want feedback on how you answer, not just how you play?</h2>
+          <h2 className="card-title">Want feedback on how you answer, not just how you play?</h2>
           <p className="text-sm text-muted">
             Games are one part of an application. Your first AI mock interview is free, marked against published behaviours with what to fix.{usage?.plan === "pro" ? "" : " Pro gives unlimited mock interviews and every firm mock process."}
           </p>
@@ -184,7 +184,7 @@ export default function GamePlayer({ game }: { game: Game }) {
     <section className="card space-y-4 p-5" aria-label={`${game.name}: how it works`}>
       <p>{game.about}</p>
       <div>
-        <h2 className="font-semibold">How to play</h2>
+        <h2 className="card-title">How to play</h2>
         <ul className="list-disc space-y-1 pl-5 text-sm">
           {game.how.map((h) => (
             <li key={h}>{h}</li>

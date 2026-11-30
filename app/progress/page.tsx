@@ -69,7 +69,7 @@ function ProgressInner() {
           </section>
 
           <section className="card space-y-4 p-5">
-            <h2 className="font-bold">Recent scores</h2>
+            <h2 className="card-title">Recent scores</h2>
             <ul className="space-y-2" aria-label="Recent interview scores, oldest first">
               {recent.map((s) => (
                 <li key={s.id} className="flex items-center gap-3 text-sm">
@@ -84,7 +84,7 @@ function ProgressInner() {
           {answers.length > 0 && (
             <section className="card space-y-4 p-5">
               <div>
-                <h2 className="font-bold">STAR coverage</h2>
+                <h2 className="card-title">STAR coverage</h2>
                 <p className="text-sm text-muted">
                   How often each part appeared across {answers.length} answers.
                   {weakest && (
@@ -108,7 +108,7 @@ function ProgressInner() {
           )}
 
           <section className="space-y-3">
-            <h2 className="font-bold">All interviews</h2>
+            <h2 className="card-title">All interviews</h2>
             <ul className="space-y-3">
               {list.map((s) => (
                 <li key={s.id} className="card">
@@ -120,7 +120,7 @@ function ProgressInner() {
                         </span>
                         <span className="block text-sm text-muted">{s.jobSnippet}…</span>
                       </span>
-                      <span className="rounded-md bg-brand-50 px-2.5 py-1 text-sm font-bold text-brand-700">{s.overall}%</span>
+                      <span className="rounded-full bg-brand-50 px-2.5 py-1 text-sm font-bold text-brand-700">{s.overall}%</span>
                     </summary>
                     <div className="space-y-4 border-t border-line p-4 text-sm">
                       <p>{s.summary}</p>
@@ -153,7 +153,7 @@ function ProgressInner() {
                         </div>
                       ) : null}
                       {s.turns.map((t, i) => (
-                        <div key={i} className="space-y-1.5 rounded-lg bg-background p-3">
+                        <div key={i} className="space-y-1.5 rounded-xl bg-background p-3">
                           <p className="font-semibold">
                             Q{i + 1}. {t.question} <span className="font-normal text-muted">({t.score}/10)</span>
                           </p>
