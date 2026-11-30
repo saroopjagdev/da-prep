@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Icon from "@/components/Icon";
 import { GUIDE_TOPICS, guidesInTopic } from "@/lib/guides";
 import { RESOURCE_LINKS } from "@/lib/nav";
 
@@ -14,8 +13,7 @@ export default function Learn() {
       <div className="max-w-2xl space-y-3">
         <h1 className="page-title">Resources</h1>
         <p className="lead">
-          Free guides to how degree apprenticeship applications work. They describe common practice, so always check the
-          advert and the employer&apos;s own pages.
+          Short guides to how degree apprenticeship applications work.
         </p>
       </div>
       <nav aria-label="Guide topics" className="flex flex-wrap gap-2 text-sm">
@@ -33,16 +31,12 @@ export default function Learn() {
             </h2>
             <p className="text-sm text-muted">{t.blurb}</p>
           </div>
-          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {guidesInTopic(t.id).map((g) => (
               <li key={g.slug}>
-                <Link href={`/learn/${g.slug}`} className="card card-hover group flex h-full flex-col gap-2 p-6">
-                  <h3 className="text-lg font-bold tracking-tight">{g.title}</h3>
-                  <p className="flex-1 text-sm leading-relaxed text-muted">{g.description}</p>
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
-                    Read
-                    <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
+                <Link href={`/learn/${g.slug}`} className="card card-hover group flex h-full flex-col gap-1.5 p-4">
+                  <h3 className="font-bold tracking-tight">{g.title}</h3>
+                  <p className="line-clamp-2 flex-1 text-sm text-muted">{g.description}</p>
                 </Link>
               </li>
             ))}
@@ -50,16 +44,12 @@ export default function Learn() {
         </section>
       ))}
       <h2 className="text-xl font-bold tracking-tight">More resources</h2>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {RESOURCE_LINKS.map((l) => (
           <li key={l.href}>
-            <Link href={l.href} className="card card-hover group flex h-full flex-col gap-2 p-6">
-              <h2 className="text-lg font-bold tracking-tight">{l.label}</h2>
-              <p className="flex-1 text-sm leading-relaxed text-muted">{l.blurb}</p>
-              <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700">
-                Read
-                <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
+            <Link href={l.href} className="card card-hover group flex h-full flex-col gap-1.5 p-4">
+              <h3 className="font-bold tracking-tight">{l.label}</h3>
+              <p className="line-clamp-2 flex-1 text-sm text-muted">{l.blurb}</p>
             </Link>
           </li>
         ))}

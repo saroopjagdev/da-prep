@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Disclosure from "@/components/Disclosure";
 import FinanceSection from "@/components/FinanceSection";
 import SectorPicker from "@/components/SectorPicker";
 import { EMPLOYERS } from "@/lib/employers";
@@ -31,110 +32,14 @@ export async function generateMetadata({
   });
 }
 
-export default async function SectorPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const sector = SECTOR_BY_ID[slug as SectorId];
-  if (!sector) notFound();
-  const employers = EMPLOYERS.filter((e) => e.sectors.includes(sector.id));
-  const ORDER = {
-    open: 0,
-    "opening-soon": 1,
-    "not-announced": 2,
-    "not-confirmed": 3,
-    closed: 4,
-  } as const;
-  const rows = opportunityRows(new Date())
-    .filter((r) => r.sectors.includes(sector.id))
-    .sort(
-      (a, b) =>
-        ORDER[a.status] - ORDER[b.status] || a.name.localeCompare(b.name),
-    );
-  const openNow = rows.filter((r) => r.status === "open").length;
-  const degreeRows = rows.filter((r) => levelInfo(r).tone === "degree").length;
+const SHOWN = 12;
 
+function EmployerTable({ rows, name }: { rows: ReturnType<typeof opportunityRows>; name: string }) {
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
-      <div className="space-y-3">
-        <Link href="/sectors" className="text-sm font-semibold text-brand-600">
-          ← All sectors
-        </Link>
-        <h1 className="page-title">{sector.name}</h1>
-        <p className="lead">{sector.blurb}</p>
-        <SectorPicker id={sector.id} />
-      </div>
-
-      <section className="card space-y-2 p-5">
-        <h2 className="font-bold">Example degree apprenticeships</h2>
-        <ul className="list-disc space-y-1 pl-5 text-sm">
-          {sector.examples.map((e) => (
-            <li key={e}>{e}</li>
-          ))}
-        </ul>
-        <p className="text-xs text-muted">
-          Names and levels change. Check the current standard on IfATE and the
-          advert.
-        </p>
-      </section>
-
-      <section className="card space-y-2 p-5">
-        <h2 className="font-bold">What&apos;s different in this sector</h2>
-        <ul className="list-disc space-y-1.5 pl-5 text-sm">
-          {sector.differs.map((d) => (
-            <li key={d}>{d}</li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="card space-y-3 p-5">
-        <h2 className="font-bold">Show these in your examples</h2>
-        <div className="flex flex-wrap gap-2">
-          {sector.showcase.map((s) => (
-            <span
-              key={s}
-              className="rounded-md bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700"
-            >
-              {s}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      <section className="card space-y-3 p-5">
-        <h2 className="font-bold">Tests to practise first</h2>
-        <div className="flex flex-wrap gap-2">
-          {sector.tests.map((t) => (
-            <Link key={t} href="/practice" className="chip">
-              {CATEGORY_INFO[t].label}
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {rows.length > 0 && (
-        <section className="space-y-3" aria-labelledby="employers-table">
-          <h2 id="employers-table" className="text-lg font-bold">
-            {sector.name} employers running apprenticeships for 2027 (
-            {rows.length})
-          </h2>
-          <p className="text-sm text-muted">
-            {openNow} {openNow === 1 ? "is" : "are"} confirmed open now, and{" "}
-            {degreeRows} {degreeRows === 1 ? "is" : "are"} marked as degree
-            level on the pages we hold. The level column says plainly when we
-            have not confirmed one. Employers with a page link to it, and every
-            date shows its status on the tracker.{" "}
-            <Link href="/deadlines" className="underline">
-              Closing dates, soonest first
-            </Link>
-            .
-          </p>
           <div className="overflow-x-auto rounded-xl border border-line">
             <table className="w-full text-left text-sm [overflow-wrap:normal] md:min-w-[40rem]">
               <caption className="sr-only">
-                {sector.name} employers, their programmes, level and status
+                {name} employers, their programmes, level and status
               </caption>
               <thead className="bg-navy/5 text-xs uppercase tracking-wide text-muted">
                 <tr>
@@ -202,6 +107,104 @@ export default async function SectorPage({
               </tbody>
             </table>
           </div>
+  );
+}
+
+export default async function SectorPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const sector = SECTOR_BY_ID[slug as SectorId];
+  if (!sector) notFound();
+  const employers = EMPLOYERS.filter((e) => e.sectors.includes(sector.id));
+  const ORDER = {
+    open: 0,
+    "opening-soon": 1,
+    "not-announced": 2,
+    "not-confirmed": 3,
+    closed: 4,
+  } as const;
+  const rows = opportunityRows(new Date())
+    .filter((r) => r.sectors.includes(sector.id))
+    .sort(
+      (a, b) =>
+        ORDER[a.status] - ORDER[b.status] || a.name.localeCompare(b.name),
+    );
+  const openNow = rows.filter((r) => r.status === "open").length;
+
+  return (
+    <div className="mx-auto max-w-3xl space-y-8">
+      <div className="space-y-3">
+        <Link href="/sectors" className="text-sm font-semibold text-brand-600">
+          ← All sectors
+        </Link>
+        <h1 className="page-title">{sector.name}</h1>
+        <p className="lead">{sector.blurb}</p>
+        <SectorPicker id={sector.id} />
+      </div>
+
+      <section className="card space-y-2 p-5">
+        <h2 className="font-bold">Example degree apprenticeships</h2>
+        <ul className="list-disc space-y-1 pl-5 text-sm">
+          {sector.examples.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="card space-y-2 p-5">
+        <h2 className="font-bold">What&apos;s different in this sector</h2>
+        <ul className="list-disc space-y-1.5 pl-5 text-sm">
+          {sector.differs.map((d) => (
+            <li key={d}>{d}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="card space-y-3 p-5">
+        <h2 className="font-bold">Show these in your examples</h2>
+        <div className="flex flex-wrap gap-2">
+          {sector.showcase.map((s) => (
+            <span
+              key={s}
+              className="rounded-md bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700"
+            >
+              {s}
+            </span>
+          ))}
+        </div>
+      </section>
+
+      <section className="card space-y-3 p-5">
+        <h2 className="font-bold">Tests to practise first</h2>
+        <div className="flex flex-wrap gap-2">
+          {sector.tests.map((t) => (
+            <Link key={t} href="/practice" className="chip">
+              {CATEGORY_INFO[t].label}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {rows.length > 0 && (
+        <section className="space-y-3" aria-labelledby="employers-table">
+          <h2 id="employers-table" className="text-lg font-bold">
+            Employers ({rows.length})
+          </h2>
+          <p className="text-sm text-muted">
+            {openNow} open now.{" "}
+            <Link href="/deadlines" className="underline">
+              Closing dates, soonest first
+            </Link>
+          </p>
+          <EmployerTable rows={rows.slice(0, SHOWN)} name={sector.name} />
+          {rows.length > SHOWN && (
+            <Disclosure title={`Show the other ${rows.length - SHOWN} employers`}>
+              <EmployerTable rows={rows.slice(SHOWN)} name={sector.name} />
+            </Disclosure>
+          )}
         </section>
       )}
 
