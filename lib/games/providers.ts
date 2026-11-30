@@ -60,7 +60,7 @@ export const PROVIDERS: Provider[] = [
       "Airbus names Arctic Shores on its own page. For other employers it is reported by candidates or prep sites only.",
     ],
     match: /arctic shores/i,
-    gameIds: ["balloon", "direction", "tickets", "security", "sequence", "order", "token-search", "balance"],
+    gameIds: ["balloon", "direction", "tickets", "night-day", "security", "sequence", "order", "token-search", "balance"],
     confidence: "multiple-candidate-reports",
     sources: [SHORES, PAT, TJ],
     checked: "2026-11-20",

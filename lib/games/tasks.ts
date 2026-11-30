@@ -235,6 +235,76 @@ export function lockTrend(errors: number[]): { first: number; last: number } | n
   return { first: avg(errors.slice(0, k)), last: avg(errors.slice(-k)) };
 }
 
+/* ---------------------------------------------------------------- Night and Day (learning from uncertain feedback) */
+
+/**
+ * Described by candidates and prep sites as Arctic Shores' "Predict" task: eight abstract icons shown two at a time, three
+ * seconds to say whether the pair leads to Night or Day, then the real outcome. Each pair leans one way most of the time, not
+ * always, so the skill is learning which, and not flipping after one surprise. Arctic Shores publishes no probabilities, so
+ * the chances below are our own, with the strongest pair right about four times in five as prep sources report.
+ */
+export const PREDICT = { icons: 8, practice: 8, scored: 80, confidenceRounds: 8, learning: 16, decideMs: 3000, feedbackMs: 2000 } as const;
+
+/** Chance of Day for each pair. Pair i is icons i and i + 1 (round the ring of eight), so every icon sits in two pairs. */
+export const PREDICT_DAY_CHANCE = [0.8, 0.3, 0.7, 0.2, 0.75, 0.35, 0.65, 0.25] as const;
+
+export type DayNight = "day" | "night";
+export type PredictTrial = { pair: number; icons: [number, number]; outcome: DayNight; scored: boolean; confidence: boolean };
+
+/** The side a pair leans towards, the one a learner should back. */
+export const likelierSide = (pair: number): DayNight => (PREDICT_DAY_CHANCE[pair] >= 0.5 ? "day" : "night");
+
+/** 88 rounds: each pair 11 times, in shuffled blocks of eight, the outcome of each round drawn in advance. The first eight are practice and the last eight also ask for confidence. */
+export function predictTrials(seed: number): PredictTrial[] {
+  const r = rng(seed);
+  const total = PREDICT.practice + PREDICT.scored;
+  const out: PredictTrial[] = [];
+  while (out.length < total) {
+    for (const pair of r.shuffle(Array.from({ length: PREDICT.icons }, (_, i) => i))) {
+      if (out.length >= total) break;
+      const day = r.next() < PREDICT_DAY_CHANCE[pair];
+      const i = out.length;
+      out.push({ pair, icons: [pair, (pair + 1) % PREDICT.icons], outcome: day ? "day" : "night", scored: i >= PREDICT.practice, confidence: i >= total - PREDICT.confidenceRounds });
+    }
+  }
+  return out;
+}
+
+/**
+ * What a run shows. Learning is how often you backed the likelier side once the first sixteen scored rounds are set aside;
+ * early and late compare the two halves of the scored rounds. After a surprise is how often you still backed the likelier
+ * side the next time you saw that pair. Confidence is compared with how often you were right on the rounds where it was asked.
+ */
+export function predictSummary(trials: PredictTrial[], choices: (DayNight | null)[], confidences: (number | null)[]) {
+  const rows = trials.map((t, i) => ({ t, c: choices[i] ?? null, conf: confidences[i] ?? null, i }));
+  const scored = rows.filter((x) => x.t.scored);
+  const share = (xs: typeof rows) => (xs.length ? xs.filter((x) => x.c === likelierSide(x.t.pair)).length / xs.length : null);
+  const counted = scored.slice(PREDICT.learning);
+  const half = Math.floor(scored.length / 2);
+  const lastSeen = new Map<number, { surprised: boolean }>();
+  let aft = 0;
+  let aftRight = 0;
+  for (const x of rows) {
+    const prev = lastSeen.get(x.t.pair);
+    if (prev?.surprised && x.t.scored && x.c) {
+      aft++;
+      if (x.c === likelierSide(x.t.pair)) aftRight++;
+    }
+    lastSeen.set(x.t.pair, { surprised: x.t.outcome !== likelierSide(x.t.pair) });
+  }
+  const rated = rows.filter((x) => x.conf !== null && x.c);
+  return {
+    answered: scored.filter((x) => x.c).length,
+    missed: scored.filter((x) => !x.c).length,
+    learned: share(counted),
+    early: share(scored.slice(0, half)),
+    late: share(scored.slice(half)),
+    afterSurprise: aft ? aftRight / aft : null,
+    meanConfidence: rated.length ? rated.reduce((a, x) => a + (x.conf as number), 0) / rated.length : null,
+    ratedRight: rated.length ? rated.filter((x) => x.c === likelierSide(x.t.pair)).length / rated.length : null,
+  };
+}
+
 /* ---------------------------------------------------------------- Easy or Hard (effort for reward, EEfRT) */
 
 /** The published design (Treadway 2009): easy is 30 presses in 7 seconds for 1.00; hard is 100 presses in 21 seconds for 1.24 to 4.30, at 12%, 50% or 88% to win. */

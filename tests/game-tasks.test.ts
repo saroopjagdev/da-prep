@@ -5,6 +5,11 @@ import {
   EEFRT,
   LOCK,
   lockAngle,
+  likelierSide,
+  PREDICT,
+  PREDICT_DAY_CHANCE,
+  predictSummary,
+  predictTrials,
   lockError,
   lockHit,
   lockTrend,
@@ -186,6 +191,60 @@ describe("lock", () => {
   it("compares the first third of presses with the last third, and says nothing for a short run", () => {
     expect(lockTrend([5, 5, 5])).toBeNull();
     expect(lockTrend([30, 28, 20, 14, 10, 6, 5, 5, 4])).toEqual({ first: (30 + 28 + 20) / 3, last: (5 + 5 + 4) / 3 });
+  });
+});
+
+describe("night and day (predict)", () => {
+  it("has eighty-eight rounds: eight practice, eighty scored, confidence asked on the last eight", () => {
+    const t = predictTrials(3);
+    expect(t).toHaveLength(PREDICT.practice + PREDICT.scored);
+    expect(t.filter((x) => x.scored)).toHaveLength(80);
+    expect(t.slice(0, 8).every((x) => !x.scored)).toBe(true);
+    expect(t.filter((x) => x.confidence)).toHaveLength(8);
+    expect(t.slice(-8).every((x) => x.confidence)).toBe(true);
+  });
+  it("shows each of eight pairs eleven times, every icon in two pairs, and is fixed for a seed", () => {
+    const t = predictTrials(7);
+    for (let p = 0; p < 8; p++) expect(t.filter((x) => x.pair === p)).toHaveLength(11);
+    const icons = new Map<number, number>();
+    for (let p = 0; p < 8; p++) for (const ic of t.find((x) => x.pair === p)!.icons) icons.set(ic, (icons.get(ic) ?? 0) + 1);
+    expect([...icons.values()].every((n) => n === 2)).toBe(true);
+    expect(predictTrials(7)).toEqual(t);
+    expect(predictTrials(8)).not.toEqual(t);
+  });
+  it("makes each pair lean one way most of the time, not always", () => {
+    let day = 0;
+    let n = 0;
+    for (let seed = 0; seed < 60; seed++)
+      for (const x of predictTrials(seed).filter((y) => y.pair === 0)) {
+        n++;
+        if (x.outcome === "day") day++;
+      }
+    expect(day / n).toBeGreaterThan(0.72);
+    expect(day / n).toBeLessThan(0.88);
+    expect(likelierSide(0)).toBe("day");
+    expect(likelierSide(3)).toBe("night");
+    expect(Math.max(...PREDICT_DAY_CHANCE)).toBeCloseTo(0.8);
+  });
+  it("counts how often the likelier side was backed once the learning rounds are set aside", () => {
+    const t = predictTrials(5);
+    const always = t.map((x) => likelierSide(x.pair));
+    const s = predictSummary(t, always, t.map(() => 8));
+    expect(s.learned).toBe(1);
+    expect(s.answered).toBe(80);
+    expect(s.meanConfidence).toBe(8);
+    const never = t.map((x) => (likelierSide(x.pair) === "day" ? "night" : "day") as "day" | "night");
+    expect(predictSummary(t, never, []).learned).toBe(0);
+    const skipped = predictSummary(t, t.map(() => null), []);
+    expect(skipped.missed).toBe(80);
+    expect(skipped.learned).toBe(0);
+  });
+  it("shows whether you stayed with the likelier side after a surprise", () => {
+    const t = predictTrials(11);
+    const steady = predictSummary(t, t.map((x) => likelierSide(x.pair)), []);
+    expect(steady.afterSurprise).toBe(1);
+    const flipper = predictSummary(t, t.map((x, i) => (i === 0 ? "day" : t.slice(0, i).reverse().find((y) => y.pair === x.pair)?.outcome ?? "day")), []);
+    expect(flipper.afterSurprise ?? 0).toBeLessThan(1);
   });
 });
 
