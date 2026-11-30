@@ -6,15 +6,29 @@ import { countServer } from "@/lib/server/funnel";
 
 type Db = Pick<SupabaseClient, "from">;
 
-/** Whether the paid side of invites is switched on: it needs a Stripe coupon id, so it stays off until one is set. */
-export const paidOfferOn = () => Boolean(process.env.STRIPE_REFERRAL_COUPON);
+/** The coupon created in the live Stripe account: 50% off, once. */
+export const LIVE_REFERRAL_COUPON = "INVITE50";
+
+/**
+ * The Stripe coupon for an invited friend's first month. STRIPE_REFERRAL_COUPON overrides it (set it to "off" to switch the
+ * paid side off). Without it, a live Stripe key uses the live coupon and anything else (test keys, local development) has none,
+ * because the live coupon does not exist in test mode.
+ */
+export function referralCoupon(): string | null {
+  const set = process.env.STRIPE_REFERRAL_COUPON?.trim();
+  if (set) return set.toLowerCase() === "off" ? null : set;
+  return /^(sk|rk)_live_/.test(process.env.STRIPE_SECRET_KEY ?? "") ? LIVE_REFERRAL_COUPON : null;
+}
+
+/** Whether the paid side of invites is switched on. */
+export const paidOfferOn = () => referralCoupon() !== null;
 
 /**
  * The Stripe coupon to put on this person's first Pro checkout: only for an account that joined with an invite and has not
  * paid yet, and only once the coupon is configured. Never throws.
  */
 export async function friendCoupon(a: Db, uid: string): Promise<string | null> {
-  const coupon = process.env.STRIPE_REFERRAL_COUPON;
+  const coupon = referralCoupon();
   if (!coupon) return null;
   try {
     const { data } = await a.from("referrals").select("referred_id").eq("referred_id", uid).is("rewarded_at", null).maybeSingle();
