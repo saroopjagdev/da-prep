@@ -32,7 +32,7 @@ const FREE_POINTS = [
   `${FREE_PRACTICE} practice test, ${FREE_INTERVIEWS} marked mock interview, ${FREE_REVIEWS} CV review, ${FREE_GAMES} game round and ${FREE_STORIES} AI-drafted story`,
   `${BONUS_EXTRA} more of each once you do any two of: apply through the tracker, take a mock interview, start a practice test`,
 ];
-const PRO_POINTS = ["Unlimited practice tests and games", "AI mock interviews and CV reviews, within fair use", "Every firm mock process, stage by stage"];
+const PRO_POINTS = ["Unlimited practice tests and games", "AI mock interviews and CV reviews, up to a daily limit", "Every firm mock process, stage by stage"];
 const COMPARE: [string, string, string][] = [
   ["Tracker, deadline emails, employer guides", "Included", "Included"],
   ["Practice tests", `${FREE_PRACTICE} now, ${FREE_PRACTICE + BONUS_EXTRA} once unlocked`, "Unlimited"],
@@ -180,7 +180,7 @@ export default function Pricing() {
         <section className="card space-y-2 p-4">
           <h2 className="card-title">Free account</h2>
           <p className="text-2xl font-bold">£0</p>
-          <p className="text-sm text-muted">No card. Yours to use in total, not renewed each month.</p>
+          <p className="text-sm text-muted">No card. You get these once in total. They do not come back each month.</p>
           <ul className="list-disc space-y-1 pl-5 text-sm">
             {FREE_POINTS.map((f) => (
               <li key={f}>{f}</li>

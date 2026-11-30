@@ -67,7 +67,7 @@ export default function Tests() {
                   <Link href={`/tests/${t.id}`} className="btn btn-primary !px-4 !py-1.5">
                     Start
                   </Link>
-                  {t.approximate && <span className="chip text-xs">Some details approximated</span>}
+                  {t.approximate && <span className="chip text-xs">Not an exact copy</span>}
                   {t.kind === "trait" && <span className="chip text-xs">No right answers</span>}
                 </div>
               </li>

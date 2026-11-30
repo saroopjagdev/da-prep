@@ -718,7 +718,7 @@ export const GUIDES: Guide[] = [
         bullets: [
           "GOV.UK says apprentices must spend at least 20% of their normal working hours on training, and that this training time is paid.",
           "Apprentices get at least 20 days of paid holiday a year, plus bank holidays.",
-          "Employers add their own benefits. Examples in the vacancies we read include a pension match, private medical insurance, a season ticket loan, an employee share scheme, five weeks' leave and 28 to 31 days' holiday (28 of them including bank holidays at one employer).",
+          "Employers add their own benefits. Examples in the vacancies we read include a pension match, private medical insurance, a season ticket loan and an employee share scheme. Holiday was listed as five weeks' leave or as 28 to 31 days. At one employer the 28 days included bank holidays.",
         ],
       },
       {
@@ -1054,7 +1054,7 @@ export const GUIDES: Guide[] = [
     description:
       "How a solicitor apprenticeship works: the two routes the SRA describes, the SQE, qualifying work experience, real pay and entry requirements from law firm vacancies, and a funding rule to check.",
     intro:
-      "A solicitor apprenticeship lets you qualify as a solicitor while working and being paid by a law firm. The SRA describes two routes: a trailblazer route that typically takes five to six years, can start after A-levels and gives a Level 7 qualification, and a graduate route that typically takes two to three years and needs a degree. Every apprentice must pass the SQE and meet the SRA's suitability requirements.",
+      "A solicitor apprenticeship lets you qualify as a solicitor while working and being paid by a law firm. The SRA describes two routes. The trailblazer route typically takes five to six years, can start after A-levels and gives a Level 7 qualification. The graduate route typically takes two to three years and needs a degree. Every apprentice must pass the SQE and meet the SRA's suitability requirements.",
     sections: [
       {
         heading: "The two routes the SRA describes",
@@ -1077,7 +1077,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "The SQE and qualifying work experience",
         bullets: [
-          "The Solicitors Qualifying Examination is how you qualify under the current system. The SRA says the SQE route needs a degree in any subject or an equivalent level, passing both SQE1 and SQE2, two years of full-time or equivalent qualifying work experience, and the SRA's character and suitability checks.",
+          "The Solicitors Qualifying Examination is how you qualify under the current system. The SRA says the SQE route needs four things: a degree in any subject or an equivalent level, passing both SQE1 and SQE2, two years of full-time or equivalent qualifying work experience, and the SRA's character and suitability checks.",
           "In an apprenticeship, the working time counts as qualifying work experience, and the SRA says SQE training and assessment costs are paid from the apprenticeship levy fund.",
           "The SRA pages we read do not say what SQE1 and SQE2 each test or exactly when you take them during an apprenticeship, so check the SRA site and your firm's programme for that.",
         ],
@@ -1085,13 +1085,13 @@ export const GUIDES: Guide[] = [
       {
         heading: "Entry requirements",
         paragraphs: [
-          "Employers set their own, shown in each advert. The SRA suggests five GCSEs including Maths and English at grade C or 4 or above and three A-levels at minimum grade C or the equivalent, and says some employers also take people who already have legal training, such as a law degree, the LPC or a Level 3 paralegal apprenticeship. People with prior legal training may need less than the full five to six years.",
+          "Employers set their own, shown in each advert. The SRA suggests five GCSEs, including Maths and English at grade C or 4 or above, and three A-levels at minimum grade C or the equivalent. It says some employers also take people who already have legal training, such as a law degree, the LPC or a Level 3 paralegal apprenticeship. People with prior legal training may need less than the full five to six years.",
         ],
       },
       {
         heading: "A funding rule to check",
         paragraphs: [
-          "The government's apprenticeship funding rules for starts on or after 1 August 2026 say a Level 7 apprentice is only eligible for funding if they are aged 16 to 21 at the start of training, or aged 22 to 24 with an education, health and care plan or having been in the care of their local authority. The SRA page, updated on 28 November 2025, words it a little differently, saying funding is restricted to people aged 21 and under, people aged 16 to 25 who have an education, health and care plan or are care leavers, and existing apprentices. If you are 22 or older, ask each firm whether it can offer the apprenticeship to you, and check the current SRA and GOV.UK pages, because funding rules change each year. Our guide to the 2026 to 2027 funding changes has more.",
+          "From 1 August 2026, the government only funds Level 7 apprenticeships for some people. You must be aged 16 to 21 when training starts. If you are 22 to 24, you must also have an education, health and care plan or have been in the care of your local authority. The SRA page, updated on 28 November 2025, words it a little differently. It says funding is restricted to people aged 21 and under, people aged 16 to 25 with an education, health and care plan or who are care leavers, and existing apprentices. If you are 22 or older, ask each firm whether it can offer the apprenticeship to you, and check the current SRA and GOV.UK pages, because funding rules change each year. Our guide to the 2026 to 2027 funding changes has more.",
         ],
       },
       {
@@ -1159,7 +1159,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "What this guide does not cover",
         paragraphs: [
-          "We could not read the official apprenticeship pages for the Civil Service careers site, GCHQ, the College of Policing and Network Rail when we checked, and the pages we did read for the Ministry of Defence's equipment organisation and the National Crime Agency gave no programme details. We have not included those, and would rather leave them out than guess.",
+          "We could not read the official apprenticeship pages for the Civil Service careers site, GCHQ, the College of Policing or Network Rail when we checked. The pages we did read for the Ministry of Defence's equipment organisation and the National Crime Agency gave no programme details. We have not included those, and would rather leave them out than guess.",
         ],
       },
     ],
@@ -1177,7 +1177,7 @@ export const GUIDES: Guide[] = [
     title: "Degree apprenticeships for parents and carers: your questions answered",
     seoTitle: "Degree apprenticeships for parents and carers: FAQs",
     description:
-      "A plain guide for parents and carers: is it a real degree, who pays, what an apprentice earns, their rights as an employee, how long it takes, and what to check before your child applies.",
+      "A plain guide for parents and carers. Is it a real degree? Who pays? What does an apprentice earn? Plus their rights, how long it takes, and what to check before your child applies.",
     intro:
       "A degree apprenticeship is a job with an employer that includes a degree. At Level 6 the degree is a bachelor's, studied alongside the work, and in the vacancies we read the employer funds it so the apprentice pays no tuition fees. They are paid, with an apprentice minimum of £8 an hour in the first year on the April 2026 rates, and they are an employee with holiday pay.",
     sections: [
@@ -1299,7 +1299,7 @@ export const GUIDES: Guide[] = [
         bullets: [
           "GOV.UK says Child Benefit is normally payable for a child aged 16 or over while they are under 20 and in approved education or training.",
           "It also says Child Benefit stops if the child starts an apprenticeship in England. The page does not say whether an apprenticeship in Scotland, Wales or Northern Ireland has the same effect.",
-          "It stops too if the child starts paid work of 24 hours or more a week and is no longer in approved education or training, or starts certain benefits in their own right, such as Universal Credit.",
+          "It also stops if the child starts paid work of 24 hours or more a week and is no longer in approved education or training. It stops if they start certain benefits in their own right, such as Universal Credit.",
           "GOV.UK has a separate page on Child Benefit for 16 to 19-year-olds, including what counts as approved education or training, and we have not read it. Check it before the apprenticeship starts.",
         ],
       },
@@ -1348,7 +1348,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Level 7 funding is restricted by age",
         paragraphs: [
-          "The 2026 to 2027 rules say apprentices starting a Level 7 standard are only eligible for funding if, at the start of training, they are aged 16 to 21, or aged 22 to 24 and have an education, health and care plan or have been in the care of their local authority. Level 7 includes the solicitor apprenticeship, and our solicitor guide covers what firms advertise.",
+          "For 2026 to 2027, apprentices starting a Level 7 standard are only eligible for funding in two cases. They are aged 16 to 21 at the start of training, or they are aged 22 to 24 and have an education, health and care plan or have been in the care of their local authority. Level 7 includes the solicitor apprenticeship, and our solicitor guide covers what firms advertise.",
           "The SRA's own page words the restriction slightly differently, saying funding is restricted to people aged 21 and under, people aged 16 to 25 with an education, health and care plan or who are care leavers, and existing apprentices. The funding rules document is the official source for the funding rule, so if you are 22 or over, ask the employer directly whether it can offer you the apprenticeship.",
         ],
       },
@@ -1361,9 +1361,9 @@ export const GUIDES: Guide[] = [
       {
         heading: "Who pays for training",
         bullets: [
-          "From 1 August 2026, the rules say government funds all training costs for apprentices aged 16 to 24 where an employer uses co-investment, and for apprentices aged 25 or over the employer pays a share (5% for employers who do not pay the levy).",
+          "From 1 August 2026, the government funds all training costs for apprentices aged 16 to 24 where an employer uses co-investment. For apprentices aged 25 or over, the employer pays a share (5% for employers who do not pay the levy).",
           "The 10% government top-up on levy funds is removed from 1 August 2026.",
-          "From 1 October 2026, employers who do not pay the levy can get a £2,000 apprenticeship hiring payment for recruiting apprentices aged 16 to 24, paid in two instalments with the first after 90 days.",
+          "From 1 October 2026, employers who do not pay the levy can get a £2,000 apprenticeship hiring payment for recruiting apprentices aged 16 to 24. It is paid in two instalments, the first after 90 days.",
           "None of this changes what an apprentice pays for the degree. In the vacancies we read, the apprentice paid no tuition fees.",
         ],
       },
@@ -1400,7 +1400,7 @@ export const GUIDES: Guide[] = [
     description:
       "How graduate apprenticeships in Scotland, degree apprenticeships in Wales and higher level apprenticeships in Northern Ireland work, the levels, who can apply and where to find vacancies.",
     intro:
-      "Each UK nation runs its own apprenticeship system. Scotland calls its degree-level route graduate apprenticeships (SCQF levels 9 to 11), Wales offers degree apprenticeships at Level 6 with Level 7 on some, and Northern Ireland has higher level apprenticeships from Level 4 to Level 7, most of them at Level 5. The GOV.UK rules our other guides use apply to England.",
+      "Each UK nation runs its own apprenticeship system. Scotland calls its degree-level route graduate apprenticeships (SCQF levels 9 to 11). Wales offers degree apprenticeships at Level 6, with Level 7 on some. Northern Ireland has higher level apprenticeships from Level 4 to Level 7, most of them at Level 5. The GOV.UK rules our other guides use apply to England.",
     sections: [
       {
         heading: "England, for comparison",
@@ -1421,7 +1421,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Wales: degree apprenticeships",
         bullets: [
-          "Careers Wales lists four types: foundation (Level 2, GCSE equivalent), apprenticeship (Level 3, A-level equivalent), higher level (Level 4 and above, such as HNC, HND or a foundation degree, with some at bachelor's or master's level) and degree apprenticeships.",
+          "Careers Wales lists four types. Foundation is Level 2 (GCSE equivalent). Apprenticeship is Level 3 (A-level equivalent). Higher level is Level 4 and above, such as HNC, HND or a foundation degree, with some at bachelor's or master's level. The fourth type is degree apprenticeships.",
           "A degree apprenticeship is Level 6, a bachelor's degree, with Level 7 on some. The page says Wales works differently from the rest of the UK and links to a separate degree apprenticeships page.",
           "UCAS says England and Wales offer degree apprenticeships, with most options in England.",
           "The levels page does not give application steps. It points to Careers Wales for how to get an apprenticeship.",
@@ -1430,7 +1430,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Northern Ireland: higher level apprenticeships",
         bullets: [
-          "NI Direct says higher level apprenticeships are for people who have completed A-levels or equivalent, combine paid employment with training and a recognised higher qualification, and run from Level 4 to Level 7 (master's), with most at Level 5 (foundation degree or equivalent).",
+          "NI Direct says higher level apprenticeships are for people who have completed A-levels or equivalent. They combine paid employment with training and a recognised higher qualification. They run from Level 4 to Level 7 (master's), with most at Level 5 (foundation degree or equivalent).",
           "The minimum length is two years. You must be employed with a Northern Ireland company, or about to take up permanent paid employment as an apprentice, and work at least 21 hours a week including off-the-job training.",
           "They are offered in over 20 occupational areas, including ICT, business and professional services, engineering, life and health sciences, accountancy and health care.",
           "The page says they let you gain professional-level qualifications without paying higher education tuition fees. You apply by contacting the relevant further education college or university directly.",
@@ -1481,7 +1481,7 @@ export const GUIDES: Guide[] = [
         bullets: [
           "Forvis Mazars says it welcomes applications from disabled and neurodivergent candidates, reminds candidates before each stage and says they can request reasonable adjustments throughout.",
           "EDF says it runs a guaranteed interview scheme for candidates with disabilities who meet the minimum criteria and disclose their disability, and it is a Disability Confident employer.",
-          "Several employers whose vacancies we read, including Thales, Molson Coors, Cranswick and Cavendish Nuclear, say a fair proportion of interviews are offered to applicants with a disability or long-term health condition who meet the essential requirements.",
+          "Several employers whose vacancies we read say a fair proportion of interviews are offered to applicants with a disability or long-term health condition who meet the essential requirements. They include Thales, Molson Coors, Cranswick and Cavendish Nuclear.",
           "Visa says you can ask the recruiter for adjustments to the process after you apply, and Vodafone links to its application adjustments guidance.",
         ],
       },
@@ -1489,9 +1489,9 @@ export const GUIDES: Guide[] = [
         heading: "Access to Work",
         bullets: [
           "GOV.UK describes it as a scheme that can help you get or stay in work if you have a physical or mental health condition or disability, with three kinds of support.",
-          "A grant for practical support at work, such as specialist equipment and software, support workers (the page's examples are a BSL interpreter, a job coach and a travel buddy), travel to work if you cannot use public transport, and changes to your workplace.",
+          "A grant for practical support at work. It can cover specialist equipment and software, support workers, travel to work if you cannot use public transport, and changes to your workplace. The page's examples of support workers are a BSL interpreter, a job coach and a travel buddy.",
           "Support with managing your mental health at work, which you apply for directly through Able Futures or Maximus.",
-          "Money for communication support at job interviews, for example a BSL interpreter or lipspeaker if you are deaf or hard of hearing, or if you have a health condition or learning difficulty and need communication support.",
+          "Money for communication support at job interviews, such as a BSL interpreter or lipspeaker. It is for people who are deaf or hard of hearing, or who have a health condition or learning difficulty and need communication support.",
           "The grant does not have to be paid back and does not affect other benefits, although you or your employer may need to pay some costs up front and claim them back. It does not pay for the reasonable adjustments an employer must make by law.",
           "The main page does not mention apprentices specifically. Its eligibility details are on a separate page, so check it before you apply.",
         ],

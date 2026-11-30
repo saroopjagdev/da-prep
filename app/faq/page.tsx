@@ -45,7 +45,7 @@ const faqs = [
   },
   {
     q: "Are the practice tests the real ones?",
-    a: "No. They are original questions in the same format and timing as the real tests, so you learn the format and the pace. Each test says where a detail is approximated.",
+    a: "No. They are original questions in the same format and timing as the real tests, so you learn the format and the pace. Each test says where it is not an exact copy.",
   },
   {
     q: "How are the mock interviews and CV reviews marked?",

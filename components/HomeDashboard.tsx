@@ -325,7 +325,7 @@ export default function HomeDashboard({ open }: { open: OpenNow[] }) {
       </h2>
       <p className="text-sm text-muted">
         {out
-          ? "Pro unlocks unlimited practice and mock interviews, every firm mock process, and reviews on fair use."
+          ? "Pro unlocks unlimited practice and mock interviews, every firm mock process, and reviews up to a daily limit."
           : "Pro adds unlimited practice and mock interviews and every firm mock process."}
       </p>
       <Link
