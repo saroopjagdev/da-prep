@@ -151,16 +151,38 @@ export function ticketTrials(seed: number, count: number): Ticket[] {
 
 /* ---------------------------------------------------------------- Lock (timing a rotating dial) */
 
-export const LOCK = { locks: 4, segments: 10, maxPresses: 14 } as const;
+/**
+ * Four stages of four locks, each stage harder: the dial turns faster and its numbers are narrower. A miss sends you back to the
+ * first lock of that stage. It is built so that most people cannot finish: what it looks at is how long you stay with a hard
+ * task and how you adjust, not whether you complete it.
+ */
+export const LOCK = { stages: 4, rounds: 4, segments: [10, 12, 16, 20] } as const;
 
-/** A lock's highlighted number and how fast its dial turns (degrees a second); each lock is quicker than the last. */
-export function lockSpec(seed: number, i: number): { target: number; speed: number } {
-  const r = rng(seed + i * 977);
-  return { target: r.int(0, LOCK.segments - 1), speed: 150 + i * 45 };
+/** A lock's highlighted number, how many numbers are on the dial, and how fast it turns (degrees a second). */
+export function lockSpec(seed: number, stage: number, round: number): { target: number; speed: number; segments: number } {
+  const segments = LOCK.segments[Math.min(stage, LOCK.stages - 1)];
+  const r = rng(seed + stage * 7919 + round * 977);
+  return { target: r.int(0, segments - 1), speed: 140 + stage * 95 + round * 25, segments };
 }
 
 /** Which segment of the dial the pointer is on, with 0 at the top turning clockwise. */
-export const segmentAt = (angle: number, segments: number = LOCK.segments) => Math.floor((((angle % 360) + 360) % 360) / (360 / segments));
+export const segmentAt = (angle: number, segments = 10) => Math.floor((((angle % 360) + 360) % 360) / (360 / segments));
+
+/** How far, in degrees, a press landed from the middle of the highlighted segment (0 is dead centre). */
+export function lockError(angle: number, target: number, segments: number): number {
+  const width = 360 / segments;
+  const centre = target * width + width / 2;
+  const d = Math.abs((((angle % 360) + 360) % 360) - centre);
+  return Math.min(d, 360 - d);
+}
+
+/** How much closer presses got over a run: the average error of the first third against the last third (null with fewer than six). */
+export function lockTrend(errors: number[]): { first: number; last: number } | null {
+  if (errors.length < 6) return null;
+  const k = Math.floor(errors.length / 3);
+  const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  return { first: avg(errors.slice(0, k)), last: avg(errors.slice(-k)) };
+}
 
 /* ---------------------------------------------------------------- Easy or Hard (effort for reward, EEfRT) */
 

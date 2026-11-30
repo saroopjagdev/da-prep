@@ -18,13 +18,11 @@ export const revalidate = 86400;
 export default function Opportunities() {
   const rows = opportunityRows(new Date());
   return (
-    <div className="mx-auto max-w-6xl space-y-4">
+    <div className="mx-auto max-w-[96rem] space-y-4">
       <JsonLd data={breadcrumbLd([{ name: "Home", path: "/" }, { name: "Opportunities tracker", path: "/opportunities" }])} />
       <div className="space-y-2">
         <h1 className="page-title">Opportunities tracker</h1>
-        <p className="text-muted">
-          Who is open, opening soon or closed. Set your status on any employer to track it. Dates move, so confirm on the employer&apos;s own page.
-        </p>
+        <p className="max-w-3xl text-muted">Who is open, opening soon or closed. Set your status on any employer to track it.</p>
       </div>
       {/* useSearchParams (for ?mine= and ?q=) needs a Suspense boundary so the page can still be prerendered. */}
       <Suspense>

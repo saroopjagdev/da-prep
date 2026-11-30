@@ -23,7 +23,7 @@ import Stop from "@/components/games/Stop";
 import Tickets from "@/components/games/Tickets";
 import Tower from "@/components/games/Tower";
 import type { GameComponent, GameResult } from "@/components/games/types";
-import { GAME_DISCLAIMER, GAMES, type Game } from "@/lib/games/catalog";
+import { GAMES, type Game } from "@/lib/games/catalog";
 import { postJson } from "@/lib/api";
 import { track } from "@/lib/funnel";
 
@@ -109,7 +109,6 @@ export default function GamePlayer({ game }: { game: Game }) {
             }}
           />
         </div>
-        <p className="text-xs text-muted">{GAME_DISCLAIMER}</p>
       </div>
     );
   }
@@ -177,7 +176,6 @@ export default function GamePlayer({ game }: { game: Game }) {
             )}
           </div>
         </section>
-        <p className="text-xs text-muted">{GAME_DISCLAIMER}</p>
       </div>
     );
   }
@@ -207,7 +205,6 @@ export default function GamePlayer({ game }: { game: Game }) {
           {error}
         </p>
       )}
-      <p className="text-xs text-muted">{GAME_DISCLAIMER}</p>
     </section>
   );
 }

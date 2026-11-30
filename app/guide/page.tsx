@@ -81,7 +81,6 @@ export default function Guide() {
           </li>
         ))}
       </ol>
-      <p className="text-xs text-muted">Last updated: 30 September 2026. Processes vary by employer.</p>
     </div>
   );
 }

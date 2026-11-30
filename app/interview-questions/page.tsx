@@ -1,6 +1,6 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
-import { CONFIDENCE_LABEL, allQuestions, questionsByType, sourceHost, topCompetencies } from "@/lib/question-hub";
+import { allQuestions, questionsByType, topCompetencies } from "@/lib/question-hub";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
 import { pageMeta } from "@/lib/site";
 import { FIRMS } from "@/lib/firms";
@@ -65,12 +65,6 @@ export default function InterviewQuestions() {
                   </Link>
                   {" · "}
                   {q.stage}
-                  {" · "}
-                  {CONFIDENCE_LABEL[q.confidence]}
-                  {" · "}
-                  <a href={q.source} target="_blank" rel="noreferrer" className="underline">
-                    {sourceHost(q.source)}
-                  </a>
                 </p>
               </li>
             ))}

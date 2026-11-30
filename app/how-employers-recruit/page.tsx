@@ -12,7 +12,6 @@ export const metadata = pageMeta({
   path: "/how-employers-recruit",
 });
 
-const dateOf = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 export default function HowEmployersRecruit() {
   const noDegree = s.short.notDegree;
@@ -36,7 +35,7 @@ export default function HowEmployersRecruit() {
         <h1 className="page-title">How degree apprenticeship employers recruit</h1>
         <p className="lead">
           Across the {s.employers} employers we have researched in full, {pct(s.onlineAssessment, s.employers)}% record an online assessment, {pct(s.videoInterview, s.employers)}% a video interview and {pct(s.assessmentCentre, s.employers)}% an assessment
-          centre, and a typical process has {s.stagesMedian} stages. These are counts from our own sourced research, last updated {dateOf(s.latest)}.
+          centre, and a typical process has {s.stagesMedian} stages.
         </p>
       </div>
 
@@ -147,7 +146,6 @@ export default function HowEmployersRecruit() {
           <li>Each count is how many researched employer guides record that stage or feature. A guide that does not record a stage may still have one: the research reads public employer pages and candidate reports, and some processes are not published.</li>
           <li>The {s.employers} researched employers are mostly large banks, professional services, engineering and technology firms, not every employer, so the figures describe those, not apprenticeships in general.</li>
           <li>The closed Civil Service Fast Track is left out because it is a historic process.</li>
-          <li>The numbers are computed from our sourced employer guides every time the page is built, so they change when the research does.</li>
         </ul>
       </section>
 

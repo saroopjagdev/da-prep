@@ -53,7 +53,7 @@ const faqs = [
   },
   {
     q: "How up to date are the dates?",
-    a: "Each opening and closing date comes from the employer's own page or an official government advert, and shows the day it was last checked. A check runs every day, but employers can close early once they have enough applicants, so confirm on their site before you apply.",
+    a: "Dates come from the employer's own page or an official government advert and are checked every day. Employers can close early once they have enough applicants, so apply as soon as you can and confirm on their site.",
   },
 ];
 
@@ -67,7 +67,6 @@ export default function Faq() {
           <p className="mt-2 text-sm text-ink/80">{f.a}</p>
         </details>
       ))}
-      <p className="text-xs text-muted">Last updated: 17 November 2026.</p>
     </div>
   );
 }
