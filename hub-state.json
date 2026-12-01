@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30",
+ "checked": "2026-12-01",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -281,16 +281,6 @@
    "status": "open",
    "apply": "https://www.lloydsbankinggrouptalent.com/our-opportunities/apprenticeships/colleague-user-experience-professional-degree-apprenticeship/"
   },
-  "c2a3c011-638d-4de8-ab84-64717d86aff6": {
-   "id": "c2a3c011-638d-4de8-ab84-64717d86aff6",
-   "employer": "Lloyds Banking Group",
-   "title": "Accounting Professional and Finance Degree Apprenticeship 2027",
-   "level": "6",
-   "location": "Bristol, Leeds, Halifax",
-   "deadline": "2026-12-01",
-   "status": "closing_soon",
-   "apply": "https://lbg.wd3.myworkdayjobs.com/LBG_Careers/job/Bristol/Accounting-and-Finance-Degree-Apprenticeship---Bristol_164870"
-  },
   "6e996820-6ecc-48ab-a758-71ef8f605fe8": {
    "id": "6e996820-6ecc-48ab-a758-71ef8f605fe8",
    "employer": "Lloyds Banking Group",
@@ -298,7 +288,7 @@
    "level": "6",
    "location": "Manchester",
    "deadline": "2026-12-15",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://lbg.wd3.myworkdayjobs.com/LBG_Careers/job/Manchester/Digital---Technology-Solutions-Degree-Apprenticeship---Manchester_164903"
   },
   "e8536708-1d53-4434-8c13-600ee343cf2c": {
@@ -501,6 +491,16 @@
    "status": "open",
    "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipsauditapprenticeshiplondonautumn2027/638ea412-944f-86c7-dff0-85e72feb1095"
   },
+  "5972dfb9-03bc-4a6a-89f2-8fe4a459074e": {
+   "id": "5972dfb9-03bc-4a6a-89f2-8fe4a459074e",
+   "employer": "Airbus",
+   "title": "Supply Chain (Business Degree) Apprenticeship",
+   "level": "6",
+   "location": "Broughton, North Wales, United Kingdom",
+   "deadline": "2027-01-04",
+   "status": "open",
+   "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Broughton/Supply-Chain--Business-Degree--Apprenticeship_JR10427958"
+  },
   "b62fe570-0c05-48cc-9fbb-420634dcb7df": {
    "id": "b62fe570-0c05-48cc-9fbb-420634dcb7df",
    "employer": "BBC",
@@ -530,6 +530,16 @@
    "deadline": "2026-11-08",
    "status": "reference_only",
    "apply": "https://higherin.com/jobs/46014/awe/data-scientist-level-6-apprenticeship-2027"
+  },
+  "c2a3c011-638d-4de8-ab84-64717d86aff6": {
+   "id": "c2a3c011-638d-4de8-ab84-64717d86aff6",
+   "employer": "Lloyds Banking Group",
+   "title": "Accounting Professional and Finance Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Bristol, Leeds, Halifax",
+   "deadline": "2026-12-01",
+   "status": "reference_only",
+   "apply": "https://lbg.wd3.myworkdayjobs.com/LBG_Careers/job/Bristol/Accounting-and-Finance-Degree-Apprenticeship---Bristol_164870"
   },
   "58ad0f0f-f94f-436d-a9dc-214347fdc9c5": {
    "id": "58ad0f0f-f94f-436d-a9dc-214347fdc9c5",
@@ -990,16 +1000,6 @@
    "deadline": "",
    "status": "reference_only",
    "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipbirminghamautumn2027/7c41ffcf-d518-ca44-ffe7-a499f672090e"
-  },
-  "b10cf6ce-b1a3-4e0d-9a3e-dff250a178d4": {
-   "id": "b10cf6ce-b1a3-4e0d-9a3e-dff250a178d4",
-   "employer": "KPMG",
-   "title": "Tax Apprenticeship Leeds Autumn 2027",
-   "level": "7",
-   "location": "Leeds",
-   "deadline": "",
-   "status": "reference_only",
-   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipleedsautumn2027/b52cb116-84a4-da22-3515-3491c4a9e46f"
   }
  }
 }
