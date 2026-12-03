@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-01",
+ "checked": "2026-12-03",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -180,16 +180,6 @@
    "deadline": "2027-02-17",
    "posted": "2026-10-05",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057245"
-  },
-  "2000057246": {
-   "id": "2000057246",
-   "employer": "THALES UK LIMITED",
-   "title": "2027 Integration and Testing Production Repair Engineering Apprentice - Level 6",
-   "level": "6",
-   "location": "Manor Royal RH10",
-   "deadline": "2027-02-17",
-   "posted": "2026-10-05",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057246"
   },
   "2000057249": {
    "id": "2000057249",
@@ -981,26 +971,6 @@
    "posted": "2026-11-04",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000062504"
   },
-  "2000062635": {
-   "id": "2000062635",
-   "employer": "Lloyds Banking Group",
-   "title": "Accounting and Finance Degree Apprenticeship - West Yorkshire (Leeds and Halifax)",
-   "level": "6",
-   "location": "Leeds LS1",
-   "deadline": "2026-12-01",
-   "posted": "2026-11-04",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000062635"
-  },
-  "2000062654": {
-   "id": "2000062654",
-   "employer": "Lloyds Banking Group",
-   "title": "Accounting and Finance Degree Apprenticeship - Bristol",
-   "level": "6",
-   "location": "Bristol BS1",
-   "deadline": "2026-12-01",
-   "posted": "2026-11-04",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000062654"
-  },
   "2000062674": {
    "id": "2000062674",
    "employer": "Lloyds Banking Group",
@@ -1010,26 +980,6 @@
    "deadline": "2026-12-15",
    "posted": "2026-11-04",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000062674"
-  },
-  "2000062682": {
-   "id": "2000062682",
-   "employer": "Lloyds Banking Group",
-   "title": "Consumer Financial Services Professional Apprentice - Birmingham",
-   "level": "6",
-   "location": "Birmingham B1",
-   "deadline": "2026-12-01",
-   "posted": "2026-11-04",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000062682"
-  },
-  "2000062683": {
-   "id": "2000062683",
-   "employer": "Lloyds Banking Group",
-   "title": "Consumer Financial Services Professional Apprentice - London",
-   "level": "6",
-   "location": "London EC2V",
-   "deadline": "2026-12-01",
-   "posted": "2026-11-04",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000062683"
   },
   "2000062685": {
    "id": "2000062685",
@@ -2071,6 +2021,16 @@
    "posted": "2026-11-26",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066061"
   },
+  "2000066204": {
+   "id": "2000066204",
+   "employer": "ASMPT UK HOLDING LIMITED",
+   "title": "Apprentice Global Service Engineering",
+   "level": "6",
+   "location": "Weymouth DT4",
+   "deadline": "2027-01-10",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066204"
+  },
   "2000066240": {
    "id": "2000066240",
    "employer": "HASSOCKMOOR CHILDCARE & OUT OF SCHOOL CLUB",
@@ -2110,6 +2070,106 @@
    "deadline": "2027-02-22",
    "posted": "2026-12-01",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066623"
+  },
+  "2000066673": {
+   "id": "2000066673",
+   "employer": "Cogent Ssc Limited",
+   "title": "Design Engineering Sciences Degree Apprentice - Pfizer",
+   "level": "6",
+   "location": "Cambridge CB21",
+   "deadline": "2027-02-26",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066673"
+  },
+  "2000066675": {
+   "id": "2000066675",
+   "employer": "STANTEC UK LIMITED",
+   "title": "Degree Apprentice M&E (Building Services) - Reading",
+   "level": "6",
+   "location": "Waterman Place RG1",
+   "deadline": "2026-12-18",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066675"
+  },
+  "2000066679": {
+   "id": "2000066679",
+   "employer": "Cogent Ssc Limited",
+   "title": "Laboratory Scientist degree apprentice (MCT) - Pfizer",
+   "level": "6",
+   "location": "Sandwich CT13",
+   "deadline": "2027-02-26",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066679"
+  },
+  "2000066699": {
+   "id": "2000066699",
+   "employer": "Cogent Ssc Limited",
+   "title": "Marketing Manager Degree Apprentice (Vaccines) - Pfizer",
+   "level": "6",
+   "location": "Dorking Road KT20",
+   "deadline": "2027-03-12",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066699"
+  },
+  "2000066730": {
+   "id": "2000066730",
+   "employer": "Cogent Ssc Limited",
+   "title": "Project Manager degree apprentice - Pfizer",
+   "level": "6",
+   "location": "Sandwich CT13",
+   "deadline": "2027-04-07",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066730"
+  },
+  "2000066813": {
+   "id": "2000066813",
+   "employer": "Caterpillar (U.K.) Ltd",
+   "title": "Level 6, Product Design and Development Engineer Apprentice",
+   "level": "6",
+   "location": "Peterborough PE1",
+   "deadline": "2027-01-28",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066813"
+  },
+  "2000066815": {
+   "id": "2000066815",
+   "employer": "Cogent Ssc Limited",
+   "title": "Marketing Manager Degree Apprentice (PSCBU) - Pfizer",
+   "level": "6",
+   "location": "Dorking Road KT20",
+   "deadline": "2027-03-12",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066815"
+  },
+  "2000066820": {
+   "id": "2000066820",
+   "employer": "Caterpillar (U.K.) Ltd",
+   "title": "Level 6, Electro-Mechanical Engineering Apprentice",
+   "level": "6",
+   "location": "Peterborough PE1",
+   "deadline": "2027-01-28",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066820"
+  },
+  "2000066827": {
+   "id": "2000066827",
+   "employer": "Caterpillar (U.K.) Ltd",
+   "title": "Level 6, Cost Engineering Apprentice",
+   "level": "6",
+   "location": "Peterborough PE1",
+   "deadline": "2027-01-28",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066827"
+  },
+  "2000066846": {
+   "id": "2000066846",
+   "employer": "Caterpillar (U.K.) Ltd",
+   "title": "Level 6, Digital Test Systems Apprentice",
+   "level": "6",
+   "location": "Peterborough PE1",
+   "deadline": "2027-01-28",
+   "posted": "2026-12-02",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066846"
   }
  }
 }
