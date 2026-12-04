@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -108,7 +108,7 @@
    "level": "7",
    "location": "London, Milton Keynes",
    "deadline": "2026-12-18",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://ukime-earlycareers.dentons.com/p/10"
   },
   "e310cba4-c505-43b8-9c4c-dc93cecb2898": {
@@ -140,16 +140,6 @@
    "deadline": "",
    "status": "open",
    "apply": "https://accenture.pinpointhq.com/postings/0f0d4251-2c54-4614-8be7-f0042813b9d3"
-  },
-  "97d76ed2-b069-4947-8c8c-3f47a0bce2de": {
-   "id": "97d76ed2-b069-4947-8c8c-3f47a0bce2de",
-   "employer": "Bates Wells",
-   "title": "Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "2026-12-04",
-   "status": "closing_soon",
-   "apply": "https://bateswells.grad.allhires.com/app/"
   },
   "4c62ec59-02ec-4b41-8160-de4dea35ab0e": {
    "id": "4c62ec59-02ec-4b41-8160-de4dea35ab0e",
@@ -500,6 +490,26 @@
    "deadline": "2027-01-04",
    "status": "open",
    "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Broughton/Supply-Chain--Business-Degree--Apprenticeship_JR10427958"
+  },
+  "7d5b189a-5863-428d-9914-ede0bf0e4a0f": {
+   "id": "7d5b189a-5863-428d-9914-ede0bf0e4a0f",
+   "employer": "Airbus",
+   "title": "Customer Service Engineering Degree Apprenticeship",
+   "level": "6",
+   "location": "Filton, Bristol, United Kingdom",
+   "deadline": "2027-01-04",
+   "status": "open",
+   "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Bristol-Area/Customer-Service-Engineering-Degree-Apprenticeship_JR10429178"
+  },
+  "97d76ed2-b069-4947-8c8c-3f47a0bce2de": {
+   "id": "97d76ed2-b069-4947-8c8c-3f47a0bce2de",
+   "employer": "Bates Wells",
+   "title": "Solicitor Apprenticeship 2027",
+   "level": "7",
+   "location": "London",
+   "deadline": "2026-12-04",
+   "status": "reference_only",
+   "apply": "https://bateswells.grad.allhires.com/app/"
   },
   "b62fe570-0c05-48cc-9fbb-420634dcb7df": {
    "id": "b62fe570-0c05-48cc-9fbb-420634dcb7df",
@@ -990,16 +1000,6 @@
    "deadline": "",
    "status": "reference_only",
    "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipmanchesterautumn2027/3eda499c-0701-0b4c-828d-0d50e9511461"
-  },
-  "22461afb-83b3-45bb-b074-7482cf87f225": {
-   "id": "22461afb-83b3-45bb-b074-7482cf87f225",
-   "employer": "KPMG",
-   "title": "Tax Apprenticeship Birmingham Autumn 2027",
-   "level": "7",
-   "location": "Birmingham",
-   "deadline": "",
-   "status": "reference_only",
-   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipbirminghamautumn2027/7c41ffcf-d518-ca44-ffe7-a499f672090e"
   }
  }
 }

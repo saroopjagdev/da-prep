@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03",
+ "checked": "2026-12-04",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -160,16 +160,6 @@
    "deadline": "2026-12-31",
    "posted": "2026-10-05",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057204"
-  },
-  "2000057225": {
-   "id": "2000057225",
-   "employer": "HANSON QUARRY PRODUCTS EUROPE  LIMITED",
-   "title": "Higher Apprentice Quantity Surveyor Degree Apprenticeship",
-   "level": "6",
-   "location": "Coalville LE67 +1 more",
-   "deadline": "2027-02-15",
-   "posted": "2026-10-05",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057225"
   },
   "2000057245": {
    "id": "2000057245",
@@ -451,16 +441,6 @@
    "posted": "2026-10-12",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058598"
   },
-  "2000058692": {
-   "id": "2000058692",
-   "employer": "CAVENDISH NUCLEAR LIMITED",
-   "title": "Chemical and Process Engineer Degree Apprenticeship",
-   "level": "6",
-   "location": "Warrington WA3",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058692"
-  },
   "2000058699": {
    "id": "2000058699",
    "employer": "CAVENDISH NUCLEAR LIMITED",
@@ -521,16 +501,6 @@
    "posted": "2026-10-15",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058708"
   },
-  "2000058714": {
-   "id": "2000058714",
-   "employer": "CAVENDISH NUCLEAR LIMITED",
-   "title": "Mechanical Engineering Degree Apprenticeship",
-   "level": "6",
-   "location": "Hessle HU13",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058714"
-  },
   "2000058715": {
    "id": "2000058715",
    "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
@@ -571,16 +541,6 @@
    "posted": "2026-10-15",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058718"
   },
-  "2000058719": {
-   "id": "2000058719",
-   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
-   "title": "Nuclear Scientist and Engineer Degree Apprentice",
-   "level": "6",
-   "location": "Plymouth PL1",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058719"
-  },
   "2000058720": {
    "id": "2000058720",
    "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
@@ -610,16 +570,6 @@
    "deadline": "2026-12-07",
    "posted": "2026-10-15",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058722"
-  },
-  "2000058724": {
-   "id": "2000058724",
-   "employer": "BABCOCK MISSION CRITICAL SERVICES UK LIMITED",
-   "title": "Digital and Technology Solutions Degree Apprentice",
-   "level": "6",
-   "location": "Plymouth PL2 +1 more",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058724"
   },
   "2000058725": {
    "id": "2000058725",
@@ -1421,16 +1371,6 @@
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064314"
   },
-  "2000064315": {
-   "id": "2000064315",
-   "employer": "Network Rail",
-   "title": "Level 6 Project Management Apprenticeship",
-   "level": "6",
-   "location": "York YO1",
-   "deadline": "2026-12-21",
-   "posted": "2026-11-16",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064315"
-  },
   "2000064316": {
    "id": "2000064316",
    "employer": "WSP UK LIMITED",
@@ -1911,16 +1851,6 @@
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065076"
   },
-  "2000065082": {
-   "id": "2000065082",
-   "employer": "WSP UK LIMITED",
-   "title": "Project Management Degree Apprenticeship - Basingstoke (Bridges)",
-   "level": "6",
-   "location": "Basing View RG21",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065082"
-  },
   "2000065092": {
    "id": "2000065092",
    "employer": "WSP UK LIMITED",
@@ -2161,6 +2091,16 @@
    "posted": "2026-12-02",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066827"
   },
+  "2000066838": {
+   "id": "2000066838",
+   "employer": "Caterpillar (U.K.) Ltd",
+   "title": "Level 6 , Supply Chain Apprentice",
+   "level": "6",
+   "location": "Peterborough PE1",
+   "deadline": "2027-01-28",
+   "posted": "2026-12-03",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066838"
+  },
   "2000066846": {
    "id": "2000066846",
    "employer": "Caterpillar (U.K.) Ltd",
@@ -2170,6 +2110,46 @@
    "deadline": "2027-01-28",
    "posted": "2026-12-02",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066846"
+  },
+  "2000066890": {
+   "id": "2000066890",
+   "employer": "CAPULA LIMITED",
+   "title": "Level 6 Digital and Technology Engineer Apprentice",
+   "level": "6",
+   "location": "Stone ST15",
+   "deadline": "2027-03-28",
+   "posted": "2026-12-03",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066890"
+  },
+  "2000066891": {
+   "id": "2000066891",
+   "employer": "RICHARD JACKSON LTD ",
+   "title": "Apprentice Building Surveyor",
+   "level": "6",
+   "location": "Cambridge CB24",
+   "deadline": "2027-04-30",
+   "posted": "2026-12-03",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066891"
+  },
+  "2000066892": {
+   "id": "2000066892",
+   "employer": "CAPULA LIMITED",
+   "title": "Level 6 Electronic Systems Design and Development Engineer Apprentice",
+   "level": "6",
+   "location": "Stone ST15",
+   "deadline": "2027-03-28",
+   "posted": "2026-12-03",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066892"
+  },
+  "2000066939": {
+   "id": "2000066939",
+   "employer": "Caterpillar (U.K.) Ltd",
+   "title": "Level 6 , Application Engineering Apprentice",
+   "level": "6",
+   "location": "Peterborough PE1",
+   "deadline": "2027-01-28",
+   "posted": "2026-12-03",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066939"
   }
  }
 }
