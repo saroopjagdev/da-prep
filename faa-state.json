@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04",
+ "checked": "2026-12-05",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -1261,6 +1261,16 @@
    "posted": "2026-11-16",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064161"
   },
+  "2000064177": {
+   "id": "2000064177",
+   "employer": "SIEMENS MOBILITY LIMITED",
+   "title": "Mobile Communications - Degree Apprentice (Level 6)",
+   "level": "6",
+   "location": "Poole BH17",
+   "deadline": "2026-12-31",
+   "posted": "2026-12-04",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064177"
+  },
   "2000064221": {
    "id": "2000064221",
    "employer": "HORSELL CHILDCARE LIMITED",
@@ -2150,6 +2160,36 @@
    "deadline": "2027-01-28",
    "posted": "2026-12-03",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066939"
+  },
+  "2000067189": {
+   "id": "2000067189",
+   "employer": "SIEMENS MOBILITY LIMITED",
+   "title": "Degree Apprentice - CIS Systems Engineer (Level 6)",
+   "level": "6",
+   "location": "Leicester LE65",
+   "deadline": "2026-12-31",
+   "posted": "2026-12-04",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067189"
+  },
+  "2000067202": {
+   "id": "2000067202",
+   "employer": "SIEMENS MOBILITY LIMITED",
+   "title": "Degree Apprentice - Networks & Telecomms Apprentice (Level 6)",
+   "level": "6",
+   "location": "Chippenham Wiltshire SN15",
+   "deadline": "2026-12-31",
+   "posted": "2026-12-04",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067202"
+  },
+  "2000067238": {
+   "id": "2000067238",
+   "employer": "Caterpillar (U.K.) Ltd",
+   "title": "Level 6, Marketing Apprentice",
+   "level": "6",
+   "location": "Peterborough PE1",
+   "deadline": "2027-01-28",
+   "posted": "2026-12-04",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067238"
   }
  }
 }
