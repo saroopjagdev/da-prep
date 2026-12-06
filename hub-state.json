@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-05",
+ "checked": "2026-12-06",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -218,7 +218,7 @@
    "level": "6",
    "location": "Aldermaston, Burghfield",
    "deadline": "2026-12-20",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://higherin.com/jobs/46012/awe/building-services-asset-engineering-level-6-apprenticeship-2027"
   },
   "8ed7ecf5-15c0-40a7-933e-96e0c22132f3": {
@@ -228,7 +228,7 @@
    "level": "6",
    "location": "Aldermaston, Burghfield",
    "deadline": "2026-12-20",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://higherin.com/jobs/46019/awe/manufacturing-engineer-level-6-apprenticeship-2027"
   },
   "84013fd8-ea3c-47ca-a09c-ae9c502547d9": {
