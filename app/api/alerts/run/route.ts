@@ -1,6 +1,7 @@
 import { rateLimit } from "@/lib/rateLimit";
 import { clientIp } from "@/lib/server/guard";
 import { runAlerts } from "@/lib/server/alerts";
+import { runDigest } from "@/lib/server/digest";
 import { runFeedbackAsks } from "@/lib/server/feedback-email";
 import { runNudges } from "@/lib/server/nudges";
 import { runPaymentHealth } from "@/lib/server/payment-health";
@@ -36,5 +37,8 @@ export async function GET(req: Request) {
   // Reads the Stripe price and the last day's refused checkouts; emails the owners only if payments look broken.
   const payments = await runPaymentHealth();
   console.log("payment health", JSON.stringify({ ok: payments.ok, problems: payments.problems.length, emailed: payments.emailed }));
-  return Response.json({ ...result, nudges, feedbackAsks, passes, payments: { ok: payments.ok, problems: payments.problems.length, emailed: payments.emailed } });
+  // Mondays: the week's numbers to the owners; it does nothing unless OUTREACH_EMAILS_ENABLED is "true".
+  const digest = await runDigest();
+  console.log("weekly digest", JSON.stringify(digest));
+  return Response.json({ ...result, digest, nudges, feedbackAsks, passes, payments: { ok: payments.ok, problems: payments.problems.length, emailed: payments.emailed } });
 }

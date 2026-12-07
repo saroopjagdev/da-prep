@@ -2,6 +2,7 @@ import Stripe from "stripe";
 import { passEnds } from "@/lib/plans";
 import { admin } from "@/lib/server/auth";
 import { countServer } from "@/lib/server/funnel";
+import { sendAsk } from "@/lib/server/outreach";
 import { reverseReward, rewardReferrer } from "@/lib/server/referral-rewards";
 
 // Subscription states that should keep Pro access. past_due keeps it while Stripe retries the card.
@@ -39,6 +40,7 @@ export async function POST(req: Request) {
       if (!error) {
         await countServer("pro_started");
         await rewardReferrer(db, stripe, uid);
+        await sendAsk(uid, "pro-ask");
       }
     } else if (uid && s.mode === "payment" && s.metadata?.plan === "pass" && s.payment_status === "paid") {
       // A Season Pass: Pro for a fixed length from the day it was bought. The daily job (lib/server/passes.ts) ends it after that.
@@ -59,6 +61,13 @@ export async function POST(req: Request) {
     else if (customer) ({ error } = await db.from("profiles").update({ plan }).eq("stripe_customer_id", customer));
     const ended = event.type === "customer.subscription.deleted" || ["canceled", "unpaid", "incomplete_expired"].includes(sub.status);
     if (!error && plan === "free" && ended) await countServer("pro_ended");
+    // Asks why, once, when someone chooses to cancel. Only on "updated" (the portal ends at the period's end), so
+    // deleting an account, which cancels at once, and a failed card never trigger it.
+    if (!error && event.type === "customer.subscription.updated" && sub.cancellation_details?.reason === "cancellation_requested") {
+      let who: string | undefined = uid;
+      if (!who && customer) who = (await db.from("profiles").select("id").eq("stripe_customer_id", customer).maybeSingle()).data?.id;
+      if (who) await sendAsk(who, "cancel-ask");
+    }
   } else if (event.type === "charge.refunded") {
     // A fully refunded Season Pass ends the pass. Only passes carry plan metadata on the charge; subscription refunds are left alone.
     const c = event.data.object as Stripe.Charge;

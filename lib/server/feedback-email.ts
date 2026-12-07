@@ -1,7 +1,9 @@
 import { FEEDBACK_ASK_KIND, buildFeedbackEmail } from "@/lib/feedback-email";
+import { buildAskEmail } from "@/lib/outreach";
 import { ADMIN_EMAILS } from "@/lib/server/admin-access";
 import { sendWithResend, type SendFn } from "@/lib/server/alerts";
 import { admin } from "@/lib/server/auth";
+import { outreachOn } from "@/lib/server/outreach";
 
 /** Safety cap on one run, so a bug cannot send to everyone at once. */
 export const MAX_FEEDBACK_ASKS_PER_RUN = 20;
@@ -36,7 +38,9 @@ export async function runFeedbackAsks(send: SendFn = sendWithResend): Promise<Fe
       failed++;
       continue;
     }
-    if (await send(p.email, buildFeedbackEmail(pref.token))) {
+    // With outreach on, the question is answered by replying, which needs no sign-in.
+    const reply = outreachOn() && !!process.env.NEXT_PUBLIC_CONTACT_EMAIL;
+    if (await send(p.email, reply ? buildAskEmail("feedback-ask", pref.token) : buildFeedbackEmail(pref.token))) {
       sent++;
       const { error: logError } = await a.from("nudge_sent").upsert({ user_id: p.user_id, kind: FEEDBACK_ASK_KIND }, { onConflict: "user_id,kind", ignoreDuplicates: true });
       if (logError) console.error("feedback ask log failed", logError.message);
