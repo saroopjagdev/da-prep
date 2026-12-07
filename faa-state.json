@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-07",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -440,46 +440,6 @@
    "deadline": "2026-12-18",
    "posted": "2026-10-12",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058598"
-  },
-  "2000058699": {
-   "id": "2000058699",
-   "employer": "CAVENDISH NUCLEAR LIMITED",
-   "title": "Electrical, Control and Instrumentation Degree Apprenticeship",
-   "level": "6",
-   "location": "Bristol BS16",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-13",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058699"
-  },
-  "2000058701": {
-   "id": "2000058701",
-   "employer": "Babcock International",
-   "title": "Electrical, Control and Instrumentation Degree Apprenticeship",
-   "level": "6",
-   "location": "Warrington WA3",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058701"
-  },
-  "2000058703": {
-   "id": "2000058703",
-   "employer": "CAVENDISH NUCLEAR LIMITED",
-   "title": "Electrical, Control and Instrumentation Degree Apprenticeship",
-   "level": "6",
-   "location": "Leicester LE3",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058703"
-  },
-  "2000058704": {
-   "id": "2000058704",
-   "employer": "Babcock International",
-   "title": "Electrical, Control and Instrumentation Engineering Degree Apprenticeship",
-   "level": "6",
-   "location": "Plymouth PL2",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058704"
   },
   "2000058706": {
    "id": "2000058706",
@@ -1557,7 +1517,7 @@
    "title": "Apprentice Quantity Surveyor",
    "level": "6",
    "location": "Birmingham B3",
-   "deadline": "2027-01-15",
+   "deadline": "2026-12-11",
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064541"
   },
@@ -1587,7 +1547,7 @@
    "title": "Apprentice Quantity Surveyor",
    "level": "6",
    "location": "London EC3M",
-   "deadline": "2027-01-15",
+   "deadline": "2026-12-11",
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064593"
   },
@@ -1597,7 +1557,7 @@
    "title": "Apprentice Quantity Surveyor",
    "level": "6",
    "location": "Manchester M1",
-   "deadline": "2027-01-15",
+   "deadline": "2026-12-11",
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064595"
   },
@@ -1647,7 +1607,7 @@
    "title": "Apprentice Project Manager",
    "level": "6",
    "location": "Birmingham B3",
-   "deadline": "2027-01-15",
+   "deadline": "2026-12-11",
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064633"
   },
@@ -1657,7 +1617,7 @@
    "title": "Apprentice Project Manager",
    "level": "6",
    "location": "London EC3M",
-   "deadline": "2027-01-15",
+   "deadline": "2026-12-11",
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064643"
   },
@@ -1667,7 +1627,7 @@
    "title": "Apprentice Project Manager",
    "level": "6",
    "location": "Manchester M1",
-   "deadline": "2027-01-15",
+   "deadline": "2026-12-11",
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064645"
   },
@@ -1831,36 +1791,6 @@
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065061"
   },
-  "2000065068": {
-   "id": "2000065068",
-   "employer": "WSP UK LIMITED",
-   "title": "Chartered Surveying Degree Apprenticeship - Manchester (Civil Infrastructure & Utilities)",
-   "level": "6",
-   "location": "8 First Street M15",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065068"
-  },
-  "2000065075": {
-   "id": "2000065075",
-   "employer": "WSP UK LIMITED",
-   "title": "Chartered Surveying Degree Apprenticeship - London (Civil Infrastructure & Utilities)",
-   "level": "6",
-   "location": "London WC2A",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065075"
-  },
-  "2000065076": {
-   "id": "2000065076",
-   "employer": "WSP UK LIMITED",
-   "title": "Project Management Degree Apprenticeship - Newcastle (Energy)",
-   "level": "6",
-   "location": "Newcastle Upon Tyne NE4",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065076"
-  },
   "2000065092": {
    "id": "2000065092",
    "employer": "WSP UK LIMITED",
@@ -1960,16 +1890,6 @@
    "deadline": "2026-12-08",
    "posted": "2026-11-26",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066061"
-  },
-  "2000066204": {
-   "id": "2000066204",
-   "employer": "ASMPT UK HOLDING LIMITED",
-   "title": "Apprentice Global Service Engineering",
-   "level": "6",
-   "location": "Weymouth DT4",
-   "deadline": "2027-01-10",
-   "posted": "2026-12-02",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066204"
   },
   "2000066240": {
    "id": "2000066240",
@@ -2101,6 +2021,16 @@
    "posted": "2026-12-02",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066827"
   },
+  "2000066832": {
+   "id": "2000066832",
+   "employer": "ASMPT SMT UK LIMITED",
+   "title": "Apprentice Analytics Engineer",
+   "level": "6",
+   "location": "Weymouth DT4",
+   "deadline": "2027-02-28",
+   "posted": "2026-12-07",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066832"
+  },
   "2000066838": {
    "id": "2000066838",
    "employer": "Caterpillar (U.K.) Ltd",
@@ -2161,6 +2091,16 @@
    "posted": "2026-12-03",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066939"
   },
+  "2000067187": {
+   "id": "2000067187",
+   "employer": "Caterpillar (U.K.) Ltd",
+   "title": "Level 6, Sales and Marketing Apprentice",
+   "level": "6",
+   "location": "Peterborough PE1",
+   "deadline": "2027-01-28",
+   "posted": "2026-12-07",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067187"
+  },
   "2000067189": {
    "id": "2000067189",
    "employer": "SIEMENS MOBILITY LIMITED",
@@ -2190,6 +2130,66 @@
    "deadline": "2027-01-28",
    "posted": "2026-12-04",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067238"
+  },
+  "2000067317": {
+   "id": "2000067317",
+   "employer": "ALLIANZ GLOBAL CORPORATE & SPECIALTY AG",
+   "title": "Underwriting Apprentice",
+   "level": "6",
+   "location": "London EC2N",
+   "deadline": "2026-12-14",
+   "posted": "2026-12-07",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067317"
+  },
+  "2000067326": {
+   "id": "2000067326",
+   "employer": "ASMPT UK HOLDING LIMITED",
+   "title": "Apprentice Global Service Engineering",
+   "level": "6",
+   "location": "Weymouth DT4",
+   "deadline": "2027-01-10",
+   "posted": "2026-12-07",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067326"
+  },
+  "2000067430": {
+   "id": "2000067430",
+   "employer": "VWV  LLP",
+   "title": "Solicitor Apprentice",
+   "level": "7",
+   "location": "Bristol BS1",
+   "deadline": "2027-01-21",
+   "posted": "2026-12-07",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067430"
+  },
+  "2000067434": {
+   "id": "2000067434",
+   "employer": "LAING O'ROURKE SERVICES LIMITED",
+   "title": "2027 Geotechnical Engineer Apprentice (Level 6)",
+   "level": "6",
+   "location": "Dartford DA2",
+   "deadline": "2027-01-03",
+   "posted": "2026-12-07",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067434"
+  },
+  "2000067449": {
+   "id": "2000067449",
+   "employer": "LAING O'ROURKE SERVICES LIMITED",
+   "title": "2027 Geospatial Engineering Apprentice (Level 6)",
+   "level": "6",
+   "location": "national",
+   "deadline": "2027-01-03",
+   "posted": "2026-12-07",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067449"
+  },
+  "2000067459": {
+   "id": "2000067459",
+   "employer": "LAING O'ROURKE SERVICES LIMITED",
+   "title": "2027 Quantity Surveying Apprenticeship",
+   "level": "6",
+   "location": "national",
+   "deadline": "2027-01-03",
+   "posted": "2026-12-07",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067459"
   }
  }
 }

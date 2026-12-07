@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06",
+ "checked": "2026-12-07",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -321,26 +321,6 @@
    "status": "open",
    "apply": "https://fsr.cvmailuk.com/mishcon/main.cfm?page=jobSpecific&jobId=79064&rcd=473429&queryString=srxksl%3D1"
   },
-  "01b361fa-ea8b-4c6b-a1c2-734971cad528": {
-   "id": "01b361fa-ea8b-4c6b-a1c2-734971cad528",
-   "employer": "Babcock",
-   "title": "Engineering Degree Apprenticeships 2027 (Bristol)",
-   "level": "6",
-   "location": "Bristol",
-   "deadline": "2026-12-07",
-   "status": "closing_soon",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058725"
-  },
-  "b0247169-a1a6-4e90-8f63-fc5d3aa1214b": {
-   "id": "b0247169-a1a6-4e90-8f63-fc5d3aa1214b",
-   "employer": "Babcock",
-   "title": "Digital and Technology Solutions Degree Apprenticeship 2027",
-   "level": "6",
-   "location": "Bristol, Plymouth",
-   "deadline": "2026-12-07",
-   "status": "closing_soon",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058724"
-  },
   "72c7cd66-6d74-41ea-99c3-1ca70b1cc25f": {
    "id": "72c7cd66-6d74-41ea-99c3-1ca70b1cc25f",
    "employer": "Thales",
@@ -501,6 +481,26 @@
    "status": "open",
    "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Bristol-Area/Customer-Service-Engineering-Degree-Apprenticeship_JR10429178"
   },
+  "d3a53418-380a-441e-8bed-5d42adbf3f41": {
+   "id": "d3a53418-380a-441e-8bed-5d42adbf3f41",
+   "employer": "Goldman Sachs",
+   "title": "2027 | EMEA | London | FICC & Equities, Sales & Trading | Apprentice Programme",
+   "level": "6",
+   "location": "London, Greater London, England, United Kingdom",
+   "deadline": "",
+   "status": "open",
+   "apply": "https://higher.gs.com/roles/174813"
+  },
+  "ea07090d-b17a-4f87-b6ef-2f24d681cf41": {
+   "id": "ea07090d-b17a-4f87-b6ef-2f24d681cf41",
+   "employer": "Goldman Sachs",
+   "title": "2027 | EMEA | Birmingham | Engineering | Apprentice Programme",
+   "level": "6",
+   "location": "Birmingham, West Midlands, England, United Kingdom",
+   "deadline": "",
+   "status": "open",
+   "apply": "https://higher.gs.com/roles/174815"
+  },
   "97d76ed2-b069-4947-8c8c-3f47a0bce2de": {
    "id": "97d76ed2-b069-4947-8c8c-3f47a0bce2de",
    "employer": "Bates Wells",
@@ -570,6 +570,26 @@
    "deadline": "2026-11-09",
    "status": "reference_only",
    "apply": "https://careers.burges-salmon.com/jobs/vacancy/legal-apprenticeship-2027-1557-bristol/1575/description/action/apply?_channelid=15"
+  },
+  "01b361fa-ea8b-4c6b-a1c2-734971cad528": {
+   "id": "01b361fa-ea8b-4c6b-a1c2-734971cad528",
+   "employer": "Babcock",
+   "title": "Engineering Degree Apprenticeships 2027 (Bristol)",
+   "level": "6",
+   "location": "Bristol",
+   "deadline": "2026-12-07",
+   "status": "reference_only",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058725"
+  },
+  "b0247169-a1a6-4e90-8f63-fc5d3aa1214b": {
+   "id": "b0247169-a1a6-4e90-8f63-fc5d3aa1214b",
+   "employer": "Babcock",
+   "title": "Digital and Technology Solutions Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Bristol, Plymouth",
+   "deadline": "2026-12-07",
+   "status": "reference_only",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058724"
   },
   "0cb83c9c-affd-431c-a41a-977770305f1c": {
    "id": "0cb83c9c-affd-431c-a41a-977770305f1c",
@@ -980,26 +1000,6 @@
    "deadline": "",
    "status": "reference_only",
    "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipreadingautumn2027/c64431b0-934c-5407-5f5b-7afe72394d87"
-  },
-  "98d174b4-539e-4372-8132-3764a54bc482": {
-   "id": "98d174b4-539e-4372-8132-3764a54bc482",
-   "employer": "KPMG",
-   "title": "Tax Apprenticeship London Autumn 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "",
-   "status": "reference_only",
-   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshiplondonautumn2027/838895db-fc79-5f5b-8ac9-39173e5869a8"
-  },
-  "44b476e0-dd2f-4ac8-ba18-d5f0b73ea82b": {
-   "id": "44b476e0-dd2f-4ac8-ba18-d5f0b73ea82b",
-   "employer": "KPMG",
-   "title": "Tax Apprenticeship Manchester Autumn 2027",
-   "level": "7",
-   "location": "Manchester",
-   "deadline": "",
-   "status": "reference_only",
-   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipmanchesterautumn2027/3eda499c-0701-0b4c-828d-0d50e9511461"
   }
  }
 }
