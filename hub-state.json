@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-08",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -481,25 +481,25 @@
    "status": "open",
    "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Bristol-Area/Customer-Service-Engineering-Degree-Apprenticeship_JR10429178"
   },
-  "d3a53418-380a-441e-8bed-5d42adbf3f41": {
-   "id": "d3a53418-380a-441e-8bed-5d42adbf3f41",
-   "employer": "Goldman Sachs",
-   "title": "2027 | EMEA | London | FICC & Equities, Sales & Trading | Apprentice Programme",
-   "level": "6",
-   "location": "London, Greater London, England, United Kingdom",
-   "deadline": "",
+  "11208ba4-70bd-49ab-8c7b-667ca1f0cfa2": {
+   "id": "11208ba4-70bd-49ab-8c7b-667ca1f0cfa2",
+   "employer": "TLT",
+   "title": "Legal Solicitor Apprenticeship 2027",
+   "level": "7",
+   "location": "Bristol / London / Manchester / Birmingham, United Kingdom",
+   "deadline": "2027-02-21",
    "status": "open",
-   "apply": "https://higher.gs.com/roles/174813"
+   "apply": "https://www.tlt.com/careers/"
   },
-  "ea07090d-b17a-4f87-b6ef-2f24d681cf41": {
-   "id": "ea07090d-b17a-4f87-b6ef-2f24d681cf41",
-   "employer": "Goldman Sachs",
-   "title": "2027 | EMEA | Birmingham | Engineering | Apprentice Programme",
-   "level": "6",
-   "location": "Birmingham, West Midlands, England, United Kingdom",
+  "e5cd589e-aff8-4c9c-a7a8-476a76c009fc": {
+   "id": "e5cd589e-aff8-4c9c-a7a8-476a76c009fc",
+   "employer": "Weightmans",
+   "title": "Solicitor Degree Apprenticeship",
+   "level": "7",
+   "location": "",
    "deadline": "",
    "status": "open",
-   "apply": "https://higher.gs.com/roles/174815"
+   "apply": "https://www.weightmans.com/careers/early-careers/apprenticeships/"
   },
   "97d76ed2-b069-4947-8c8c-3f47a0bce2de": {
    "id": "97d76ed2-b069-4947-8c8c-3f47a0bce2de",
@@ -811,6 +811,36 @@
    "status": "reference_only",
    "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Bristol-Area/Aerospace-Engineering-Degree-Apprenticeship_JR10430134"
   },
+  "d3a53418-380a-441e-8bed-5d42adbf3f41": {
+   "id": "d3a53418-380a-441e-8bed-5d42adbf3f41",
+   "employer": "Goldman Sachs",
+   "title": "2027 | EMEA | London | FICC & Equities, Sales & Trading | Apprentice Programme",
+   "level": "6",
+   "location": "London, Greater London, England, United Kingdom",
+   "deadline": "",
+   "status": "reference_only",
+   "apply": "https://higher.gs.com/roles/174813"
+  },
+  "ea07090d-b17a-4f87-b6ef-2f24d681cf41": {
+   "id": "ea07090d-b17a-4f87-b6ef-2f24d681cf41",
+   "employer": "Goldman Sachs",
+   "title": "2027 | EMEA | Birmingham | Engineering | Apprentice Programme",
+   "level": "6",
+   "location": "Birmingham, West Midlands, England, United Kingdom",
+   "deadline": "",
+   "status": "reference_only",
+   "apply": "https://higher.gs.com/roles/174815"
+  },
+  "fbbdf01e-73bc-406e-9cf8-7d96d005948f": {
+   "id": "fbbdf01e-73bc-406e-9cf8-7d96d005948f",
+   "employer": "Goldman Sachs",
+   "title": "2027 | EMEA | London | Engineering | Apprentice Programme",
+   "level": "6",
+   "location": "London, Greater London, England, United Kingdom",
+   "deadline": "",
+   "status": "reference_only",
+   "apply": "https://higher.gs.com/roles/174814"
+  },
   "923f172c-d2fc-4356-94b8-3286dee38755": {
    "id": "923f172c-d2fc-4356-94b8-3286dee38755",
    "employer": "Deloitte",
@@ -970,36 +1000,6 @@
    "deadline": "2026-09-25",
    "status": "reference_only",
    "apply": "https://search.jobs.barclays/job/knutsford/2027-technology-developer-degree-apprenticeship-programme-knutsford/13015/JR-0000129443"
-  },
-  "75fba0ab-999c-44af-836d-16f8e026ae6d": {
-   "id": "75fba0ab-999c-44af-836d-16f8e026ae6d",
-   "employer": "Barclays",
-   "title": "Technology Analyst Degree Apprenticeship Programme 2027 – Knutsford",
-   "level": "6",
-   "location": "Knutsford",
-   "deadline": "2026-09-25",
-   "status": "reference_only",
-   "apply": "https://search.jobs.barclays/job/knutsford/2027-technology-analyst-degree-apprenticeship-programme-knutsford/13015/JR-0000129131"
-  },
-  "c3939241-e142-444e-be91-828f56c2b9ec": {
-   "id": "c3939241-e142-444e-be91-828f56c2b9ec",
-   "employer": "KPMG",
-   "title": "Tax Apprenticeship Edinburgh Autumn 2027",
-   "level": "7",
-   "location": "Edinburgh",
-   "deadline": "",
-   "status": "reference_only",
-   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipedinburghautumn2027/befb001d-a1bb-10fd-bbad-a1e6c0109551"
-  },
-  "7908ee17-75d3-4d6b-92d7-70b9aae5c65f": {
-   "id": "7908ee17-75d3-4d6b-92d7-70b9aae5c65f",
-   "employer": "KPMG",
-   "title": "Tax Apprenticeship Reading Autumn 2027",
-   "level": "7",
-   "location": "Reading",
-   "deadline": "",
-   "status": "reference_only",
-   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipreadingautumn2027/c64431b0-934c-5407-5f5b-7afe72394d87"
   }
  }
 }

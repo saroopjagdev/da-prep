@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07",
+ "checked": "2026-12-08",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -441,126 +441,6 @@
    "posted": "2026-10-12",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058598"
   },
-  "2000058706": {
-   "id": "2000058706",
-   "employer": "Babcock Technology Centre",
-   "title": "Project Management Graduate Apprenticeship",
-   "level": "6",
-   "location": "Bristol BS16",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-13",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058706"
-  },
-  "2000058708": {
-   "id": "2000058708",
-   "employer": "Babcock International",
-   "title": "Project Management Apprenticeship",
-   "level": "6",
-   "location": "Warrington WA4",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058708"
-  },
-  "2000058715": {
-   "id": "2000058715",
-   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
-   "title": "Building Services Engineer Degree Apprenticeship",
-   "level": "6",
-   "location": "Plymouth PL1",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058715"
-  },
-  "2000058716": {
-   "id": "2000058716",
-   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
-   "title": "Civil Engineer Degree Apprenticeship",
-   "level": "6",
-   "location": "Plymouth PL1",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058716"
-  },
-  "2000058717": {
-   "id": "2000058717",
-   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
-   "title": "Control Systems Degree Apprenticeship",
-   "level": "6",
-   "location": "Plymouth PL1",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058717"
-  },
-  "2000058718": {
-   "id": "2000058718",
-   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
-   "title": "Electro-Mechanical Degree Apprenticeship",
-   "level": "6",
-   "location": "Plymouth PL1",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058718"
-  },
-  "2000058720": {
-   "id": "2000058720",
-   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
-   "title": "Process and Plant Engineer Degree Apprentice",
-   "level": "6",
-   "location": "Plymouth PL1",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058720"
-  },
-  "2000058721": {
-   "id": "2000058721",
-   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
-   "title": "Manufacturing Engineer Degree Apprenticeship - Safety Engineering",
-   "level": "6",
-   "location": "Bristol BS16",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058721"
-  },
-  "2000058722": {
-   "id": "2000058722",
-   "employer": "CAVENDISH NUCLEAR LIMITED",
-   "title": "Project Controls Degree Apprenticeship",
-   "level": "6",
-   "location": "GB WA3",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058722"
-  },
-  "2000058725": {
-   "id": "2000058725",
-   "employer": "BABCOCK INTEGRATED TECHNOLOGY LIMITED",
-   "title": "Electro-Mechanical Engineering Degree Apprenticeship",
-   "level": "6",
-   "location": "Bristol, GB BS3",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-14",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058725"
-  },
-  "2000058761": {
-   "id": "2000058761",
-   "employer": "BABCOCK INTEGRATED TECHNOLOGY LIMITED",
-   "title": "Electronic and Communication Engineering Degree Apprentice",
-   "level": "6",
-   "location": "Bristol, GB BS3",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058761"
-  },
-  "2000058766": {
-   "id": "2000058766",
-   "employer": "BABCOCK INTEGRATED TECHNOLOGY LIMITED",
-   "title": "Mechanical Engineering with Manufacturing Degree Apprenticeship",
-   "level": "6",
-   "location": "Bristol, GB BS3",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058766"
-  },
   "2000059042": {
    "id": "2000059042",
    "employer": "THALES UK LIMITED",
@@ -750,16 +630,6 @@
    "deadline": "2027-01-31",
    "posted": "2026-10-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059710"
-  },
-  "2000060218": {
-   "id": "2000060218",
-   "employer": "WHIRLEDGE & NOTT LIMITED ",
-   "title": "Graduate Apprenticeship - Chartered Surveyor",
-   "level": "6",
-   "location": "HULLBRIDGE ROAD SS6",
-   "deadline": "2026-12-07",
-   "posted": "2026-10-21",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000060218"
   },
   "2000060574": {
    "id": "2000060574",
@@ -1741,16 +1611,6 @@
    "posted": "2026-11-18",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064874"
   },
-  "2000064987": {
-   "id": "2000064987",
-   "employer": "Seymour Taylor",
-   "title": "Apprentice Accountant – Audit and Accounts",
-   "level": "7",
-   "location": "HIGH WYCOMBE HP11",
-   "deadline": "2026-12-11",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064987"
-  },
   "2000065027": {
    "id": "2000065027",
    "employer": "WSP UK LIMITED",
@@ -2190,6 +2050,36 @@
    "deadline": "2027-01-03",
    "posted": "2026-12-07",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067459"
+  },
+  "2000067499": {
+   "id": "2000067499",
+   "employer": "AtkinsRéalis",
+   "title": "Building Services Engineer Degree Apprentice – Buildings and Places – Bristol",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-07",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067499"
+  },
+  "2000067507": {
+   "id": "2000067507",
+   "employer": "LAING O'ROURKE SERVICES LIMITED",
+   "title": "2027 Civil Engineering Apprenticeship",
+   "level": "6",
+   "location": "national",
+   "deadline": "2027-01-03",
+   "posted": "2026-12-08",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067507"
+  },
+  "2000067528": {
+   "id": "2000067528",
+   "employer": "STANTEC UK LIMITED",
+   "title": "Apprentice Data and Digital Services",
+   "level": "6",
+   "location": "Leeds LS1 +4 more",
+   "deadline": "2026-12-18",
+   "posted": "2026-12-08",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067528"
   }
  }
 }
