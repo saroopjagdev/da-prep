@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08",
+ "checked": "2026-12-09",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -151,16 +151,6 @@
    "posted": "2026-10-05",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057158"
   },
-  "2000057204": {
-   "id": "2000057204",
-   "employer": "HARDCASTLE BURTON LLP ",
-   "title": "Accountancy Apprenticeship - ACCA",
-   "level": "7",
-   "location": "ROYSTON SG8",
-   "deadline": "2026-12-31",
-   "posted": "2026-10-05",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057204"
-  },
   "2000057245": {
    "id": "2000057245",
    "employer": "THALES UK LIMITED",
@@ -210,16 +200,6 @@
    "deadline": "2027-02-17",
    "posted": "2026-10-05",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057266"
-  },
-  "2000057267": {
-   "id": "2000057267",
-   "employer": "THALES UK LIMITED",
-   "title": "2027 AI Researcher Apprentice - Level 6 - Crawley",
-   "level": "6",
-   "location": "Manor Royal RH10",
-   "deadline": "2027-02-07",
-   "posted": "2026-10-05",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057267"
   },
   "2000057303": {
    "id": "2000057303",
@@ -310,16 +290,6 @@
    "deadline": "2026-12-18",
    "posted": "2026-10-09",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058417"
-  },
-  "2000058437": {
-   "id": "2000058437",
-   "employer": "Babcock International",
-   "title": "Civil and Structural Engineering Degree Apprenticeship",
-   "level": "6",
-   "location": "Warrington WA3",
-   "deadline": "2026-12-08",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058437"
   },
   "2000058440": {
    "id": "2000058440",
@@ -840,46 +810,6 @@
    "deadline": "2027-02-01",
    "posted": "2026-11-09",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000063275"
-  },
-  "2000063283": {
-   "id": "2000063283",
-   "employer": "AMAZON UK SERVICES LTD.",
-   "title": "Automation Engineering Apprentice - North West",
-   "level": "6",
-   "location": "Bolton BL5 +2 more",
-   "deadline": "2027-02-01",
-   "posted": "2026-11-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000063283"
-  },
-  "2000063284": {
-   "id": "2000063284",
-   "employer": "AMAZON UK SERVICES LTD.",
-   "title": "Automation Engineering Apprentice - North East",
-   "level": "6",
-   "location": "Stockton-on-Tees TS22 +1 more",
-   "deadline": "2027-02-01",
-   "posted": "2026-11-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000063284"
-  },
-  "2000063290": {
-   "id": "2000063290",
-   "employer": "AMAZON UK SERVICES LTD.",
-   "title": "Automation Engineering Apprentice - East Midlands",
-   "level": "6",
-   "location": "BHX2, Robson Wy, Ellistown, Coalville LE67 +2 more",
-   "deadline": "2027-02-01",
-   "posted": "2026-11-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000063290"
-  },
-  "2000063426": {
-   "id": "2000063426",
-   "employer": "AMAZON UK SERVICES LTD.",
-   "title": "Software Development Engineer Apprentice (42-Month Fixed Term Contract)",
-   "level": "6",
-   "location": "Worship Street EC2A",
-   "deadline": "2026-12-21",
-   "posted": "2026-11-10",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000063426"
   },
   "2000063431": {
    "id": "2000063431",
@@ -1431,16 +1361,6 @@
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064595"
   },
-  "2000064603": {
-   "id": "2000064603",
-   "employer": "DATA DEVELOPMENTS UK LTD ",
-   "title": "Digital Marketing Degree Apprentice",
-   "level": "6",
-   "location": "Wolverhampton WV1",
-   "deadline": "2026-12-08",
-   "posted": "2026-11-23",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064603"
-  },
   "2000064626": {
    "id": "2000064626",
    "employer": "PA Consulting",
@@ -1731,26 +1651,6 @@
    "posted": "2026-11-25",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065874"
   },
-  "2000066060": {
-   "id": "2000066060",
-   "employer": "ASTREA ACADEMY TRUST",
-   "title": "Apprentice Careers Advisor - Level 6",
-   "level": "6",
-   "location": "Barnsley S73",
-   "deadline": "2026-12-08",
-   "posted": "2026-11-26",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066060"
-  },
-  "2000066061": {
-   "id": "2000066061",
-   "employer": "ASTREA ACADEMY TRUST",
-   "title": "Apprentice Careers Advisor - Level 6",
-   "level": "6",
-   "location": "St. Ives PE27",
-   "deadline": "2026-12-08",
-   "posted": "2026-11-26",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066061"
-  },
   "2000066240": {
    "id": "2000066240",
    "employer": "HASSOCKMOOR CHILDCARE & OUT OF SCHOOL CLUB",
@@ -1951,6 +1851,16 @@
    "posted": "2026-12-03",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066939"
   },
+  "2000067033": {
+   "id": "2000067033",
+   "employer": "SMITH CONSULT LIMITED",
+   "title": "Building Services Engineering Degree Apprenticeship",
+   "level": "6",
+   "location": "Kenn BS21",
+   "deadline": "2027-02-28",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067033"
+  },
   "2000067187": {
    "id": "2000067187",
    "employer": "Caterpillar (U.K.) Ltd",
@@ -2080,6 +1990,106 @@
    "deadline": "2026-12-18",
    "posted": "2026-12-08",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067528"
+  },
+  "2000067682": {
+   "id": "2000067682",
+   "employer": "BABCOCK INTEGRATED TECHNOLOGY LIMITED",
+   "title": "Electro-Mechanical Engineering Degree Apprenticeship",
+   "level": "6",
+   "location": "Bristol, GB BS3",
+   "deadline": "2027-01-07",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067682"
+  },
+  "2000067683": {
+   "id": "2000067683",
+   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
+   "title": "Control Systems Degree Apprenticeship",
+   "level": "6",
+   "location": "Plymouth PL1",
+   "deadline": "2027-01-07",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067683"
+  },
+  "2000067684": {
+   "id": "2000067684",
+   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
+   "title": "Building Services Engineer Degree Apprenticeship",
+   "level": "6",
+   "location": "Plymouth PL1",
+   "deadline": "2027-01-07",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067684"
+  },
+  "2000067685": {
+   "id": "2000067685",
+   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
+   "title": "Manufacturing Engineer Degree Apprenticeship - Safety Engineering",
+   "level": "6",
+   "location": "Bristol BS16",
+   "deadline": "2027-01-07",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067685"
+  },
+  "2000067686": {
+   "id": "2000067686",
+   "employer": "Babcock International",
+   "title": "Electrical, Control and Instrumentation Engineering Degree Apprenticeship",
+   "level": "6",
+   "location": "Plymouth PL2",
+   "deadline": "2027-01-07",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067686"
+  },
+  "2000067688": {
+   "id": "2000067688",
+   "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
+   "title": "Process and Plant Engineer Degree Apprentice",
+   "level": "6",
+   "location": "Plymouth PL1",
+   "deadline": "2027-01-07",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067688"
+  },
+  "2000067724": {
+   "id": "2000067724",
+   "employer": "WATSON FARLEY & WILLIAMS LLP",
+   "title": "Solicitor Apprenticeship",
+   "level": "7",
+   "location": "London EC2R",
+   "deadline": "2027-02-28",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067724"
+  },
+  "2000067759": {
+   "id": "2000067759",
+   "employer": "CAPULA LIMITED",
+   "title": "Level 6 Apprenticeship - Project Manager",
+   "level": "6",
+   "location": "Stone ST15",
+   "deadline": "2027-03-31",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067759"
+  },
+  "2000067809": {
+   "id": "2000067809",
+   "employer": "DATA DEVELOPMENTS UK LTD ",
+   "title": "Digital Marketing Degree Apprentice",
+   "level": "6",
+   "location": "Wolverhampton WV1",
+   "deadline": "2026-12-16",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067809"
+  },
+  "2000067821": {
+   "id": "2000067821",
+   "employer": "HARDCASTLE BURTON LLP ",
+   "title": "Accountancy Apprenticeship - ACCA",
+   "level": "7",
+   "location": "ROYSTON SG8",
+   "deadline": "2027-08-01",
+   "posted": "2026-12-09",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067821"
   }
  }
 }
