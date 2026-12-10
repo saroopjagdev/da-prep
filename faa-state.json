@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09",
+ "checked": "2026-12-10",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -1151,36 +1151,6 @@
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064316"
   },
-  "2000064318": {
-   "id": "2000064318",
-   "employer": "WSP UK LIMITED",
-   "title": "Civil Engineering Degree Apprenticeship - Manchester (Roads)",
-   "level": "6",
-   "location": "8 First Street M15",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064318"
-  },
-  "2000064322": {
-   "id": "2000064322",
-   "employer": "WSP UK LIMITED",
-   "title": "Civil Engineering Degree Apprenticeship - Liverpool (Roads)",
-   "level": "6",
-   "location": "Tithebarn Street L2",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064322"
-  },
-  "2000064344": {
-   "id": "2000064344",
-   "employer": "WSP UK LIMITED",
-   "title": "Electro-Mechanical Engineering Degree Apprenticeship - Birmingham (Energy)",
-   "level": "6",
-   "location": "100 Wharfside Street B1",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064344"
-  },
   "2000064366": {
    "id": "2000064366",
    "employer": "WSP UK LIMITED",
@@ -1190,16 +1160,6 @@
    "deadline": "2027-04-30",
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064366"
-  },
-  "2000064369": {
-   "id": "2000064369",
-   "employer": "WSP UK LIMITED",
-   "title": "Civil Engineering Degree Apprenticeship - Basingstoke (Bridges)",
-   "level": "6",
-   "location": "Basingstoke RG21",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064369"
   },
   "2000064374": {
    "id": "2000064374",
@@ -1220,16 +1180,6 @@
    "deadline": "2027-04-30",
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064376"
-  },
-  "2000064380": {
-   "id": "2000064380",
-   "employer": "WSP UK LIMITED",
-   "title": "Civil Engineering Degree Apprenticeship - Newcastle (Water)",
-   "level": "6",
-   "location": "Newcastle Upon Tyne NE4",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064380"
   },
   "2000064420": {
    "id": "2000064420",
@@ -1561,16 +1511,6 @@
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065045"
   },
-  "2000065061": {
-   "id": "2000065061",
-   "employer": "WSP UK LIMITED",
-   "title": "Electrical and Electronic Engineering Degree Apprenticeship - Birmingham (Lighting & Energy)",
-   "level": "6",
-   "location": "100 Wharfside Street B1",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065061"
-  },
   "2000065092": {
    "id": "2000065092",
    "employer": "WSP UK LIMITED",
@@ -1580,26 +1520,6 @@
    "deadline": "2027-04-30",
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065092"
-  },
-  "2000065093": {
-   "id": "2000065093",
-   "employer": "WSP UK LIMITED",
-   "title": "Civil Engineering Degree Apprenticeship - Manchester (Water)",
-   "level": "6",
-   "location": "8 First Street M15",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065093"
-  },
-  "2000065095": {
-   "id": "2000065095",
-   "employer": "WSP UK LIMITED",
-   "title": "Civil Engineering Degree Apprenticeship - Basingstoke (Bridges)",
-   "level": "6",
-   "location": "Basingstoke RG21",
-   "deadline": "2027-04-30",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065095"
   },
   "2000065348": {
    "id": "2000065348",
@@ -1961,16 +1881,6 @@
    "posted": "2026-12-07",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067459"
   },
-  "2000067499": {
-   "id": "2000067499",
-   "employer": "AtkinsRéalis",
-   "title": "Building Services Engineer Degree Apprentice – Buildings and Places – Bristol",
-   "level": "6",
-   "location": "Almondsbury BS32",
-   "deadline": "2027-02-25",
-   "posted": "2026-12-07",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067499"
-  },
   "2000067507": {
    "id": "2000067507",
    "employer": "LAING O'ROURKE SERVICES LIMITED",
@@ -2090,6 +2000,96 @@
    "deadline": "2027-08-01",
    "posted": "2026-12-09",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067821"
+  },
+  "2000067898": {
+   "id": "2000067898",
+   "employer": "THALES UK LIMITED",
+   "title": "2027 AI Researcher Apprentice - Level 6 - Crawley",
+   "level": "6",
+   "location": "Manor Royal RH10",
+   "deadline": "2027-02-17",
+   "posted": "2026-12-10",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067898"
+  },
+  "2000067935": {
+   "id": "2000067935",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Water Scientist Apprentice (Manchester)",
+   "level": "6",
+   "location": "Manchester M2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-10",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067935"
+  },
+  "2000067964": {
+   "id": "2000067964",
+   "employer": "Arcadis",
+   "title": "Apprentice Quantity Surveyor",
+   "level": "6",
+   "location": "Newcastle Upon Tyne NE1",
+   "deadline": "2026-12-18",
+   "posted": "2026-12-10",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067964"
+  },
+  "2000067982": {
+   "id": "2000067982",
+   "employer": "AtkinsRéalis",
+   "title": "Environmental Practitioner Degree Apprentice – Water – Peterborough",
+   "level": "6",
+   "location": "Peterborough PE2",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-10",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067982"
+  },
+  "2000068006": {
+   "id": "2000068006",
+   "employer": "LAING O'ROURKE SERVICES LIMITED",
+   "title": "2027 Digital Engineering (GIS) Apprentice",
+   "level": "6",
+   "location": "national",
+   "deadline": "2027-01-03",
+   "posted": "2026-12-10",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068006"
+  },
+  "2000068010": {
+   "id": "2000068010",
+   "employer": "EXLEY OPTICIAN LTD",
+   "title": "Level 6 Dispensing Optician Apprenticeship",
+   "level": "6",
+   "location": "SKIPTON BD23 +1 more",
+   "deadline": "2026-12-28",
+   "posted": "2026-12-10",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068010"
+  },
+  "2000068014": {
+   "id": "2000068014",
+   "employer": "MBDA UK LIMITED",
+   "title": "Software Modelling Degree Apprenticeship",
+   "level": "6",
+   "location": "Bristol BS34",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-10",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068014"
+  },
+  "2000068022": {
+   "id": "2000068022",
+   "employer": "Morgan Sindall Infrastructure",
+   "title": "Level 6 Quantity Surveying Apprentice",
+   "level": "6",
+   "location": "Mow Row CA24",
+   "deadline": "2027-01-07",
+   "posted": "2026-12-10",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068022"
+  },
+  "2000068037": {
+   "id": "2000068037",
+   "employer": "Morgan Sindall Infrastructure",
+   "title": "Level 6 Project Management Apprentice",
+   "level": "6",
+   "location": "Mow Row CA24",
+   "deadline": "2027-01-07",
+   "posted": "2026-12-10",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068037"
   }
  }
 }
