@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10",
+ "checked": "2026-12-11",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -1591,6 +1591,16 @@
    "posted": "2026-11-27",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066260"
   },
+  "2000066270": {
+   "id": "2000066270",
+   "employer": "AtkinsRéalis",
+   "title": "Project Manager Degree Apprentice - Nuclear - Bristol",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066270"
+  },
   "2000066318": {
    "id": "2000066318",
    "employer": "CCT WORLDWIDE LTD",
@@ -1847,7 +1857,7 @@
    "title": "Solicitor Apprentice",
    "level": "7",
    "location": "Bristol BS1",
-   "deadline": "2027-01-21",
+   "deadline": "2026-12-11",
    "posted": "2026-12-07",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067430"
   },
@@ -2041,6 +2051,16 @@
    "posted": "2026-12-10",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067982"
   },
+  "2000068000": {
+   "id": "2000068000",
+   "employer": "AtkinsRéalis",
+   "title": "Building Services Engineer Degree Apprentice – Buildings and Places – Bristol",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068000"
+  },
   "2000068006": {
    "id": "2000068006",
    "employer": "LAING O'ROURKE SERVICES LIMITED",
@@ -2050,16 +2070,6 @@
    "deadline": "2027-01-03",
    "posted": "2026-12-10",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068006"
-  },
-  "2000068010": {
-   "id": "2000068010",
-   "employer": "EXLEY OPTICIAN LTD",
-   "title": "Level 6 Dispensing Optician Apprenticeship",
-   "level": "6",
-   "location": "SKIPTON BD23 +1 more",
-   "deadline": "2026-12-28",
-   "posted": "2026-12-10",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068010"
   },
   "2000068014": {
    "id": "2000068014",
@@ -2071,15 +2081,15 @@
    "posted": "2026-12-10",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068014"
   },
-  "2000068022": {
-   "id": "2000068022",
-   "employer": "Morgan Sindall Infrastructure",
-   "title": "Level 6 Quantity Surveying Apprentice",
+  "2000068024": {
+   "id": "2000068024",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Water - Peterborough",
    "level": "6",
-   "location": "Mow Row CA24",
-   "deadline": "2027-01-07",
-   "posted": "2026-12-10",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068022"
+   "location": "Peterborough PE2",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068024"
   },
   "2000068037": {
    "id": "2000068037",
@@ -2090,6 +2100,226 @@
    "deadline": "2027-01-07",
    "posted": "2026-12-10",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068037"
+  },
+  "2000068093": {
+   "id": "2000068093",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Buildings and Places - Peterborough",
+   "level": "6",
+   "location": "Peterborough PE2",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068093"
+  },
+  "2000068135": {
+   "id": "2000068135",
+   "employer": "Morgan Sindall Infrastructure",
+   "title": "Level 6 Quantity Surveying Apprentice",
+   "level": "6",
+   "location": "Mow Row CA24",
+   "deadline": "2027-01-07",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068135"
+  },
+  "2000068144": {
+   "id": "2000068144",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice - Transport Planning",
+   "level": "6",
+   "location": "Bristol BS2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068144"
+  },
+  "2000068155": {
+   "id": "2000068155",
+   "employer": "MBDA UK LIMITED",
+   "title": "Manufacturing Engineering Level 6 Degree Apprenticeship",
+   "level": "6",
+   "location": "Hertfordshire SG1",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068155"
+  },
+  "2000068191": {
+   "id": "2000068191",
+   "employer": "MBDA UK LIMITED",
+   "title": "Software Level 6 Degree Apprenticeship",
+   "level": "6",
+   "location": "Lea Field Way BL5",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068191"
+  },
+  "2000068195": {
+   "id": "2000068195",
+   "employer": "Arup",
+   "title": "Apprenticeship Level 6 -  Ecologist -Birmingham",
+   "level": "6",
+   "location": "One Centenary Way, Birmingham B3",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068195"
+  },
+  "2000068200": {
+   "id": "2000068200",
+   "employer": "AMAZON UK SERVICES LTD.",
+   "title": "Software Development Engineer Apprentice (42-Month Fixed Term Contract)",
+   "level": "6",
+   "location": "Bristol BS1",
+   "deadline": "2027-01-21",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068200"
+  },
+  "2000068204": {
+   "id": "2000068204",
+   "employer": "AMAZON UK SERVICES LTD.",
+   "title": "Software Development Engineer Apprentice (42-Month Fixed Term Contract)",
+   "level": "6",
+   "location": "1 Station Square CB1",
+   "deadline": "2027-01-21",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068204"
+  },
+  "2000068206": {
+   "id": "2000068206",
+   "employer": "EXLEY OPTICIAN LTD",
+   "title": "Level 6 Dispensing Optician Apprenticeship",
+   "level": "6",
+   "location": "SKIPTON BD23",
+   "deadline": "2026-12-28",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068206"
+  },
+  "2000068207": {
+   "id": "2000068207",
+   "employer": "OVE ARUP & PARTNERS INTERNATIONAL LIMITED",
+   "title": "Apprenticeship Level 6 - Environment, Climate and Sustainability (Ecologist)",
+   "level": "6",
+   "location": "Manchester M1",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068207"
+  },
+  "2000068210": {
+   "id": "2000068210",
+   "employer": "MBDA UK LIMITED",
+   "title": "IT Consultant Level 6 Degree Apprenticeship",
+   "level": "6",
+   "location": "Hertfordshire SG1",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068210"
+  },
+  "2000068219": {
+   "id": "2000068219",
+   "employer": "Arup",
+   "title": "Apprenticeship Level 6 - BIM - Building Services (Mechanical)",
+   "level": "6",
+   "location": "Forth Street NE1",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068219"
+  },
+  "2000068220": {
+   "id": "2000068220",
+   "employer": "MBDA UK LIMITED",
+   "title": "Test, Calibration and Maintenance Engineering Level 6 Degree Apprenticeship",
+   "level": "6",
+   "location": "Lea Field Way BL5",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068220"
+  },
+  "2000068240": {
+   "id": "2000068240",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Bridge Engineering Apprentice",
+   "level": "6",
+   "location": "Birmingham B4",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068240"
+  },
+  "2000068254": {
+   "id": "2000068254",
+   "employer": "AtkinsRéalis",
+   "title": "Electro-Mechanical Engineer Degree Apprentice – Transportation – Swindon",
+   "level": "6",
+   "location": "Swindon SN1",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068254"
+  },
+  "2000068258": {
+   "id": "2000068258",
+   "employer": "Forestry Commission",
+   "title": "Development Woodland Officer - Degree Apprenticeship - South West",
+   "level": "6",
+   "location": "national",
+   "deadline": "2027-02-21",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068258"
+  },
+  "2000068259": {
+   "id": "2000068259",
+   "employer": "Forestry Commission",
+   "title": "Development Woodland Officer - Degree Apprenticeship - Yorkshire and North East",
+   "level": "6",
+   "location": "national",
+   "deadline": "2027-02-21",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068259"
+  },
+  "2000068262": {
+   "id": "2000068262",
+   "employer": "Forestry Commission",
+   "title": "Development Woodland Officer - Degree Apprenticeship - South East and London",
+   "level": "6",
+   "location": "national",
+   "deadline": "2027-02-21",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068262"
+  },
+  "2000068263": {
+   "id": "2000068263",
+   "employer": "Forestry Commission",
+   "title": "Development Woodland Officer - Degree Apprenticeship - North West West Midlands",
+   "level": "6",
+   "location": "national",
+   "deadline": "2027-02-21",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068263"
+  },
+  "2000068265": {
+   "id": "2000068265",
+   "employer": "Forestry Commission",
+   "title": "Development Woodland Officer - Degree Apprenticeship - East and East Midlands Area Team",
+   "level": "6",
+   "location": "national",
+   "deadline": "2027-02-21",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068265"
+  },
+  "2000068267": {
+   "id": "2000068267",
+   "employer": "AtkinsRéalis",
+   "title": "Project Manager Degree Apprentice - Project Delivery Practice - Transportation - Bristol",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068267"
+  },
+  "2000068272": {
+   "id": "2000068272",
+   "employer": "AtkinsRéalis",
+   "title": "Quantity Surveyor Degree Apprentice - Buildings and Places - Swindon",
+   "level": "6",
+   "location": "Swindon SN1",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-11",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068272"
   }
  }
 }
