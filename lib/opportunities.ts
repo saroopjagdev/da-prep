@@ -92,7 +92,7 @@ export const WINDOWS: WindowEntry[] = [
     closesLabel: "About six weeks after opening, with more hiring through February",
     note: "The page says degree apprenticeships are closed and 2027 applications open in January 2027, with a main recruitment window of about six weeks. Another section of the same page says the window runs from the beginning of November to the end of February, so confirm with BAE Systems before planning around either.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     slug: "natwest",
@@ -109,7 +109,7 @@ export const WINDOWS: WindowEntry[] = [
     rolling: true,
     note: "The FAQ says applications will be opened throughout November for the 2027 cohorts, that some roles may open later in the year, and that successful applicants start in September 2027. The programmes page now says applications are open for the 2027 cohort, without dates. The only degree listed is the Future Operations Leader Degree in Scotland.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     slug: "arup",
@@ -117,7 +117,7 @@ export const WINDOWS: WindowEntry[] = [
     rolling: true,
     note: "The apprenticeships page says applications open in November 2026. Not all roles have a fixed deadline: some are reviewed on a rolling basis and may close as soon as they are filled, and where there is a deadline it is on the vacancy.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     slug: "atkinsrealis",
@@ -134,7 +134,7 @@ export const WINDOWS: WindowEntry[] = [
     opensLabel: "Usually February",
     note: "Applications ran 2 to 22 February in the last cycle.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Schroders",
@@ -143,7 +143,7 @@ export const WINDOWS: WindowEntry[] = [
     opensLabel: "January (apply in January to start in September)",
     note: "Two-year school-leaver apprenticeship with Level 3 and 4 qualifications, not a degree. No 2027 dates on the page.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Aon",
@@ -152,7 +152,7 @@ export const WINDOWS: WindowEntry[] = [
     opensLabel: "November each year",
     note: "The page says apprenticeship opportunities open in November each year. It gives no 2027 opening date or closing date, and says deadlines vary by role, so check each posting.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "M&G",
@@ -170,7 +170,7 @@ export const WINDOWS: WindowEntry[] = [
     opensLabel: "Advertised by the end of October",
     note: "Four-year degree apprenticeships (BSc Hons). No fixed opening date; roles are aimed to be advertised by the end of October.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Unilever",
@@ -182,7 +182,7 @@ export const WINDOWS: WindowEntry[] = [
     rolling: true,
     note: "The Packaging Professional Level 6 apprenticeship (September 2027 start) opens for applications on Monday 9 November 2026, on a rolling deadline that may close early. The page still says the 2026 intake is closed, and gives no dates for other programmes.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Leonardo",
@@ -192,7 +192,7 @@ export const WINDOWS: WindowEntry[] = [
     opensLabel: "Open now for 2027 programmes",
     note: "The page says applications are open for all 2027 apprenticeship programmes at its Scottish and English sites, screened first come first served, and that applications close when each role is filled. No closing date is given. It also says its summer 2027 early careers roles will open soon.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "EDF",
@@ -208,7 +208,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "not-announced",
     note: "Register your interest for the 2027 intake. The page says this is not an application to a specific programme and that timelines will be sent to those who register; no dates are given.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "United Utilities",
@@ -216,7 +216,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "not-announced",
     note: "The page says applications for 2026 are closed and you can register to be notified when 2027 roles become available. No 2027 dates are given.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Neptune North",
@@ -268,7 +268,7 @@ export const WINDOWS: WindowEntry[] = [
     closes: "2027-01-08",
     note: "The page says applications for the 2027 Apprenticeship Programmes open on Monday 16 November 2026 and are scheduled to close on Friday 8 January 2027. SJP may close vacancies early once it has enough applications.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "bp",
@@ -284,7 +284,7 @@ export const WINDOWS: WindowEntry[] = [
     opens: "2027-01",
     note: "The page says applications for the 2027 Apprenticeship Programme will open in January 2027.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Ridge",
@@ -339,7 +339,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "Read from the employer's own degree-level adverts on Find an apprenticeship (the government's vacancy service), closing 18 December 2026. Other adverts from the same employer can have other dates, so confirm on the one you want.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Dalcour Maclaren",
@@ -348,7 +348,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "Read from the employer's own degree-level adverts on Find an apprenticeship (the government's vacancy service), closing 22 January 2027. Other adverts from the same employer can have other dates, so confirm on the one you want.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Devonport Royal Dockyard",
@@ -375,7 +375,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "Read from the employer's own degree-level adverts on Find an apprenticeship (the government's vacancy service), closing 19 February 2027. Other adverts from the same employer can have other dates, so confirm on the one you want.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Molson Coors",
@@ -384,7 +384,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "Read from the employer's own degree-level adverts on Find an apprenticeship (the government's vacancy service), closing 15 January 2027. Other adverts from the same employer can have other dates, so confirm on the one you want.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Morrisons",
@@ -429,16 +429,16 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "Read from the employer's own degree-level adverts on Find an apprenticeship (the government's vacancy service), closing 1 April 2027. Other adverts from the same employer can have other dates, so confirm on the one you want.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Hanson",
     source: "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057225",
-    closes: "2027-02-15",
-    state: "open",
-    note: "Read from the employer's own degree-level adverts on Find an apprenticeship (the government's vacancy service), closing 15 February 2027. Other adverts from the same employer can have other dates, so confirm on the one you want.",
+    closes: "2026-12-03",
+    state: "closed",
+    note: "Find an apprenticeship says this advert closed on 3 December 2026. Check the employer's careers page for the next intake.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "British Airways",
@@ -480,10 +480,10 @@ export const WINDOWS: WindowEntry[] = [
     name: "WSP",
     source: "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064322",
     opens: "2026-11-19",
-    closes: "2027-04-30",
-    note: "Liverpool Civil Engineering degree apprenticeship advert: posted 19 November 2026 and closing 30 April 2027, and the advert says it may close early. Other WSP adverts have their own dates.",
+    closes: "2026-12-10",
+    note: "Find an apprenticeship says this advert closed on 10 December 2026. Check the employer's careers page for the next intake.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-11",
   },
   {
     name: "Weightmans",
