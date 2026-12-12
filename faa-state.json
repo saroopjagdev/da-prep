@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11",
+ "checked": "2026-12-12",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -1261,16 +1261,6 @@
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064533"
   },
-  "2000064541": {
-   "id": "2000064541",
-   "employer": "Arcadis",
-   "title": "Apprentice Quantity Surveyor",
-   "level": "6",
-   "location": "Birmingham B3",
-   "deadline": "2026-12-11",
-   "posted": "2026-11-17",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064541"
-  },
   "2000064544": {
    "id": "2000064544",
    "employer": "BAM NUTTALL LIMITED",
@@ -1291,26 +1281,6 @@
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064560"
   },
-  "2000064593": {
-   "id": "2000064593",
-   "employer": "Arcadis",
-   "title": "Apprentice Quantity Surveyor",
-   "level": "6",
-   "location": "London EC3M",
-   "deadline": "2026-12-11",
-   "posted": "2026-11-17",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064593"
-  },
-  "2000064595": {
-   "id": "2000064595",
-   "employer": "Arcadis",
-   "title": "Apprentice Quantity Surveyor",
-   "level": "6",
-   "location": "Manchester M1",
-   "deadline": "2026-12-11",
-   "posted": "2026-11-17",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064595"
-  },
   "2000064626": {
    "id": "2000064626",
    "employer": "PA Consulting",
@@ -1320,56 +1290,6 @@
    "deadline": "2026-12-21",
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064626"
-  },
-  "2000064629": {
-   "id": "2000064629",
-   "employer": "PA Consulting",
-   "title": "2027 Apprentice - Digital (Data and Decision Intelligence)",
-   "level": "6",
-   "location": "London SW1E",
-   "deadline": "2026-12-11",
-   "posted": "2026-11-17",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064629"
-  },
-  "2000064632": {
-   "id": "2000064632",
-   "employer": "PA Consulting",
-   "title": "2027 Apprentice - Human Insight Social Research",
-   "level": "6",
-   "location": "London SW1E",
-   "deadline": "2026-12-11",
-   "posted": "2026-11-17",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064632"
-  },
-  "2000064633": {
-   "id": "2000064633",
-   "employer": "Arcadis",
-   "title": "Apprentice Project Manager",
-   "level": "6",
-   "location": "Birmingham B3",
-   "deadline": "2026-12-11",
-   "posted": "2026-11-17",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064633"
-  },
-  "2000064643": {
-   "id": "2000064643",
-   "employer": "Arcadis",
-   "title": "Apprentice Project Manager",
-   "level": "6",
-   "location": "London EC3M",
-   "deadline": "2026-12-11",
-   "posted": "2026-11-17",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064643"
-  },
-  "2000064645": {
-   "id": "2000064645",
-   "employer": "Arcadis",
-   "title": "Apprentice Project Manager",
-   "level": "6",
-   "location": "Manchester M1",
-   "deadline": "2026-12-11",
-   "posted": "2026-11-17",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064645"
   },
   "2000064647": {
    "id": "2000064647",
@@ -1850,16 +1770,6 @@
    "deadline": "2027-01-10",
    "posted": "2026-12-07",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067326"
-  },
-  "2000067430": {
-   "id": "2000067430",
-   "employer": "VWV  LLP",
-   "title": "Solicitor Apprentice",
-   "level": "7",
-   "location": "Bristol BS1",
-   "deadline": "2026-12-11",
-   "posted": "2026-12-07",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067430"
   },
   "2000067434": {
    "id": "2000067434",
