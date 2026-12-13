@@ -43,6 +43,8 @@ export const FUNNEL_EVENTS = [
   "follow_view", // the "email me when this employer opens" box was shown (the label says where)
   "follow_click", // a signed-out visitor pressed it and went to sign up
   "follow_done", // a signed-in person turned the emails on for an employer
+  "calendar_view", // the "put the dates in your calendar" page was opened
+  "calendar_subscribe", // they pressed one of its subscribe buttons (the label says which)
 ] as const;
 
 /**

@@ -10,6 +10,7 @@ export const NAV_GROUPS: NavGroup[] = [
     links: [
       { href: "/opportunities", label: "Opportunities tracker", blurb: "Who is open now, opening soon or closed, and your own tracker" },
       { href: "/deadlines", label: "Deadlines", blurb: "One page of who is open and when they close, to print or share" },
+      { href: "/calendar", label: "Calendar", blurb: "Every opening and closing date in your phone's calendar" },
       { href: "/employers", label: "Employer guides and mocks", blurb: "Every employer's process, tests and interview, with a mock process to run" },
     ],
   },
@@ -49,6 +50,7 @@ export const RESOURCE_LINKS: NavLink[] = [
 
 export const LEGAL_LINKS: NavLink[] = [
   { href: "/pricing", label: "Plans" },
+  { href: "/schools", label: "For schools" },
   { href: "/about", label: "About and contact" },
   { href: "/feedback", label: "Feedback" },
   { href: "/privacy", label: "Privacy" },
