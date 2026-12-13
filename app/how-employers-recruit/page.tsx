@@ -3,9 +3,14 @@ import Disclosure from "@/components/Disclosure";
 import JsonLd from "@/components/JsonLd";
 import { pct, recruitmentStats } from "@/lib/recruitment-stats";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
+import { timingStats } from "@/lib/timing-stats";
 import { pageMeta } from "@/lib/site";
 
 const s = recruitmentStats();
+const t = timingStats();
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const monthName = (ym: string) => `${MONTHS[Number(ym.slice(5, 7)) - 1]} ${ym.slice(0, 4)}`;
 
 export const metadata = pageMeta({
   title: `How degree apprenticeship employers recruit: what we found across ${s.employers} employers`,
@@ -114,7 +119,7 @@ export default function HowEmployersRecruit() {
           </li>
           <li>
             We also read the programme pages of {s.short.total} more employers, one at a time. Of those, {s.short.degree} offer degree level, {s.short.mixed} offer degree and other levels, <strong>{noDegree} offer none we could find</strong>, and {s.short.unclear}{" "}
-            do not state a level on the page we read.
+            do not state a level on their programme page.
           </li>
           <li>
             So when you search &quot;[employer] degree apprenticeship&quot;, check the level: some of the best-known school leaver programmes are Level 3 or Level 4, not degrees. Our{" "}
@@ -138,6 +143,37 @@ export default function HowEmployersRecruit() {
           .
         </p>
       </section>
+
+      {t.dated > 0 && (
+        <section className="space-y-3" aria-labelledby="timing">
+          <h2 id="timing" className="section-title">
+            When they open, and how long you have
+          </h2>
+          <ul className="list-disc space-y-2 pl-5 text-sm">
+            <li>
+              <strong>{t.dated}</strong> employers have a confirmed opening date on our{" "}
+              <Link href="/deadlines" className="underline">
+                deadlines page
+              </Link>
+              . They open in: {t.byMonth.map((m) => `${monthName(m.month)} (${m.n})`).join(", ")}.
+            </li>
+            <li>
+              <strong>{t.rolling}</strong> of them review applications as they arrive and close once places are filled, so there is no closing date to wait for.
+            </li>
+            {t.medianDays !== null && (
+              <li>
+                Among the {t.fixed} with a fixed closing date, the middle window is <strong>{t.medianDays} days</strong> (shortest {t.shortest}, longest {t.longest}).
+              </li>
+            )}
+          </ul>
+          <p className="text-sm">
+            <Link href="/calendar" className="underline">
+              Put these dates in your calendar
+            </Link>{" "}
+            and each opening and closing date will remind you.
+          </p>
+        </section>
+      )}
 
       <Disclosure title="How we counted, and what this does not show">
         <ul className="list-disc space-y-1 pl-5">
