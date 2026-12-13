@@ -161,7 +161,7 @@ export const WINDOWS: WindowEntry[] = [
     opensLabel: "February or March 2027",
     note: "The FAQ says apprenticeships open from February or March; no closing date is given and applicants are assessed from submission, so apply early. Level not stated.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Visa",
@@ -200,7 +200,7 @@ export const WINDOWS: WindowEntry[] = [
     opens: "2027-01",
     note: "The page says apprenticeship programmes will open for applications in January 2027, in engineering, project management, chemistry and business. Its jobs list currently shows no openings, and the page does not mention degree apprenticeships.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Vodafone",
@@ -273,10 +273,10 @@ export const WINDOWS: WindowEntry[] = [
   {
     name: "bp",
     source: "https://careers.bp.com/early-careers/apprenticeships",
-    opens: "2026-11-04",
-    note: "The page says applications open on 4 November 2026 for supply, trading and shipping apprenticeships.",
+    state: "not-announced",
+    note: "The page says there are no open roles at this time. The 2027 apprenticeships it lists are in Germany and Singapore, and it shows no UK degree apprenticeship.",
     confidence: "official",
-    checked: "2026-11-02",
+    checked: "2026-12-13",
   },
   {
     name: "Savills",
@@ -284,7 +284,7 @@ export const WINDOWS: WindowEntry[] = [
     opens: "2027-01",
     note: "The page says applications for the 2027 Apprenticeship Programme will open in January 2027.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Ridge",
@@ -295,7 +295,7 @@ export const WINDOWS: WindowEntry[] = [
     closesLabel: "End of February 2027",
     note: "The Elevate apprenticeship page says applications are open online from mid December 2026 to the end of February 2027, with offers from March 2027 and a start in autumn 2027.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     slug: "ey",
@@ -465,7 +465,7 @@ export const WINDOWS: WindowEntry[] = [
     opensLabel: "Usually January (2026: 13 January)",
     note: "The page says applications usually open in January each year and start in September, and it showed the programme as closed for applications when we read it. It gives no 2027 date, so check the page and use its notify-me link.",
     confidence: "official",
-    checked: "2026-11-20",
+    checked: "2026-12-13",
   },
   {
     name: "NHS",
@@ -474,7 +474,7 @@ export const WINDOWS: WindowEntry[] = [
     closesLabel: "Set by each employer",
     note: "NHS Health Careers says vacancies are on the NHS Jobs website, so dates differ by employer and role. The page gives no single opening or closing date.",
     confidence: "official",
-    checked: "2026-11-20",
+    checked: "2026-12-13",
   },
   {
     name: "WSP",
@@ -502,7 +502,7 @@ export const WINDOWS: WindowEntry[] = [
     opensLabel: "Roles are advertised in February",
     note: "Roles are advertised in February, interviews are in April and the start is in August. The page says applications for roles starting in 2026 are closed.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Laing O'Rourke",
@@ -510,15 +510,16 @@ export const WINDOWS: WindowEntry[] = [
     state: "not-announced",
     note: "The page lists 2027 professional apprenticeships, one at Level 6 and three at Level 4, with assessment centres from February until spring. It gives no opening or closing dates.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Government Economic Service",
     source: "https://www.gov.uk/government/publications/the-government-economic-service-degree-level-apprenticeship",
-    state: "closed",
-    note: "The page shows applications as closed and offers a sign-up to be told when they reopen. It gives no dates for the next round.",
+    opens: "2026-12-09",
+    closes: "2027-01-06",
+    note: "The page, updated on 9 December 2026, says the degree apprenticeship is open for applications from 9 December 2026 to 6 January 2027. It is a fee-free economics degree with the University of Kent.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Shawbrook",
@@ -526,7 +527,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "closed",
     note: "Both the Risk Analytics degree apprenticeship and the Thrive apprenticeships say applications are closed for 2026. No 2027 dates are given.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Binnies",
@@ -534,7 +535,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "not-announced",
     note: "The early careers page describes Level 6 degree apprenticeships but gives no dates, and its vacancies page showed no apprenticeship roles when we read it.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Cala Group",
@@ -551,7 +552,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "not-announced",
     note: "The apprenticeships page gives no dates and the job board listed no roles when we read it. The 2027 Newcastle Software Engineering degree apprenticeship advert closed on 16 July 2026.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Mayer Brown",
@@ -560,7 +561,7 @@ export const WINDOWS: WindowEntry[] = [
     closes: "2027-02-14",
     note: "The page says applications opened on 1 September 2026 and close on 14 February 2027.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Mishcon de Reya",
@@ -576,7 +577,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "not-announced",
     note: "The dates on the page are for an earlier round. Check the firm's page for the current window.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "ScottishPower",
