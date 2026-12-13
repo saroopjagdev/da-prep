@@ -192,7 +192,7 @@ export const WINDOWS: WindowEntry[] = [
     opensLabel: "Open now for 2027 programmes",
     note: "The page says applications are open for all 2027 apprenticeship programmes at its Scottish and English sites, screened first come first served, and that applications close when each role is filled. No closing date is given. It also says its summer 2027 early careers roles will open soon.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "EDF",
@@ -221,11 +221,11 @@ export const WINDOWS: WindowEntry[] = [
   {
     name: "Neptune North",
     source: "https://job-boards.eu.greenhouse.io/neptunenorth/jobs/4910464101",
-    state: "open",
-    closesLabel: "Likely late November or early December 2026",
-    note: "The 2027 Digital and Technology Solutions Degree Apprenticeship (September 2027 start) is advertised on Neptune North's own application page, which says applications will likely close towards the end of November or early December 2026.",
+    state: "closed",
+    closesLabel: "Closed: its application page is no longer on the job board",
+    note: "The 2027 Digital and Technology Solutions Degree Apprenticeship (September 2027 start) application page said applications would likely close in late November or early December 2026. That page is no longer on Neptune North's job board. A separate 2027 Business Administration Degree Apprenticeship in Newcastle is listed there with no dates shown.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "AWE",
@@ -235,7 +235,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "AWE's own apprenticeships page says applications are now open and to only apply to one role (the Level 6 Degree Apprenticeship advert said 12 October 2026). Check each advert for eligibility rules such as nationality and security clearance.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Saffery",
@@ -243,7 +243,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "Saffery's own vacancy list shows School Leaver Accounts Trainee (ACA) roles in Peterborough, High Wycombe and Bournemouth and School Leaver Audit Trainee (ACA) roles in Peterborough and High Wycombe, all for September 2027 (first page of the list only). No closing dates are shown.",
     confidence: "official",
-    checked: "2026-11-09",
+    checked: "2026-12-13",
   },
   {
     name: "M+A Partners",
@@ -259,7 +259,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "The page says Degree Apprenticeship opportunities in England and Graduate Apprenticeship opportunities in Scotland are now live. Intermediate, Advanced, Higher and Modern Apprenticeships open in December. No closing dates are given.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "St James's Place",
@@ -330,7 +330,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "Read from the employer's own degree-level adverts on Find an apprenticeship (the government's vacancy service), closing between 7 February 2027 and 17 February 2027. Other adverts from the same employer can have other dates, so confirm on the one you want.",
     confidence: "official",
-    checked: "2026-10-19",
+    checked: "2026-12-13",
   },
   {
     name: "Stantec",
@@ -568,7 +568,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "open",
     note: "The page says the application window for this academic year is open. It gives no dates.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     name: "Herbert Smith Freehills Kramer",
