@@ -117,7 +117,7 @@ jobs:
           # A branch only this workflow writes to, rebuilt from master every day.
           git push --force origin auto/tracker-sync
           {
-            echo "Written by the daily watcher. Every change below was proved by a source the row already cites; read the report, then merge."
+            echo "Written by the daily watcher. Every change below was proved by a source the row already cites. The workflow merges this itself once the tracker tests pass."
             echo
             cat data/watch/sync-report.md
           } > /tmp/pr-body.md
@@ -129,6 +129,14 @@ jobs:
             echo "Could not open the pull request: https://github.com/${{ github.repository }}/compare/master...auto/tracker-sync?expand=1" | tee /tmp/compare.md
             waiting=$(gh issue list --state open --search "Tracker changes ready to merge in:title" --json number -q '.[0].number // empty')
             if [ -z "$waiting" ]; then gh issue create --title "Tracker changes ready to merge" --body-file /tmp/compare.md || true; fi
+          fi
+          # The tracker tests above passed (a failure stops the job before this point), and the change is one data file that
+          # only proven rows reach. Merge it now so the site never waits on a person: this pull request sat open for 12 days
+          # once, with two closed employers still shown as open. If merging is refused (a branch rule, a conflict), say so
+          # in the job log and leave the pull request open.
+          n=$(gh pr list --head auto/tracker-sync --state open --json number -q '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh pr merge "$n" --merge || echo "Could not merge pull request $n automatically; merge it by hand."
           fi
       - name: Keep one issue listing the rows that still need a person
         env:
