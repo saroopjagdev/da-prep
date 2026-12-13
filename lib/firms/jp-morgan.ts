@@ -116,7 +116,7 @@ export const jpMorgan: FirmProfile = {
     "Business principles: exceptional client service, operational excellence, integrity, fairness and responsibility, a great team and winning culture",
     "Prep site: creativity, teamwork and humility (unverified)",
   ],
-  pay: { text: "Scotland Graduate Apprenticeships: £24,000 starting salary (2025 intake). Pay for the London and Bournemouth programmes was not published in the sources seen.", source: "https://www.hw.ac.uk/news/2024/heriot-watt-university-and-j.p.-morgan-pave-new-paths-for-graduate-apprenticeships", confidence: "official" },
+  pay: { text: "Scotland Graduate Apprenticeships: £24,000 starting salary (2025 intake). The London and Bournemouth listings give pay only as \"Competitive\".", source: "https://www.hw.ac.uk/news/2024/heriot-watt-university-and-j.p.-morgan-pave-new-paths-for-graduate-apprenticeships", confidence: "official" },
   dayToDay: [
     "Financial Services apprentices typically join operations or finance teams: checking that client trades and payments settle correctly, investigating breaks and improving processes.",
     "Digital & Technology Solutions apprentices build, test and support the bank's software.",

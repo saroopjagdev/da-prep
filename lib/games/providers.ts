@@ -46,6 +46,7 @@ const MAZARS_EARLY = "https://careers-uk.forvismazars.com/early-careers/selectio
 const MAZARS_FAQ = "https://careers-uk.forvismazars.com/faqs/";
 const NEUROSIGHT = "https://www.neurosight.io/";
 const TJ_MAZARS = "https://targetjobs.co.uk/organisations/forvis-mazars";
+const AON_FAQ = "https://www.aon.com/en/capabilities/talent-and-rewards/prepare-for-your-online-assessment";
 const AON_PRESS = "https://hrreview.co.uk/hr-news/supplier-news/new-gamified-ability-tests-are-the-first-to-appeal-to-both-recruiters-and-candidates/110796";
 
 export const GENERAL_ID = "general";
@@ -57,7 +58,7 @@ export const PROVIDERS: Provider[] = [
     summary: "Short game-like tasks that build a picture of how you work, not a right-or-wrong score.",
     whatWeKnow: [
       "Candidates play a set of short game-like tasks, usually on a laptop with a mouse or trackpad. Sources disagree on how many: up to nine or ten is commonly reported, and the employer can configure it.",
-      "Commonly described tasks include a balloon-pumping risk task, reacting to shapes, and remembering sequences. Arctic Shores does not publish a full list, so there are tasks we have not replicated.",
+      "Commonly described tasks include a balloon-pumping risk task, reacting to shapes, and remembering sequences. Arctic Shores says candidates do up to nine tasks and names none of them, so the list comes from candidate reports and some of these tasks are not replicated here.",
       "Results are reported as trait profiles compared with a group and with an employer-set benchmark, not as a score out of a total.",
       "Airbus names Arctic Shores on its own page. For other employers it is reported by candidates or prep sites only.",
     ],
@@ -82,7 +83,7 @@ export const PROVIDERS: Provider[] = [
       },
       {
         q: "Which Arctic Shores games can I practise here?",
-        a: "Our balloon, direction, tickets, security and block sequence games are original practice versions of task types people commonly describe. Arctic Shores does not publish a full list of its tasks, so there are tasks we have not copied and nothing here is the real thing.",
+        a: "Our balloon, direction, tickets, security and block sequence games are original practice versions of task types people commonly describe. Arctic Shores names none of its tasks on its own site, so these are built from what candidates describe, and nothing here is the real thing.",
       },
       {
         q: "Which employers use Arctic Shores?",
@@ -162,33 +163,48 @@ export const PROVIDERS: Provider[] = [
   {
     id: "aon",
     name: "Aon (cut-e)",
-    summary: "Gamified reasoning tests, including the switchChallenge puzzle.",
+    summary: "Aon's own page lists the tests, their timings and their task counts, offers practice tasks, and says each test has a feedback report.",
     whatWeKnow: [
-      "Aon's switchChallenge is described as a gamified test of about six minutes where you work out which 'switch' reorders a row of shapes, getting harder as you go.",
-      "It is reported as adaptive and scored on speed and accuracy. We have a simplified multiple-choice replica with the reported timing.",
+      "Aon's page for people taking its assessments lists each test with its time. switchChallenge is deductive reasoning in 6 minutes: you work out the right 4-digit sequence to get a result, and finish as many tasks as you can. Aon gives no number of tasks for it.",
+      "The same page gives the reasoning tests as numerical (12 minutes, 37 tasks), verbal (12 minutes, 49 tasks), inductive reasoning (5 minutes, 20 tasks) and mechanical reasoning (15 minutes, 24 tasks). The game-style tests it names are gridChallenge (working memory), motionChallenge (complex planning), digitChallenge (numeracy), gapChallenge (deductive-logical thinking) and chatAssess (a gamified situational judgement test).",
+      "Aon says you need only a computer with a browser and an internet connection, that there is no time limit on the explanation and example screens before each test, and that in most cases there are no more than five tests. A test cannot be paused once it starts.",
+      "Aon offers ten practice-task PDFs and screencast videos for its tests. It says each test has a feedback report and that the employer decides whether you see it. It says retests are often performed, for example at interview stage, and that data is normally deleted after 12 months.",
+      "If you need an adjustment, such as a screen magnifier or extra time for dyslexia, Aon asks you to contact the employer or test provider.",
     ],
     match: /switch ?challenge|\baon\b|cut-e/i,
     gameIds: ["switch", "grid-challenge", "digit-challenge", "motion"],
-    confidence: "multiple-candidate-reports",
-    sources: ["https://www.gameassessmentprep.com/game-based-assessments", AON_PRESS],
-    checked: "2026-11-20",
-    seoTitle: "Aon (cut-e) switchChallenge and smartPredict games: what they test and how to practise",
+    confidence: "official",
+    sources: [AON_FAQ, AON_PRESS],
+    checked: "2026-12-13",
+    seoTitle: "Aon (cut-e) tests: switchChallenge, scales and gamified games, with timings and how to practise",
     faqs: [
       {
-        q: "What is Aon smartPredict?",
-        a: "A launch press release for cut-e's gamified tests describes four games: switchChallenge (logical reasoning), digitChallenge (numeracy), motionChallenge (planning) and gridChallenge (executive attention). Which, if any, you meet depends on the employer.",
+        q: "What is Aon's switchChallenge?",
+        a: "A deductive reasoning test that Aon lists at 6 minutes. You identify the right 4-digit sequence to get the required result and finish as many tasks as you can. Aon's page gives no task count. Some prep sites say 3 minutes, so rely on your invitation.",
       },
       {
-        q: "What is switchChallenge?",
-        a: "Prep sites describe working out which 'switch' reorders a row of shapes, getting harder as you go, scored on speed and accuracy. Reports of its length vary (3 or 6 minutes), so rely on your invitation.",
+        q: "What is cut-e?",
+        a: "cut-e is the former name of Aon's assessment solutions business. Aon's page for test takers says 'Aon's Assessment Solutions (formerly cut-e)', and its scales tests (numerical, verbal, inductive and others) are the non-game family.",
       },
       {
-        q: "Are Aon's Scales tests the same thing?",
-        a: "No. Scales is the non-game family of verbal, numerical and logical reasoning tests. For those see our guide to numerical and verbal reasoning tests.",
+        q: "How long are the numerical and verbal tests?",
+        a: "Aon lists scales numerical at 12 minutes and 37 tasks, and scales verbal at 12 minutes and 49 tasks, with the instruction to finish as many as you can. Your employer chooses which tests you get, so check your invitation.",
+      },
+      {
+        q: "Does Aon offer practice?",
+        a: "Yes. Aon's page has practice-task PDFs and screencast videos, and each test starts with explanation and example screens that have no time limit.",
+      },
+      {
+        q: "Will I see my results?",
+        a: "Each Aon test has a feedback report. Whether you receive it is up to the employer, which Aon says ideally makes it available to you.",
+      },
+      {
+        q: "Can I retake an Aon test?",
+        a: "Aon says retests are often performed, for example at interview stage to confirm a result. Whether you can apply again is the employer's rule, so check its page.",
       },
       {
         q: "Can I practise Aon's games here?",
-        a: "We have one simplified multiple-choice switch puzzle with the reported timing. We do not have the other three games, and none of it is Aon's own material.",
+        a: "We have a simplified multiple-choice switch puzzle with the 6-minute timing, and practice versions of the grid, digit and motion task types. None of it is Aon's own material, so use Aon's practice tasks as well.",
       },
     ],
   },

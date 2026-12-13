@@ -76,7 +76,7 @@ export default function LiteEmployerPage({ e }: { e: LiteEmployer }) {
             {row.note && <p className="text-sm text-muted">{row.note}</p>}
           </>
         ) : (
-          <p className="text-sm text-muted">We do not have a confirmed opening or closing date for {e.name}. Check the page we read for the latest, and the closing dates below for everyone else.</p>
+          <p className="text-sm text-muted">We do not have a confirmed opening or closing date for {e.name}. Check its own page for the latest, and the closing dates below for everyone else.</p>
         )}
       </section>
 
