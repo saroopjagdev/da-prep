@@ -47,13 +47,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!firm) {
     const lite = liteBySlug(slug);
     if (!lite) return { title: "Employer not found" };
-    return pageMeta({ title: liteTitle(lite), description: liteDescription(lite), path: `/employers/${lite.slug}` });
+    return pageMeta({ title: liteTitle(lite), description: liteDescription(lite), path: `/employers/${lite.slug}`, image: { url: `/card/${lite.slug}`, alt: `${lite.name} degree apprenticeship dates` } });
   }
   const stages = firm.stages.map((s) => s.name.split(/[(:]/)[0].trim().toLowerCase()).join(", ");
   return pageMeta({
     title: `${firm.name} degree apprenticeship 2027: dates, process, tests and interview`,
     description: `${windowLine(firm.slug)} How the ${firm.name} degree apprenticeship application works: ${stages}. Entry requirements, reported questions and tips.`.trim().slice(0, 300),
     path: `/employers/${firm.slug}`,
+    image: { url: `/card/${firm.slug}`, alt: `${firm.name} degree apprenticeship dates` },
   });
 }
 

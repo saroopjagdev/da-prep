@@ -79,7 +79,11 @@ export default function Deadlines() {
         <div className="flex flex-wrap gap-3 print:hidden">
           <ShareButton title="Degree apprenticeship deadlines 2027" text="Who is open and when they close, for the 2027 degree apprenticeship intake" label="Share this page" />
           <PrintButton />
+          <Link href="/calendar" className="btn btn-secondary">Add the dates to your calendar</Link>
         </div>
+        <p className="text-sm text-muted print:hidden">
+          Teaching a class? See <Link href="/schools" className="underline">Level6 for schools</Link>.
+        </p>
       </div>
 
       <section className="space-y-3" aria-labelledby="open-now">

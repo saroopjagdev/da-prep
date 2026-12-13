@@ -11,7 +11,7 @@ export const SITE_DESCRIPTION =
  * object rather than merging it, so the site-wide fields are repeated here. `title` goes through the root
  * template, so pass it without the site name.
  */
-export function pageMeta({ title, description, path }: { title: string; description: string; path: string }): Metadata {
+export function pageMeta({ title, description, path, image }: { title: string; description: string; path: string; image?: { url: string; alt: string } }): Metadata {
   return {
     title,
     description,
@@ -23,7 +23,7 @@ export function pageMeta({ title, description, path }: { title: string; descript
       title: `${title} | ${SITE_NAME}`,
       description,
       url: path,
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: SITE_NAME }],
+      images: [{ url: image?.url ?? "/opengraph-image", width: 1200, height: 630, alt: image?.alt ?? SITE_NAME }],
     },
   };
 }
@@ -47,6 +47,8 @@ export const PUBLIC_PATHS = [
   "/timeline",
   "/opportunities",
   "/deadlines",
+  "/calendar",
+  "/schools",
   "/sectors/finance/calendar",
   "/sectors/finance/myths",
   "/faq",
