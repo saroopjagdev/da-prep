@@ -25,7 +25,7 @@ export const bt: FirmProfile = {
   ],
   entry: {
     predictedGrades: "Most apprenticeships: 5 GCSEs grade 4-9 (C or above) including English Language and Maths (Level 2 functional skills accepted as equivalent)",
-    other: "No CV needed. Starting salary £21,620-£23,810; 37.5 hours/week. Degree-level entry grades not published in the pages seen.",
+    other: "No CV needed. Starting salary £21,620-£23,810; 37.5 hours/week. BT asks for 5 GCSEs at grade 4 or above for most apprenticeships and publishes no UCAS points; each vacancy states its exact requirements.",
     source: BT_FAQ,
   },
   timeline: {

@@ -40,7 +40,7 @@ export function glance(f: FirmProfile): GlanceRow[] {
   const degrees = [...new Set(f.programmes.map((p) => p.degree && brief(p.degree).replace(/\.$/, "")).filter((d): d is string => Boolean(d)))];
   return [
     { label: "Dates", value: dates || "Not confirmed yet. Check the employer's page." },
-    { label: "Pay", value: f.pay ? brief(f.pay.text) : "Not published in the sources we found." },
+    { label: "Pay", value: f.pay ? brief(f.pay.text) : "Not published by the employer." },
     { label: "Length", value: programmeLength(f) ?? "Not stated." },
     { label: "Degree", value: degrees.length ? degrees.join("; ") : "Not stated, or no degree awarded (check the programme)." },
     { label: "Entry", value: brief(f.entry.predictedGrades ?? f.entry.ucas ?? f.entry.other ?? "Not confirmed.") },

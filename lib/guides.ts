@@ -867,7 +867,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "One employer, several levels",
         paragraphs: [
-          "Many employers run more than one level, so \"apprenticeship\" and \"degree apprenticeship\" are not interchangeable. For example, AWE lists Level 3, Levels 4 and 5, and Level 6 (degree) routes, and Leonardo lists roles from Level 2 to Level 6. An employer such as Schroders offers a two-year apprenticeship accredited at Level 3 and Level 4, and we found no degree apprenticeship on its page. Our employer pages say which level an employer offers, or that it is not stated.",
+          "Many employers run more than one level, so \"apprenticeship\" and \"degree apprenticeship\" are not interchangeable. For example, AWE lists Level 3, Levels 4 and 5, and Level 6 (degree) routes, and Leonardo lists roles from Level 2 to Level 6. An employer such as Schroders offers a two-year apprenticeship accredited at Level 3 and Level 4, and its page lists no degree apprenticeship. Our employer pages say which level an employer offers, or that it is not stated.",
         ],
       },
       {
@@ -928,7 +928,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Step 3: apply",
         paragraphs: [
-          "GOV.UK describes three steps: search for an apprenticeship, sign in or create an account, then complete and submit the application. Many vacancy pages we read say to sign in or create an account on Find an apprenticeship, then apply on the employer's own website. UCAS says you apply in the same way you apply for a normal job, with a CV and cover letter, and that each vacancy states its own deadline and start date.",
+          "GOV.UK describes three steps: search for an apprenticeship, sign in or create an account, then complete and submit the application. Many vacancy pages say to sign in or create an account on Find an apprenticeship, then apply on the employer's own website. UCAS says you apply in the same way you apply for a normal job, with a CV and cover letter, and that each vacancy states its own deadline and start date.",
         ],
       },
       {

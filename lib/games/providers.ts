@@ -57,7 +57,7 @@ export const PROVIDERS: Provider[] = [
     summary: "Short game-like tasks that build a picture of how you work, not a right-or-wrong score.",
     whatWeKnow: [
       "Candidates play a set of short game-like tasks, usually on a laptop with a mouse or trackpad. Sources disagree on how many: up to nine or ten is commonly reported, and the employer can configure it.",
-      "Commonly described tasks include a balloon-pumping risk task, reacting to shapes, and remembering sequences. Arctic Shores does not publish a full list, so there are tasks we have not replicated.",
+      "Commonly described tasks include a balloon-pumping risk task, reacting to shapes, and remembering sequences. Arctic Shores says candidates do up to nine tasks and names none of them, so the list comes from candidate reports and some of these tasks are not replicated here.",
       "Results are reported as trait profiles compared with a group and with an employer-set benchmark, not as a score out of a total.",
       "Airbus names Arctic Shores on its own page. For other employers it is reported by candidates or prep sites only.",
     ],
@@ -82,7 +82,7 @@ export const PROVIDERS: Provider[] = [
       },
       {
         q: "Which Arctic Shores games can I practise here?",
-        a: "Our balloon, direction, tickets, security and block sequence games are original practice versions of task types people commonly describe. Arctic Shores does not publish a full list of its tasks, so there are tasks we have not copied and nothing here is the real thing.",
+        a: "Our balloon, direction, tickets, security and block sequence games are original practice versions of task types people commonly describe. Arctic Shores names none of its tasks on its own site, so these are built from what candidates describe, and nothing here is the real thing.",
       },
       {
         q: "Which employers use Arctic Shores?",
