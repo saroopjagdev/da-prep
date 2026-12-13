@@ -43,15 +43,15 @@ export const WINDOWS: WindowEntry[] = [
     closesLabel: "Varies by role: some closed 26 Oct, the rest likely by 4 Jan 2027",
     note: "The page says applications are open from October until February and may close without warning. Digital, business, engineering, project management and procurement closed on 26 October. Supply chain, customer service, facilities management and quality engineering are likely to close before 4 January 2027. Some individual roles have already closed, so check the date on each listing. Assessment centres are in March 2027.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     slug: "bdo",
     opens: "2026-09-23",
-    closes: "2026-11-15",
-    note: "2027 Audit school leaver programme. Other streams have their own dates.",
+    closes: "2026-12-13",
+    note: "The 2027 Audit school leaver programme advert (Birmingham, posted 8 December 2026) says the closing date is Sunday 13 December 2026, with a start on 20 September 2027 (30 August in Edinburgh and Glasgow). Other streams have their own dates.",
     confidence: "official",
-    checked: "2026-11-09",
+    checked: "2026-12-13",
   },
   {
     slug: "barclays",
@@ -76,7 +76,7 @@ export const WINDOWS: WindowEntry[] = [
     closesLabel: "No date given; closes early if it is busy",
     note: "Deloitte's early careers programmes page gives dates only for its school programmes: Explore Work reopens in early 2027, ASPIRE opens in March 2027, Career Shapers Inspiring Women opens 23 November 2026, Inspiring Black Talent in January 2027 and Inspiring Local Talent in March 2027. The Entry Level Apprenticeship Scheme and BrightStart Apprenticeship show no dates; roles are on its job search page.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     slug: "jlr",
@@ -84,7 +84,7 @@ export const WINDOWS: WindowEntry[] = [
     closesLabel: "February or March; may close at short notice",
     note: "September 2027 start. The page says all apprenticeship programmes open in mid-February 2027, and any can close at any point at short notice depending on applications. The 2026 programmes are closed.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     slug: "bae-systems",
@@ -312,7 +312,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "not-announced",
     note: "HSBC's UK degree apprenticeship page showed no UK degree apprenticeship open for applications when we last read it, and says opening dates vary by location and programme. Check the page before you rely on it.",
     confidence: "official",
-    checked: "2026-11-30",
+    checked: "2026-12-13",
   },
   {
     slug: "aviva",
