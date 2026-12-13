@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildFeed, feedEvents, fold, isSectorParam } from "@/lib/calendar-feed";
 import { WINDOWS, opportunityRows } from "@/lib/opportunities";
+import { TITLE_FALLBACK, titleTail } from "@/lib/employer-title";
 import { cardFor } from "@/lib/share-card";
 
 const today = new Date("2026-12-13T10:00:00Z");
@@ -46,6 +47,29 @@ describe("the calendar feed", () => {
     expect(parts.length).toBeGreaterThan(1);
     for (const p of parts) expect(Buffer.byteLength(p)).toBeLessThanOrEqual(75);
     expect(parts.map((p, i) => (i ? p.slice(1) : p)).join("")).toBe(`SUMMARY:${"é".repeat(60)}`);
+  });
+});
+
+describe("employer page titles", () => {
+  it("say where applications stand, from the tracker's dates", () => {
+    const rows = opportunityRows(today).filter((r) => r.slug);
+    const open = rows.filter((r) => r.status === "open");
+    expect(open.length).toBeGreaterThan(0);
+    for (const r of open) expect(titleTail(r.slug!, today)).toMatch(/^open (now|until .+)/);
+    for (const r of rows.filter((x) => x.status === "closed")) expect(titleTail(r.slug!, today)).toBe(TITLE_FALLBACK);
+  });
+
+  it("uses the closing date as the tracker words it, when it is short", () => {
+    const dated = opportunityRows(today).find((r) => r.slug && r.status === "open" && !r.rolling && r.closes && r.closes.length <= 14);
+    if (dated) expect(titleTail(dated.slug!, today)).toBe(`open until ${dated.closes}`);
+  });
+
+  it("fall back to the topics when there is nothing to say, and never invent a date", () => {
+    expect(titleTail("no-such-employer", today)).toBe(TITLE_FALLBACK);
+    for (const r of opportunityRows(today).filter((x) => x.slug)) {
+      const tail = titleTail(r.slug!, today);
+      if (/^(opens|open until) /.test(tail)) expect(tail.endsWith(r.status === "open" ? r.closes : r.opens)).toBe(true);
+    }
   });
 });
 
