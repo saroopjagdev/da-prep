@@ -15,7 +15,7 @@ Every day (`.github/workflows/watch-employers.yml`, then `scripts/tracker-sync.m
 | 3. Changed page, unreadable page, or no earlier snapshot | none | Listed in the issue **Tracker rows to re-read**, which is rewritten daily. | A person reads the page |
 | 4. Vacancy leads (new employers, new roles) | feeds | Issue **Vacancy leads** (comments daily). | A person researches the employer |
 
-Layers 1 and 2 land in one pull request, `auto/tracker-sync`, rebuilt from master every day. Merging it takes a glance at the report in the description. Nothing is ever pushed to master by the workflow, and the PR is only opened after the opportunity tests pass on the changed file.
+Layers 1 and 2 land in one pull request, `auto/tracker-sync`, rebuilt from master every day. The workflow merges it itself once the opportunity tests pass on the changed file, so proven dates reach the site the same day (when a person had to merge it, it once sat open for 12 days with two closed employers still shown as open). It never pushes to master directly.
 
 Why this is safe: a row is only touched when the evidence is the cited source itself, a "closed" claim needs the advert page to say so (not just absence from a feed, which can fail to load; the feed is also ignored if it holds under 50 adverts or is not from today), and anything doubtful goes to a person instead.
 
@@ -24,7 +24,7 @@ Why this is safe: a row is only touched when the evidence is the cited source it
 - **Pages that block automated readers** (about 19) and pages with no stable text (news lists): the watcher cannot prove them unchanged. They sit in "Tracker rows to re-read". A person (or a monthly browser pass) reads them.
 - **First read of a new row**: the page rule compares against history, so a row needs one human read; after that it stays current while the page does not change.
 - **New employers and new roles**: research, never inference (`docs/next-steps.md`, section 1b).
-- **A page whose wording about dates did not change but whose real dates did** (for example a date inside a script-rendered widget): the sentence comparison cannot see this. It is the reason the pull request is reviewed rather than auto-merged, and why the "Tracker rows to re-read" list exists.
+- **A page whose wording about dates did not change but whose real dates did** (for example a date inside a script-rendered widget): the sentence comparison cannot see this. It is the reason the pull request used to be reviewed by hand, and why the "Tracker rows to re-read" list exists.
 
 ## Safety nets downstream
 
@@ -48,4 +48,3 @@ The workflow opens the pull request itself only if the repository allows it: **S
 ## Later options
 
 - A scheduled browser pass (monthly) over the pages that block automated readers.
-- Auto-merge the tracker pull request when it only contains layer 1 changes and the tests pass.
