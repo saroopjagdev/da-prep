@@ -29,9 +29,9 @@ describe("game provider pages", () => {
   it("does not promise a pass mark or a replica it does not have", () => {
     const neurosight = PROVIDERS.find((p) => p.id === "neurosight")!;
     const text = (neurosight.faqs ?? []).map((f) => f.a).join(" ");
-    expect(text).toMatch(/No pass mark is published/);
-    expect(text).toMatch(/not public/);
-    expect(neurosight.caution).toMatch(/not replicated/i);
+    expect(text).toMatch(/Neither firm publishes one/);
+    expect(text).toMatch(/no Neurosight practice test/i);
+    expect(neurosight.caution).toMatch(/no Neurosight practice test/i);
   });
 
   it("general preparation advice is short and non-empty", () => {
@@ -48,6 +48,6 @@ describe("sitemap", () => {
   });
   it("dates provider pages from when their sources were read", () => {
     const entry = sitemap().find((u) => u.url.endsWith("/games/provider/neurosight"));
-    expect(entry?.lastModified).toEqual(new Date("2026-11-20"));
+    expect(entry?.lastModified).toEqual(new Date("2026-12-13"));
   });
 });
