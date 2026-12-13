@@ -71,7 +71,7 @@ export const forvisMazars: FirmProfile = {
   ],
   oa: {
     provider: "Neurosight",
-    tests: [{ name: "Neurosight strengths assessment", format: "Short adaptive strengths test with warm-up items; no right answers to learn", timeMins: 6, notes: "Item count not published." }],
+    tests: [{ name: "Neurosight strengths assessment", format: "Short adaptive strengths test with warm-up items; no right answers to learn", timeMins: 5, notes: "Forvis Mazars says about five minutes and not timed. It gives you a report with your top two strengths and one area to develop." }],
     styleNotes: "Brief, decision-style based assessment, same vendor as Grant Thornton. Focus on instinctive responses, consistency and completing in one sitting.",
     source: FM_SEL,
     confidence: "official",

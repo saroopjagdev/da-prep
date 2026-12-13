@@ -42,7 +42,9 @@ const HV = "https://graduatesfirst.com/hirevue-practice-video-interviews-games";
 const TJ = "https://targetjobs.co.uk/careers-advice/cvs-applications-and-tests/graduate-job-hunters-guide-game-based-assessment";
 const GRAD = "https://www.gradcracker.com/career-centre/4/online-tests/527/gamification-in-graduate-recruitment";
 const GT = "https://www.grantthornton.co.uk/careers/early-careers/employability-hub/our-application-process/";
-const MAZARS = "https://careers-uk.forvismazars.com/jobs/selection-process/";
+const MAZARS_EARLY = "https://careers-uk.forvismazars.com/early-careers/selection-process/";
+const MAZARS_FAQ = "https://careers-uk.forvismazars.com/faqs/";
+const NEUROSIGHT = "https://www.neurosight.io/";
 const TJ_MAZARS = "https://targetjobs.co.uk/organisations/forvis-mazars";
 const AON_PRESS = "https://hrreview.co.uk/hr-news/supplier-news/new-gamified-ability-tests-are-the-first-to-appeal-to-both-recruiters-and-candidates/110796";
 
@@ -193,47 +195,54 @@ export const PROVIDERS: Provider[] = [
   {
     id: "neurosight",
     name: "Neurosight",
-    summary: "A very short adaptive strengths assessment. Its tasks are not published.",
+    summary: "A five-minute strengths assessment that Neurosight builds for each employer. Grant Thornton and Forvis Mazars use it.",
     whatWeKnow: [
-      "Grant Thornton's own process page describes a Neurosight online assessment of under five minutes: an adaptive strengths assessment that starts with warm-up items. Forvis Mazars also names it.",
-      "Neurosight does not publish its tasks, and we found no public description of them.",
+      "Neurosight is a London company that builds a short online assessment for each employer. Grant Thornton and Forvis Mazars use it for their early-careers applications.",
+      "It takes about five minutes. It starts with a few warm-up questions, it adapts to you as you answer, and Forvis Mazars says it is not timed.",
+      "It is a strengths assessment, so there are no right answers to learn. Neurosight says it looks at how you reach each decision, not only the answer you give.",
+      "Afterwards you get a personal report. Forvis Mazars says it names your top two strengths and one area to develop. Grant Thornton says it lists your top strengths with advice on using them.",
+      "Because each assessment is built for the employer, there is no single task list. What you see depends on the firm. Neurosight also names Virgin Media O2, Cognizant, Worldpay, Sellafield, Amey, Autotrader, the NHS and law firms such as Fieldfisher and Mishcon de Reya as customers.",
     ],
     caution:
-      "We have not replicated Neurosight, because its tasks are not public. The games here are general short attention and memory tasks that get you used to quick, timed screens. They are not Neurosight's.",
+      "There is no Neurosight practice test to copy, because each assessment is built for the employer. The games here are quick attention and memory tasks that get you used to short screens. They are not Neurosight's.",
     match: /neurosight/i,
     gameIds: ["flashback", "stop", "digit-span"],
     confidence: "official",
-    sources: [GT, MAZARS, TJ_MAZARS],
-    checked: "2026-11-20",
+    sources: [GT, MAZARS_EARLY, MAZARS_FAQ, NEUROSIGHT, TJ_MAZARS],
+    checked: "2026-12-13",
     seoTitle: "Neurosight assessment: what it is, how long it takes and how to practise",
     faqs: [
       {
         q: "What is the Neurosight assessment?",
-        a: "A short online assessment some firms use early in their process. Grant Thornton describes it as an adaptive strengths assessment, and Forvis Mazars says it measures the strengths that drive high performance at the firm. Neurosight does not publish its tasks.",
+        a: "A five-minute online strengths assessment. Neurosight builds each one for the employer, and Grant Thornton and Forvis Mazars use it early in their graduate and apprenticeship applications. It measures the strengths that drive high performance at that firm, and it looks at how you decide, not only what you answer.",
       },
       {
         q: "How long does the Neurosight test take?",
-        a: "The employers' own wording is about five minutes (Forvis Mazars) or under five (Grant Thornton), while TargetJobs's profile of Forvis Mazars says 6 to 8 minutes. Plan for about ten undisturbed minutes so a slow start does not matter.",
+        a: "About five minutes. Forvis Mazars says about five and Grant Thornton says under five. Forvis Mazars also says it is not timed. Do it somewhere quiet, with ten minutes free so a slow start does not matter.",
       },
       {
         q: "Can you practise for Neurosight, and does it need preparation?",
-        a: "Forvis Mazars says it requires no preparation and opens with a few warm-up questions. Because the tasks are not public we have not copied them, so there is no honest 'Neurosight practice test' to offer. The games below are general quick attention and memory tasks to get you used to short timed screens.",
+        a: "No preparation is needed. Forvis Mazars says to be yourself, read the instructions and answer honestly and instinctively, and it opens with a few warm-up questions. There is no Neurosight practice test, because each assessment is built for the employer. The games below are quick attention and memory tasks to get you used to short screens.",
       },
       {
         q: "Is there a Neurosight pass mark?",
-        a: "No pass mark is published. TargetJobs says candidates must succeed in both the application and the assessment to be invited to interview, so it acts as a stage, but the threshold is not given.",
+        a: "Neither firm publishes one. Forvis Mazars says responses are scored by rule-based algorithms, not by a person. TargetJobs says you must succeed in both the application and the assessment to be invited to interview, so treat it as a real stage.",
       },
       {
         q: "Do you get feedback after it?",
-        a: "Forvis Mazars says candidates receive a personalised feedback report on strengths and development areas. Check your own employer's wording, as other firms may differ.",
+        a: "Yes. Forvis Mazars says you get a personal report with your top two strengths and one area to develop. Grant Thornton says you get your top strengths with advice on using them.",
       },
       {
         q: "I am neurodivergent or need adjustments. What should I do?",
-        a: "Forvis Mazars says the assessment adapts to differences in decision-making style and invites candidates to get in touch about adjustments. Whatever the employer, ask before the stage rather than during it. We have not found a published retake rule, so ask the employer that too.",
+        a: "Ask before the stage. Forvis Mazars says the assessment adapts to differences in decision-making style and that you can ask for reasonable adjustments at any point, though it does not give extra time. Grant Thornton asks you to contact your recruiter with questions.",
+      },
+      {
+        q: "Can I retake it?",
+        a: "Forvis Mazars lets you apply once per academic year (September to August). Ask the firm about retakes if something goes wrong on the day, such as a technical fault.",
       },
       {
         q: "Which employers use Neurosight?",
-        a: "Grant Thornton and Forvis Mazars name it on their own pages. The list further down shows the employer guides on this site that mention it.",
+        a: "Grant Thornton and Forvis Mazars name it on their own pages. Neurosight also lists Virgin Media O2, Cognizant, Worldpay, the NHS, Sellafield, Amey, Autotrader Group, Fieldfisher, Mishcon de Reya and Womble Bond Dickinson as customers. The list further down shows the employer guides on this site that mention it.",
       },
     ],
   },
