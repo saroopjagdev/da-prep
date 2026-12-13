@@ -39,6 +39,7 @@ export const NAV_GROUPS: NavGroup[] = [
 
 /** Everything on the Guides and advice page. The menus link to that page, so these are not listed again there. */
 export const RESOURCE_LINKS: NavLink[] = [
+  { href: "/calculator", label: "Apprenticeship vs university calculator", blurb: "What you would earn and borrow on each route" },
   { href: "/sectors", label: "Sector guides", blurb: "What changes between tech, engineering, finance and more" },
   { href: "/guide", label: "Process guide", blurb: "What happens at each stage" },
   { href: "/interview-questions", label: "Reported interview questions", blurb: "Questions candidates report, by employer and type" },

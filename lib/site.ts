@@ -49,6 +49,7 @@ export const PUBLIC_PATHS = [
   "/deadlines",
   "/calendar",
   "/schools",
+  "/calculator",
   "/sectors/finance/calendar",
   "/sectors/finance/myths",
   "/faq",

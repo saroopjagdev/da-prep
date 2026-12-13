@@ -13,6 +13,7 @@ import ShareButton from "@/components/ShareButton";
 import { logoPath } from "@/lib/logos";
 import FollowBox from "@/components/FollowBox";
 import { alertKey } from "@/lib/alerts";
+import { titleTail } from "@/lib/employer-title";
 import { opportunityRows } from "@/lib/opportunities";
 import { articleLd, breadcrumbLd } from "@/lib/seo";
 import { pageMeta } from "@/lib/site";
@@ -51,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
   const stages = firm.stages.map((s) => s.name.split(/[(:]/)[0].trim().toLowerCase()).join(", ");
   return pageMeta({
-    title: `${firm.name} degree apprenticeship 2027: dates, process, tests and interview`,
+    title: `${firm.name} degree apprenticeship 2027: ${titleTail(firm.slug)}`,
     description: `${windowLine(firm.slug)} How the ${firm.name} degree apprenticeship application works: ${stages}. Entry requirements, reported questions and tips.`.trim().slice(0, 300),
     path: `/employers/${firm.slug}`,
     image: { url: `/card/${firm.slug}`, alt: `${firm.name} degree apprenticeship dates` },
