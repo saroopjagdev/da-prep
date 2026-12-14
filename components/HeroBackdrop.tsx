@@ -6,9 +6,18 @@ import ScoreRing from "@/components/ScoreRing";
 
 const TEAL = "0, 126, 130";
 
-type CardProps = { className: string; children: React.ReactNode };
-const Card = ({ className, children }: CardProps) => (
-  <div className={`float-card absolute w-[188px] rounded-xl border border-line bg-white/95 p-3 shadow-[0_14px_34px_-16px_rgba(27,40,41,0.35)] ${className}`}>{children}</div>
+type CardProps = { side: "l" | "r"; d: number; top: string; className?: string; children: React.ReactNode };
+/**
+ * Cards sit on a wide ring around the headline block. `d` is how far the card's centre is from the page's centre line; it is
+ * capped (50vw - 140px) so on narrower wide screens the card keeps a margin from the edge instead of hugging it.
+ */
+const Card = ({ side, d, top, className = "", children }: CardProps) => (
+  <div
+    style={{ left: `calc(50% ${side === "l" ? "-" : "+"} min(${d}px, 50vw - 140px))`, top }}
+    className={`float-card absolute w-[188px] -translate-x-1/2 rounded-xl border border-line bg-white/95 p-3 shadow-[0_14px_34px_-16px_rgba(27,40,41,0.35)] ${className}`}
+  >
+    {children}
+  </div>
 );
 const Label = ({ children }: { children: React.ReactNode }) => (
   <p className="text-[10px] font-bold uppercase tracking-wide text-muted">{children}</p>
@@ -31,13 +40,13 @@ export default function HeroBackdrop() {
 
       <div className="hidden xl:block">
         {/* Left side */}
-        <Card className="float-a left-[1.5%] top-[5%] -rotate-3">
+        <Card side="l" d={440} top="3%" className="float-a -rotate-3">
           <div className="flex items-center gap-3">
             <ScoreRing value={72} size={52} label="of 100" />
             <p className="text-xs font-semibold leading-snug">Barclays mock interview marked</p>
           </div>
         </Card>
-        <Card className="float-b left-[5%] top-[23%] rotate-2">
+        <Card side="l" d={500} top="20%" className="float-b rotate-2">
           <Label>Numerical · Q4 of 10</Label>
           <p className="mt-1 text-xs font-semibold leading-snug">Revenue rose from £240k to £288k. What was the % increase?</p>
           <div className="mt-2 grid grid-cols-4 gap-1 text-[10px] font-bold">
@@ -48,7 +57,7 @@ export default function HeroBackdrop() {
             ))}
           </div>
         </Card>
-        <Card className="float-c left-[2%] top-[41%] -rotate-2">
+        <Card side="l" d={520} top="38%" className="float-c -rotate-2">
           <Label>Rolls-Royce</Label>
           <p className="text-sm font-bold">Stage 3 of 5</p>
           <div className="mt-1.5 flex gap-1">
@@ -58,7 +67,7 @@ export default function HeroBackdrop() {
           </div>
           <p className="mt-1.5 text-[11px] text-muted">Assessment centre next</p>
         </Card>
-        <Card className="float-d left-[6%] top-[58%] rotate-3">
+        <Card side="l" d={515} top="56%" className="float-d rotate-3">
           <div className="flex items-center justify-between">
             <Label>Video interview</Label>
             <span className="flex items-center gap-1 text-[10px] font-bold text-coral-600">
@@ -68,19 +77,19 @@ export default function HeroBackdrop() {
           <p className="mt-1 text-xs font-semibold leading-snug">Tell us about a time you worked in a team.</p>
           <p className="mt-1.5 font-mono text-xs text-muted">0:48 left</p>
         </Card>
-        <Card className="float-e left-[1.5%] top-[75%] -rotate-3">
+        <Card side="l" d={500} top="73%" className="float-e -rotate-3">
           <Label>Practice test</Label>
           <p className="text-sm font-bold">7 of 10 correct</p>
           <p className="text-[11px] text-muted">Working shown for every answer</p>
         </Card>
 
         {/* Right side */}
-        <Card className="float-b right-[1.5%] top-[6%] rotate-3">
+        <Card side="r" d={440} top="4%" className="float-b rotate-3">
           <Label>Tracker</Label>
           <p className="text-sm font-bold">HSBC</p>
           <span className="mt-1 inline-block rounded-full bg-mint-50 px-2 py-0.5 text-[11px] font-bold text-mint-600">Open now</span>
         </Card>
-        <Card className="float-c right-[5%] top-[22%] -rotate-2">
+        <Card side="r" d={500} top="21%" className="float-c -rotate-2">
           <div className="flex items-center justify-between">
             <Label>CV review</Label>
             <span className="rounded bg-sun-50 px-1.5 py-0.5 text-[10px] font-bold text-sun-600">68 / 100</span>
@@ -90,7 +99,7 @@ export default function HeroBackdrop() {
           </p>
           <p className="mt-1 text-[11px] text-muted">Add a number: how many members?</p>
         </Card>
-        <Card className="float-d right-[2%] top-[40%] rotate-2">
+        <Card side="r" d={520} top="39%" className="float-d rotate-2">
           <Label>Situational judgement</Label>
           <p className="mt-1 text-xs font-semibold leading-snug">Which response is most effective?</p>
           <div className="mt-2 flex gap-1 text-[10px] font-bold">
@@ -101,12 +110,12 @@ export default function HeroBackdrop() {
             ))}
           </div>
         </Card>
-        <Card className="float-e right-[6%] top-[57%] -rotate-3">
+        <Card side="r" d={515} top="57%" className="float-e -rotate-3">
           <Label>Deadline alert</Label>
           <p className="text-sm font-bold">Closing in 6 days</p>
           <p className="text-[11px] text-muted">An employer you are following</p>
         </Card>
-        <Card className="float-a right-[1.5%] top-[74%] rotate-2">
+        <Card side="r" d={500} top="74%" className="float-a rotate-2">
           <Label>Practice game</Label>
           <p className="text-sm font-bold">Balloon: 14 pumps</p>
           <p className="text-[11px] text-muted">Like the games employers use</p>
