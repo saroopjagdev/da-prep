@@ -37,12 +37,12 @@ export default function HeroBackdrop() {
       {/* Dots across the whole hero: grey everywhere, with teal dots laid over them that fade out gradually away from the headline */}
       <div
         className="absolute inset-0"
-        style={{ backgroundImage: `radial-gradient(rgba(27, 40, 41, 0.22) 1.3px, transparent 1.3px)`, backgroundSize: "20px 20px" }}
+        style={{ backgroundImage: `radial-gradient(rgba(27, 40, 41, 0.085) 1.2px, transparent 1.2px)`, backgroundSize: "20px 20px" }}
       />
       <div
         className="absolute inset-0"
         style={{
-          backgroundImage: `radial-gradient(rgba(${TEAL}, 0.75) 1.3px, transparent 1.3px)`,
+          backgroundImage: `radial-gradient(rgba(${TEAL}, 0.26) 1.2px, transparent 1.2px)`,
           backgroundSize: "20px 20px",
           WebkitMaskImage:
             "radial-gradient(ellipse 72% 56% at 50% 26%, #000 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.55) 40%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.08) 78%, transparent 92%)",

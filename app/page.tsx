@@ -155,10 +155,9 @@ export default function Home() {
         <section className="mx-auto max-w-6xl space-y-24 px-4 py-20" aria-labelledby="ways">
 <Reveal>
             <div className="space-y-3 text-center">
-              <h2 id="ways" className="card-title text-3xl sm:text-5xl">
-                Four ways Level6 gets you ahead
+              <h2 id="ways" className="card-title text-4xl sm:text-6xl lg:text-7xl">
+                <span className="highlight">Four ways</span> Level6 gets you ahead
               </h2>
-              <p className="lead mx-auto max-w-xl">From finding the right employer to walking into the final interview.</p>
             </div>
           </Reveal>
 
