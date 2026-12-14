@@ -91,12 +91,14 @@ body {
     background-size: 18px 18px;
     background-color: #fff;
   }
-  /* Wavy highlighter underline on one phrase of a headline. */
-  .squiggle {
-    text-decoration: underline wavy var(--color-pop-500);
-    text-decoration-thickness: 0.07em;
-    text-underline-offset: 0.18em;
-    text-decoration-skip-ink: none;
+  /* Highlighter-pen swipe in a light, bright teal behind one phrase of a headline. The text stays dark, so it reads clearly. */
+  .highlight {
+    background-image: linear-gradient(transparent 40%, rgba(56, 200, 205, 0.42) 40%, rgba(56, 200, 205, 0.42) 92%, transparent 92%);
+    border-radius: 0.12em;
+    padding: 0 0.14em;
+    margin: 0 -0.14em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
   .card {
     background: #fff;

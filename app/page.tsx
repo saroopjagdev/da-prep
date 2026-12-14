@@ -83,7 +83,7 @@ export default function Home() {
               Free for UK degree apprenticeship applicants
             </p>
             <h1 className="mt-6 text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
-              Know every stage <span className="squiggle">before you apply</span>
+              Know every stage <span className="highlight">before you apply</span>
             </h1>
             <p className="lead mx-auto mt-6 max-w-2xl text-lg sm:text-xl">
               Employer-style tests, mock interviews marked against published behaviours, and a live tracker of who is open now.
