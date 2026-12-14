@@ -284,7 +284,7 @@ export default function Home() {
 
         {/* Plans */}
         <section className="mx-auto max-w-6xl space-y-8 px-4 py-20" aria-labelledby="plans">
-          <h2 id="plans" className="card-title text-center text-3xl sm:text-4xl">Free to start. Pro if you want more.</h2>
+          <h2 id="plans" className="card-title text-center text-3xl sm:text-4xl"><span className="highlight">Free to start</span>. Pro if you want more.</h2>
           <div className="grid gap-5 md:grid-cols-3">
             <div className="card space-y-2 p-5">
               <h3 className="section-title">No account</h3>
