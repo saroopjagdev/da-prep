@@ -1,6 +1,6 @@
 import ScoreRing from "@/components/ScoreRing";
 
-// Decorative background for the landing hero: dots across the whole hero, grey at the outside and teal at the centre, with product cards floating at the
+// Decorative background for the landing hero: a soft teal wash behind the headline, with product cards floating at the
 // edges. Everything here is aria-hidden and pointer-events-none, and the cards only show on wide screens (xl and up),
 // where the sides are empty. The floating motion lives in globals.css and stops under prefers-reduced-motion.
 
@@ -32,22 +32,6 @@ export default function HeroBackdrop() {
         className="absolute inset-0"
         style={{
           background: `radial-gradient(70% 48% at 50% 24%, rgba(${TEAL}, 0.15) 0%, rgba(${TEAL}, 0.09) 35%, rgba(${TEAL}, 0.035) 62%, transparent 85%)`,
-        }}
-      />
-      {/* Dots across the whole hero: grey everywhere, with teal dots laid over them that fade out gradually away from the headline */}
-      <div
-        className="absolute inset-0"
-        style={{ backgroundImage: `radial-gradient(rgba(27, 40, 41, 0.085) 1.2px, transparent 1.2px)`, backgroundSize: "20px 20px" }}
-      />
-      <div
-        className="absolute inset-0"
-        style={{
-          backgroundImage: `radial-gradient(rgba(${TEAL}, 0.26) 1.2px, transparent 1.2px)`,
-          backgroundSize: "20px 20px",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 72% 56% at 50% 26%, #000 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.55) 40%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.08) 78%, transparent 92%)",
-          maskImage:
-            "radial-gradient(ellipse 72% 56% at 50% 26%, #000 0%, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.55) 40%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.08) 78%, transparent 92%)",
         }}
       />
 
