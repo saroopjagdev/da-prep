@@ -81,6 +81,15 @@ export default function FollowBox({ employerKey, name, path, placement }: { empl
       <div className="space-y-0.5">
         <p className="font-semibold">Get an email when {name} opens or closes</p>
         <p className="text-sm text-muted">Free. We email you when applications open, and a week before they close.</p>
+        {!user && (
+          <p className="text-sm text-muted">
+            No account?{" "}
+            <Link href="/calendar" className="underline" onClick={() => track("calendar_prompt_click", { label: placement })}>
+              Add every date to your calendar instead
+            </Link>
+            .
+          </p>
+        )}
         {error && (
           <p role="alert" className="text-sm text-coral-600">
             {error}

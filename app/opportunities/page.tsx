@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import CalendarPrompt from "@/components/CalendarPrompt";
 import JsonLd from "@/components/JsonLd";
 import OpportunitiesApp from "@/components/OpportunitiesApp";
 import { opportunityRows } from "@/lib/opportunities";
@@ -24,6 +25,7 @@ export default function Opportunities() {
         <h1 className="page-title">Opportunities tracker</h1>
         <p className="max-w-3xl text-muted">Who is open, opening soon or closed. Set your status on any employer to track it.</p>
       </div>
+      <CalendarPrompt placement="tracker" />
       {/* useSearchParams (for ?mine= and ?q=) needs a Suspense boundary so the page can still be prerendered. */}
       <Suspense>
         <OpportunitiesApp rows={rows} />
