@@ -460,3 +460,33 @@ html:not([data-returning="1"]) .home-dashboard {
 .game-dark .bg-mint-50 {
   background: rgba(255, 255, 255, 0.06);
 }
+
+/* Gentle floating motion for the decorative product cards in the landing hero. Each variant drifts a little differently. */
+@keyframes float-a {
+  from { transform: translateY(0) rotate(var(--r, 0deg)); }
+  to { transform: translateY(-14px) rotate(var(--r, 0deg)); }
+}
+@keyframes float-b {
+  from { transform: translateY(-8px) translateX(0); }
+  to { transform: translateY(10px) translateX(6px); }
+}
+@keyframes float-c {
+  from { transform: translateY(6px) translateX(-4px); }
+  to { transform: translateY(-12px) translateX(4px); }
+}
+@keyframes float-d {
+  from { transform: translateY(-10px); }
+  to { transform: translateY(8px); }
+}
+@keyframes float-e {
+  from { transform: translateY(4px) translateX(5px); }
+  to { transform: translateY(-10px) translateX(-5px); }
+}
+.float-a { animation: float-a 7s ease-in-out infinite alternate; }
+.float-b { animation: float-b 8.5s ease-in-out infinite alternate; animation-delay: -2s; }
+.float-c { animation: float-c 9s ease-in-out infinite alternate; animation-delay: -4s; }
+.float-d { animation: float-d 6.5s ease-in-out infinite alternate; animation-delay: -1s; }
+.float-e { animation: float-e 8s ease-in-out infinite alternate; animation-delay: -3s; }
+@media (prefers-reduced-motion: reduce) {
+  .float-a, .float-b, .float-c, .float-d, .float-e { animation: none; }
+}

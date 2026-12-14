@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FirmMarquee, { type MarqueeFirm } from "@/components/FirmMarquee";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroSignup from "@/components/HeroSignup";
 import HomeSwitch from "@/components/HomeSwitch";
 import Icon from "@/components/Icon";
@@ -77,8 +78,9 @@ export default function Home() {
 
       <div className="landing">
         {/* Hero */}
-        <section className="hero-dots border-b border-line">
-          <div className="mx-auto max-w-6xl px-4 pb-10 pt-16 text-center sm:pt-24">
+        <section className="relative overflow-hidden border-b border-line bg-white">
+          <HeroBackdrop />
+          <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-16 text-center sm:pt-24">
             <h1 className="text-balance text-5xl font-bold leading-[1.03] tracking-tight sm:text-7xl lg:text-8xl">
               Know every stage <span className="highlight">before you apply</span>
             </h1>
@@ -96,7 +98,7 @@ export default function Home() {
           </div>
 
           {/* Product preview */}
-          <div className="mx-auto max-w-3xl px-4 pb-16">
+          <div className="relative mx-auto max-w-3xl px-4 pb-16">
             <div className="rounded-2xl bg-brand-50 p-3 ring-1 ring-brand-100 sm:p-4">
               <div className="overflow-hidden rounded-xl border border-line bg-white shadow-[0_18px_40px_-20px_rgba(27,40,41,0.35)]">
                 <div className="flex items-center justify-between border-b border-line bg-soft px-4 py-2.5 text-xs font-semibold text-muted">
