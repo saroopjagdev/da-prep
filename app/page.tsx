@@ -78,11 +78,8 @@ export default function Home() {
       <div className="landing">
         {/* Hero */}
         <section className="hero-dots border-b border-line">
-          <div className="mx-auto max-w-4xl px-4 pb-10 pt-16 text-center sm:pt-24">
-            <p className="mx-auto w-fit rounded-full border border-line bg-white px-4 py-1.5 text-xs font-semibold text-muted">
-              Free for UK degree apprenticeship applicants
-            </p>
-            <h1 className="mt-6 text-balance text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
+          <div className="mx-auto max-w-5xl px-4 pb-10 pt-16 text-center sm:pt-24">
+            <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
               Know every stage <span className="highlight">before you apply</span>
             </h1>
             <p className="lead mx-auto mt-6 max-w-2xl text-lg sm:text-xl">
@@ -96,7 +93,6 @@ export default function Home() {
                 See who is open now
               </Link>
             </div>
-            <p className="mt-4 text-sm text-muted">No card needed. The tracker and every employer guide are free to browse.</p>
           </div>
 
           {/* Product preview */}
