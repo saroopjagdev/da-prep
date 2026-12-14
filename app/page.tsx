@@ -262,9 +262,7 @@ export default function Home() {
         {/* Employer guides */}
         <section className="band border-y border-line">
           <div className="mx-auto max-w-3xl space-y-8 px-4 py-20 text-center">
-            <h2 className="card-title text-3xl sm:text-4xl">
-              {countLabel(stats.pages)} employer guides, {stats.guides} of them stage by stage
-            </h2>
+            <h2 className="card-title text-3xl sm:text-4xl">{countLabel(stats.pages)} employer guides</h2>
             <p className="lead">What each employer tests, in what order, and what candidates say about it: online tests, video interviews, assessment centres and final interviews.</p>
             <Link href="/opportunities?guides=1" className="btn btn-primary !px-7 !py-3">
               Browse employer guides
