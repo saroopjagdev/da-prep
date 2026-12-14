@@ -195,15 +195,13 @@ test("opportunities: set my status from the row dropdown, add notes, and it surv
   await expect(page.locator("tbody tr").filter({ hasText: "UBS" }).getByLabel("My status for UBS")).toHaveValue("Applied");
 });
 
-test("the My tracker menu link works from the page you are already on", async ({ page, isMobile }) => {
-  test.skip(isMobile, "the dropdown menu is the desktop navigation");
+test("the My tracker button on the tracker page shows only the employers you have set a status for", async ({ page }) => {
   await signedIn(page);
   await page.goto("/opportunities");
   await clearRuns(page);
   await page.reload();
   await page.locator("tbody tr").filter({ hasText: "Barclays" }).first().getByLabel("My status for Barclays").selectOption("Interested");
-  await page.getByRole("navigation").getByRole("link", { name: "Tracker", exact: true }).first().hover();
-  await page.getByRole("link", { name: /My tracker/ }).first().click();
+  await page.getByRole("button", { name: /My tracker/ }).click();
   await expect(page.getByRole("button", { name: /My tracker/ })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByLabel(/My status for/)).toHaveCount(1);
 });
@@ -940,16 +938,16 @@ test("after creating an account the form says what to do next, with an inbox lin
   await expect(page.getByRole("button", { name: "Create free account" })).toBeVisible();
 });
 
-test("the header puts Tracker, Pricing, FAQ and sign-in up front, and the old confusing groups are gone", async ({ page, isMobile }) => {
+test("the header has five clear items with Log in and Sign up beside them, and the old confusing groups are gone", async ({ page, isMobile }) => {
   test.skip(isMobile, "the dropdowns are the desktop navigation");
   await page.goto("/");
   const nav = page.getByRole("navigation").first();
-  for (const name of ["Tracker", "Practise", "Learn", "Pricing", "FAQ"]) await expect(nav.getByRole("link", { name, exact: true }).first()).toBeVisible();
-  for (const name of ["Prepare", "My prep", "Employers", "Home"]) await expect(nav.getByRole("link", { name, exact: true })).toHaveCount(0);
+  for (const name of ["Tracker", "Employers", "Practise", "Learn", "Pricing"]) await expect(nav.getByRole("link", { name, exact: true }).first()).toBeVisible();
+  for (const name of ["Prepare", "My prep", "Home"]) await expect(nav.getByRole("link", { name, exact: true })).toHaveCount(0);
   await expect(nav.getByRole("link", { name: "Log in" })).toBeVisible();
   await expect(nav.getByRole("link", { name: "Sign up free" })).toBeVisible();
   await nav.getByRole("link", { name: "Practise", exact: true }).first().hover();
-  await expect(page.getByRole("link", { name: /Stories bank/ }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Progress and stories/ }).first()).toBeVisible();
 });
 
 test("the plans page puts the payment form first, with who Pro is for and the feedback example below it", async ({ page }) => {

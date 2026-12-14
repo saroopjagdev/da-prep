@@ -78,8 +78,8 @@ export default function Home() {
       <div className="landing">
         {/* Hero */}
         <section className="hero-dots border-b border-line">
-          <div className="mx-auto max-w-5xl px-4 pb-10 pt-16 text-center sm:pt-24">
-            <h1 className="text-balance text-5xl font-bold leading-[1.05] tracking-tight sm:text-7xl">
+          <div className="mx-auto max-w-6xl px-4 pb-10 pt-16 text-center sm:pt-24">
+            <h1 className="text-balance text-5xl font-bold leading-[1.03] tracking-tight sm:text-7xl lg:text-8xl">
               Know every stage <span className="highlight">before you apply</span>
             </h1>
             <p className="lead mx-auto mt-6 max-w-2xl text-lg sm:text-xl">
