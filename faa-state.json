@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13",
+ "checked": "2026-12-14",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -1391,6 +1391,16 @@
    "posted": "2026-11-18",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064869"
   },
+  "2000064873": {
+   "id": "2000064873",
+   "employer": "MAGNUM ICC UK LTD ",
+   "title": "Level 6 Food Industry Technologist Apprenticeship",
+   "level": "6",
+   "location": "Sharnbrook Bedfordshire MK44",
+   "deadline": "2027-02-12",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064873"
+  },
   "2000064874": {
    "id": "2000064874",
    "employer": "Arcadis",
@@ -1931,6 +1941,16 @@
    "posted": "2026-12-10",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067898"
   },
+  "2000067924": {
+   "id": "2000067924",
+   "employer": "Fisher Care Group Ltd",
+   "title": "Registered Nurse Degree Apprenticeship",
+   "level": "6",
+   "location": "Whitby YO21 +1 more",
+   "deadline": "2027-01-05",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067924"
+  },
   "2000067935": {
    "id": "2000067935",
    "employer": "JACOBS U.K. LIMITED",
@@ -2151,16 +2171,6 @@
    "posted": "2026-12-11",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068240"
   },
-  "2000068254": {
-   "id": "2000068254",
-   "employer": "AtkinsRéalis",
-   "title": "Electro-Mechanical Engineer Degree Apprentice – Transportation – Swindon",
-   "level": "6",
-   "location": "Swindon SN1",
-   "deadline": "2027-02-25",
-   "posted": "2026-12-11",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068254"
-  },
   "2000068258": {
    "id": "2000068258",
    "employer": "Forestry Commission",
@@ -2230,6 +2240,306 @@
    "deadline": "2027-02-25",
    "posted": "2026-12-11",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068272"
+  },
+  "2000068296": {
+   "id": "2000068296",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice - Ground Engineering",
+   "level": "6",
+   "location": "Birmingham B4",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068296"
+  },
+  "2000068297": {
+   "id": "2000068297",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice - Pavement Engineering",
+   "level": "6",
+   "location": "Leeds LS11",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068297"
+  },
+  "2000068299": {
+   "id": "2000068299",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice - Ground Engineering",
+   "level": "6",
+   "location": "Bristol BS2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068299"
+  },
+  "2000068300": {
+   "id": "2000068300",
+   "employer": "INVICTUS EDUCATION TRUST",
+   "title": "Digital Marketing Apprentice",
+   "level": "6",
+   "location": "Kinver DY7",
+   "deadline": "2026-12-21",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068300"
+  },
+  "2000068303": {
+   "id": "2000068303",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice - Ground Engineering",
+   "level": "6",
+   "location": "Manchester M2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068303"
+  },
+  "2000068304": {
+   "id": "2000068304",
+   "employer": "CLEGG CONSTRUCTION LIMITED",
+   "title": "Apprentice Construction Quantity Surveyor",
+   "level": "6",
+   "location": "The Lace Market NG1",
+   "deadline": "2027-02-27",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068304"
+  },
+  "2000068308": {
+   "id": "2000068308",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Geoscience Apprentice - Ground Engineering",
+   "level": "6",
+   "location": "Birmingham B4",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068308"
+  },
+  "2000068312": {
+   "id": "2000068312",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Sustainability Consultant Apprentice",
+   "level": "6",
+   "location": "Birmingham B4",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068312"
+  },
+  "2000068314": {
+   "id": "2000068314",
+   "employer": "CLEGG CONSTRUCTION LIMITED",
+   "title": "Apprentice Construction Estimator",
+   "level": "6",
+   "location": "The Lace Market NG1",
+   "deadline": "2027-02-27",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068314"
+  },
+  "2000068320": {
+   "id": "2000068320",
+   "employer": "Monaghans",
+   "title": "Trainee Quantity Surveyor Apprentice",
+   "level": "6",
+   "location": "Sheffield S4",
+   "deadline": "2027-03-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068320"
+  },
+  "2000068327": {
+   "id": "2000068327",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Information Management Apprentice",
+   "level": "6",
+   "location": "London SE1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068327"
+  },
+  "2000068341": {
+   "id": "2000068341",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Carbon Consultant Apprentice",
+   "level": "6",
+   "location": "London SE1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068341"
+  },
+  "2000068344": {
+   "id": "2000068344",
+   "employer": "E.ON UK PLC",
+   "title": "Data Scientist Degree Apprenticeship",
+   "level": "6",
+   "location": "Nottingham NG1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068344"
+  },
+  "2000068349": {
+   "id": "2000068349",
+   "employer": "E.ON UK PLC",
+   "title": "Digital and Technology Solutions Professional (Software Engineering) Level 6 Degree Apprenticeship",
+   "level": "6",
+   "location": "Nottingham NG1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068349"
+  },
+  "2000068358": {
+   "id": "2000068358",
+   "employer": "VE3 GLOBAL LTD",
+   "title": "Apprentice Software Engineer",
+   "level": "6",
+   "location": "Maidenhead SL6",
+   "deadline": "2027-01-15",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068358"
+  },
+  "2000068359": {
+   "id": "2000068359",
+   "employer": "AtkinsRéalis",
+   "title": "Project Manager Degree Apprentice - Defence - Bristol",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068359"
+  },
+  "2000068361": {
+   "id": "2000068361",
+   "employer": "E.ON UK PLC",
+   "title": "Accountancy Professional Apprenticeship",
+   "level": "7",
+   "location": "Nottingham NG1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068361"
+  },
+  "2000068366": {
+   "id": "2000068366",
+   "employer": "AtkinsRéalis",
+   "title": "Project Manager Degree Apprentice - Buildings and Places - Bristol",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068366"
+  },
+  "2000068367": {
+   "id": "2000068367",
+   "employer": "AMAZON UK SERVICES LTD.",
+   "title": "Sales Apprentice (42-month Fixed Term Contract)",
+   "level": "6",
+   "location": "London EC2A",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068367"
+  },
+  "2000068370": {
+   "id": "2000068370",
+   "employer": "AMAZON UK SERVICES LTD.",
+   "title": "Finance Apprentice (Fixed Term Contract)",
+   "level": "7",
+   "location": "Manchester M4",
+   "deadline": "2027-02-01",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068370"
+  },
+  "2000068384": {
+   "id": "2000068384",
+   "employer": "OVE ARUP & PARTNERS INTERNATIONAL LIMITED",
+   "title": "Electrical Engineering, Apprenticeship Level 6",
+   "level": "6",
+   "location": "London W1T",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068384"
+  },
+  "2000068400": {
+   "id": "2000068400",
+   "employer": "AtkinsRéalis",
+   "title": "Electro-Mechanical Engineer Degree Apprentice – Transportation – Swindon",
+   "level": "6",
+   "location": "Swindon SN1",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068400"
+  },
+  "2000068402": {
+   "id": "2000068402",
+   "employer": "AtkinsRéalis",
+   "title": "Building Surveyor Degree Apprentice - Buildings and Places - Nottingham",
+   "level": "6",
+   "location": "Nottingham NG1",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068402"
+  },
+  "2000068417": {
+   "id": "2000068417",
+   "employer": "AtkinsRéalis",
+   "title": "Building Surveyor Degree Apprentice - Buildings and Places - Leeds",
+   "level": "6",
+   "location": "Thorpe Park LS15",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068417"
+  },
+  "2000068420": {
+   "id": "2000068420",
+   "employer": "AtkinsRéalis",
+   "title": "Quantity Surveyor Degree Apprentice - Buildings and Places - Epsom",
+   "level": "6",
+   "location": "Ashley Road KT18",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068420"
+  },
+  "2000068433": {
+   "id": "2000068433",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice",
+   "level": "6",
+   "location": "London SE1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068433"
+  },
+  "2000068439": {
+   "id": "2000068439",
+   "employer": "AtkinsRéalis",
+   "title": "Construction Site Manager Degree Apprentice - Buildings and Places - Newcastle",
+   "level": "6",
+   "location": "Newcastle Business Park NE4",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068439"
+  },
+  "2000068444": {
+   "id": "2000068444",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice",
+   "level": "6",
+   "location": "Manchester M2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068444"
+  },
+  "2000068446": {
+   "id": "2000068446",
+   "employer": "AtkinsRéalis",
+   "title": "Construction Site Manager Degree Apprentice - Buildings and Places - Manchester",
+   "level": "6",
+   "location": "3 New York Street M1",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068446"
+  },
+  "2000068450": {
+   "id": "2000068450",
+   "employer": "AtkinsRéalis",
+   "title": "Construction Site Manager Degree Apprentice - Buildings and Places - Leeds",
+   "level": "6",
+   "location": "Thorpe Park LS15",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-14",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068450"
   }
  }
 }
