@@ -6,7 +6,7 @@ import Icon from "@/components/Icon";
 import ScoreRing from "@/components/ScoreRing";
 import StudentComments from "@/components/StudentComments";
 import { FIRMS } from "@/lib/firms";
-import { homeStats, openNow } from "@/lib/home";
+import { countLabel, homeStats, openNow } from "@/lib/home";
 import { logoPath } from "@/lib/logos";
 import { BONUS_EXTRA, FREE_PRACTICE, PASS_PLAN, PRO_PLAN, passOffered } from "@/lib/plans";
 
@@ -132,7 +132,7 @@ export default function Home() {
         </section>
 
         <div className="pt-10">
-          <FirmMarquee firms={bannerFirms()} />
+          <FirmMarquee firms={bannerFirms()} total={countLabel(stats.pages)} />
         </div>
 
         {/* Live proof: who is open right now */}
@@ -262,7 +262,9 @@ export default function Home() {
         {/* Employer guides */}
         <section className="band border-y border-line">
           <div className="mx-auto max-w-3xl space-y-8 px-4 py-20 text-center">
-            <h2 className="card-title text-3xl sm:text-4xl">{stats.guides} employer guides, stage by stage</h2>
+            <h2 className="card-title text-3xl sm:text-4xl">
+              {countLabel(stats.pages)} employer guides, {stats.guides} of them stage by stage
+            </h2>
             <p className="lead">What each employer tests, in what order, and what candidates say about it: online tests, video interviews, assessment centres and final interviews.</p>
             <Link href="/opportunities?guides=1" className="btn btn-primary !px-7 !py-3">
               Browse employer guides

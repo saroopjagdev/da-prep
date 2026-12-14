@@ -9,12 +9,18 @@ import type { SectorId } from "@/lib/sectors";
 /** Depth numbers for the landing page. All counted from the data, none typed in. */
 export function homeStats() {
   return {
+    /** Employers with a full stage-by-stage guide. */
     guides: FIRMS.filter((f) => f.slug !== "civil-service-fast-track").length,
+    /** Every employer with a page on the Employers page: the full guides plus the shorter pages. */
+    pages: opportunityRows().filter((r) => r.pageSlug).length,
     mocks: ALL_MOCKS.length,
     tests: TESTS.length,
     employers: opportunityRows().length,
   };
 }
+
+/** A count for display: exact below 100, then "100+" so a growing number never looks falsely precise. */
+export const countLabel = (n: number) => (n >= 100 ? "100+" : String(n));
 
 export type OpenNow = Pick<OpportunityRow, "name" | "slug" | "sectors" | "closes" | "closesIso" | "rolling" | "hasMock" | "template">;
 

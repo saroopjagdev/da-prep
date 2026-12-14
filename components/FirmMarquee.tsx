@@ -21,7 +21,7 @@ function Tile({ f, hidden }: { f: MarqueeFirm; hidden?: boolean }) {
 }
 
 /** A slowly sliding row of employers we cover. Pauses on hover or focus; still and scrollable for people who prefer reduced motion. */
-export default function FirmMarquee({ firms }: { firms: MarqueeFirm[] }) {
+export default function FirmMarquee({ firms, total }: { firms: MarqueeFirm[]; total: string }) {
   return (
     <section aria-label="Employers we cover" className="mx-auto max-w-6xl px-4 pb-10">
       <p className="mb-3 text-center text-xs font-bold uppercase tracking-wider text-muted">Employers we cover</p>
@@ -37,7 +37,7 @@ export default function FirmMarquee({ firms }: { firms: MarqueeFirm[] }) {
       </div>
       <p className="mt-3 text-center text-sm">
         <Link href="/employers" className="font-semibold underline underline-offset-2">
-          See all {firms.length} employer guides
+          See all {total} employer guides
         </Link>
       </p>
     </section>
