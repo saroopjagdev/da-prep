@@ -25,6 +25,9 @@ export function useInView<T extends Element>(ref: React.RefObject<T | null>, mar
   return inView;
 }
 
+/** How much faster than real time the scenes play. 1 is the original pace. */
+export const SCENE_SPEED = 1.45;
+
 /**
  * A looping clock in milliseconds (0 up to `total`, then back to 0) that only ticks while `run` is true and resumes where it
  * stopped. Each scene derives everything it shows from this one number, so a scene is just a pure function of time.
@@ -34,9 +37,9 @@ export function useSceneClock(total: number, run: boolean, tickMs = 50) {
   const base = useRef(0);
   useEffect(() => {
     if (!run) return;
-    const t0 = performance.now() - base.current;
+    const start = performance.now() - base.current / SCENE_SPEED;
     const id = setInterval(() => {
-      const elapsed = (performance.now() - t0) % total;
+      const elapsed = ((performance.now() - start) * SCENE_SPEED) % total;
       base.current = elapsed;
       setMs(elapsed);
     }, tickMs);
