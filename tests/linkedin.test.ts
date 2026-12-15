@@ -224,7 +224,7 @@ describe("the daily run", () => {
       const f = ok();
       const r = await runLinkedIn("post", { env: { ...BUF, LINKEDIN_ACCESS_TOKEN: "tok", LINKEDIN_AUTHOR_URN: "urn:li:organization:123" }, rows, now: TUE, fetch: f as unknown as typeof fetch, store: memoryStore().store });
       expect(r.post?.posted).toBe("urn:li:share:7");
-      expect(String(f.mock.calls[0][0])).toContain("api.linkedin.com");
+      expect(String((f.mock.calls as unknown[][])[0][0])).toContain("api.linkedin.com");
     });
     it("still refuses a personal LinkedIn author, even with Buffer unset", async () => {
       const r = await runLinkedIn("post", { env: { LINKEDIN_ENABLED: "true", LINKEDIN_LIVE: "true", LINKEDIN_ACCESS_TOKEN: "tok", LINKEDIN_AUTHOR_URN: "urn:li:person:a" }, rows, now: TUE, store: memoryStore().store });
