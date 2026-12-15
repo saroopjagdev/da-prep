@@ -45,9 +45,12 @@ describe("the day's post", () => {
     expect(p.draft.text).not.toContain("Later");
     expect(p.draft.key).toBe("closing-soon:2026-11-10");
   });
-  it("never names a stale row, and says so when nothing passes", () => {
+  it("never names a stale row: with nothing fresh, the day gets an evergreen explainer, not a deadline list", () => {
     const stale = closing("Stale", "2026-11-12", { checked: "2026-09-01" });
-    expect(pickPost([stale], TUE)).toEqual({ skip: "no tracker rows pass the freshness gate for any post type today" });
+    const p = pickPost([stale], TUE);
+    if (!("draft" in p)) throw new Error("expected a draft");
+    expect(p.draft.kind).toBe("explainer");
+    expect(p.draft.text).not.toContain("Stale");
   });
   it("caps the names in one post", () => {
     const rows = Array.from({ length: 9 }, (_, i) => closing(`Firm ${i}`, `2026-11-${String(11 + (i % 3)).padStart(2, "0")}`));
@@ -64,6 +67,65 @@ describe("the day's post", () => {
   it("does not repeat a post that has gone out", () => {
     const p = pickPost([closing("A", "2026-11-12")], TUE, (k) => k === "closing-soon:2026-11-10");
     expect(p).toEqual({ skip: "already posted closing-soon:2026-11-10" });
+  });
+});
+
+describe("the evergreen posts", () => {
+  const at = (iso: string) => new Date(`${iso}T08:00:00Z`);
+  const draft = (iso: string) => {
+    const p = pickPost([], at(iso));
+    if (!("draft" in p)) throw new Error(`no draft on ${iso}`);
+    return p.draft;
+  };
+
+  it("posts every weekday even when no tracker row is fresh, and nothing at the weekend", () => {
+    for (const day of ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-18"]) expect(draft(day).text.length).toBeGreaterThan(50);
+    expect(pickPost([], at("2026-12-19"))).toEqual({ skip: "weekend: no post" });
+  });
+  it("puts the employer spotlight on Wednesday, built from the employer's profile", () => {
+    const d = draft("2026-12-16");
+    expect(d.kind).toBe("spotlight");
+    expect(d.text).toMatch(/how the degree apprenticeship process works/);
+    expect(d.text).toContain("• Stages:");
+    expect(d.text).toContain("utm_campaign=spotlight");
+    expect(d.text).not.toMatch(/Not (published|stated|confirmed)/i);
+  });
+  it("steps on to a different spotlight and explainer each week", () => {
+    expect(draft("2026-12-16").names).not.toEqual(draft("2026-12-23").names);
+    expect(draft("2026-12-17").names).not.toEqual(draft("2026-12-24").names);
+  });
+  it("never posts the same explainer on a Thursday and the Friday after", () => {
+    expect(draft("2026-12-17").names).not.toEqual(draft("2026-12-18").names);
+  });
+  it("tags every explainer link and ends with the hashtags", () => {
+    for (const day of ["2026-12-17", "2026-12-24", "2026-12-31", "2027-01-07"]) {
+      const d = draft(day);
+      expect(d.kind).toBe("explainer");
+      expect(d.text).toContain(`utm_campaign=explainer&utm_content=${d.names[0]}`);
+      expect(d.text.trim().endsWith("#CareersAdvice")).toBe(true);
+    }
+  });
+  it("no spotlight for any employer carries a research note, a stale year or a cut-off line", async () => {
+    const { spotlightPost, isCleanValue } = await import("@/lib/linkedin/spotlight");
+    const seen = new Set<string>();
+    for (let slot = 0; slot < 300; slot++) {
+      const s = spotlightPost(slot, "https://www.level6.uk");
+      if (!s) throw new Error("no spotlight");
+      if (seen.has(s.name)) continue;
+      seen.add(s.name);
+      for (const line of s.text.split("\n").filter((l) => l.startsWith("• "))) expect(isCleanValue(line.slice(2).replace(/^[A-Za-z]+: /, "")), `${s.name}: ${line}`).toBe(true);
+      expect(s.text).not.toMatch(/previous years|we saw|403|not retrievable|summaries/i);
+    }
+    expect(seen.size).toBeGreaterThanOrEqual(8);
+  });
+  it("the library has unique ids, links to real pages, and no long or stale-prone claims", async () => {
+    const { EXPLAINERS } = await import("@/lib/linkedin/library");
+    expect(new Set(EXPLAINERS.map((e) => e.id)).size).toBe(EXPLAINERS.length);
+    for (const e of EXPLAINERS) {
+      expect(["/opportunities", "/calendar", "/schools", "/calculator", "/how-employers-recruit", "/deadlines"]).toContain(e.path);
+      expect(e.text.length).toBeLessThan(700);
+      expect(e.text).not.toMatch(/\d+%|£\d/);
+    }
   });
 });
 

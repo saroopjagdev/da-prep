@@ -72,3 +72,17 @@ Posts are scheduled for two minutes after the run, so Buffer needs no posting sc
 When LinkedIn approves the page app, set `LINKEDIN_AUTHOR_URN` (`urn:li:organization:...`) and `LINKEDIN_ACCESS_TOKEN`: the job then uses LinkedIn directly and ignores the Buffer variables.
 
 Buffer's GraphQL shapes (the channel `service`, `name` and `displayName` fields) follow its public docs but were not run against a live account when this was written. Run the job once with `LINKEDIN_LIVE` off, then a first live run, and check the result before relying on it.
+
+## What gets posted (Monday to Friday)
+
+| Day | Post | Comes from |
+| --- | --- | --- |
+| Mon | Applications open now | Tracker rows read from the employer's page in the last 14 days |
+| Tue | Closing in the next two weeks | The same fresh tracker rows |
+| Wed | Employer spotlight: stages, pay, length, entry | The employer's profile (the summary shown on its page). Rows with research notes, gaps or stale years are left out (`lib/linkedin/spotlight.ts`) |
+| Thu | Evergreen explainer | A reviewed library (`lib/linkedin/library.ts`) |
+| Fri | Opening soon | Fresh tracker rows |
+
+If a deadline list has nothing fresh to say, the day gets an explainer instead (never a vaguer list). Explainers also fill Fridays with nothing opening. No AI writes or edits a post: the job only picks from checked data and the reviewed library. To add an explainer, write it in `library.ts` with no numbers that go stale; the tests check the links and length.
+
+Every link carries `utm_source=linkedin`, `utm_campaign=<post type>` and `utm_content`, so the funnel shows which post type brings sign-ups. Review after about four weeks.
