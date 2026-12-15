@@ -54,3 +54,21 @@ Every link carries `utm_source=linkedin`, `utm_campaign=<post kind or reply>` an
 ## Keep it human
 
 Posts and replies must never say they were written by a model, and nothing is sent to anyone but the audience of the page. Review `linkedin_comments` rows with `status = 'skipped'` and answer those yourself.
+
+## Posting through Buffer (free stopgap while LinkedIn reviews the page app)
+
+The job can post to the Level6 Page through Buffer's official API, on Buffer's Free plan. It never posts from a personal profile: before every post it looks the channel up and refuses unless it is a LinkedIn channel named Level6.
+
+Variables (Vercel, Production):
+
+| Variable | Value |
+| --- | --- |
+| `BUFFER_API_KEY` | Buffer, Settings, API, create a key |
+| `BUFFER_CHANNEL_ID` | The id of the connected Level6 LinkedIn Page channel |
+| `LINKEDIN_ENABLED` / `LINKEDIN_LIVE` | `true` / `true` to go live |
+
+Posts are scheduled for two minutes after the run, so Buffer needs no posting schedule set up. Comment replies are not available on this route.
+
+When LinkedIn approves the page app, set `LINKEDIN_AUTHOR_URN` (`urn:li:organization:...`) and `LINKEDIN_ACCESS_TOKEN`: the job then uses LinkedIn directly and ignores the Buffer variables.
+
+Buffer's GraphQL shapes (the channel `service`, `name` and `displayName` fields) follow its public docs but were not run against a live account when this was written. Run the job once with `LINKEDIN_LIVE` off, then a first live run, and check the result before relying on it.

@@ -169,6 +169,68 @@ describe("the daily run", () => {
   const rows = [closing("Soon", "2026-11-12", { slug: "soon" })];
   const ok = () => vi.fn(async () => new Response("{}", { status: 201, headers: { "x-restli-id": "urn:li:share:7" } }));
 
+  describe("through Buffer", () => {
+    const BUF = { LINKEDIN_ENABLED: "true", LINKEDIN_LIVE: "true", BUFFER_API_KEY: "bk", BUFFER_CHANNEL_ID: "ch1" };
+    const buffer = (channels: { id: string; name: string; displayName: string; service: string }[], accepted = true) =>
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        const q = JSON.parse(init!.body as string).query as string;
+        const data = q.includes("organizations")
+          ? { account: { organizations: [{ id: "org1" }] } }
+          : q.includes("createPost")
+            ? { createPost: accepted ? { post: { id: "p9" } } : { message: "No queue" } }
+            : { channels };
+        return new Response(JSON.stringify({ data }), { status: 200 });
+      });
+    const page = { id: "ch1", name: "Level6", displayName: "Level6", service: "linkedin" };
+
+    it("posts to the Level6 page channel and records it", async () => {
+      const f = buffer([page]);
+      const { store } = memoryStore();
+      const r = await runLinkedIn("post", { env: BUF, rows, now: TUE, fetch: f as unknown as typeof fetch, store });
+      expect(r.post?.posted).toBe("buffer:p9");
+      const sent = f.mock.calls.map((c) => JSON.parse(c[1]!.body as string).query as string).find((q) => q.includes("createPost"))!;
+      expect(sent).toContain('channelId: "ch1"');
+      expect(sent).toContain("customScheduled");
+      expect(f.mock.calls[0][1]!.headers).toMatchObject({ Authorization: "Bearer bk" });
+    });
+    it("refuses a channel that is not named Level6 (for example a personal profile) and posts nothing", async () => {
+      const f = buffer([{ ...page, name: "Saroop Jagdev", displayName: "Saroop Jagdev" }]);
+      const { store, posts } = memoryStore();
+      const r = await runLinkedIn("post", { env: BUF, rows, now: TUE, fetch: f as unknown as typeof fetch, store });
+      expect(r.post?.error).toMatch(/not named Level6/);
+      expect(f.mock.calls.some((c) => (JSON.parse(c[1]!.body as string).query as string).includes("createPost"))).toBe(false);
+      expect(posts.size).toBe(0);
+    });
+    it("refuses a channel that is missing or not LinkedIn", async () => {
+      for (const channels of [[], [{ ...page, service: "instagram" }]]) {
+        const { store } = memoryStore();
+        const r = await runLinkedIn("post", { env: BUF, rows, now: TUE, fetch: buffer(channels) as unknown as typeof fetch, store });
+        expect(r.post?.error).toMatch(/not found|not a LinkedIn/);
+      }
+    });
+    it("releases the day's slot when Buffer does not accept the post", async () => {
+      const { store, posts } = memoryStore();
+      const r = await runLinkedIn("post", { env: BUF, rows, now: TUE, fetch: buffer([page], false) as unknown as typeof fetch, store });
+      expect(r.post?.error).toMatch(/did not accept/);
+      expect(posts.size).toBe(0);
+    });
+    it("only previews when not live, and never calls Buffer", async () => {
+      const f = vi.fn();
+      const r = await runLinkedIn("post", { env: { ...BUF, LINKEDIN_LIVE: "false" }, rows, now: TUE, fetch: f as unknown as typeof fetch, store: memoryStore().store });
+      expect(r.mode).toBe("dry-run");
+      expect(f).not.toHaveBeenCalled();
+    });
+    it("prefers the company-page API once it is configured", async () => {
+      const f = ok();
+      const r = await runLinkedIn("post", { env: { ...BUF, LINKEDIN_ACCESS_TOKEN: "tok", LINKEDIN_AUTHOR_URN: "urn:li:organization:123" }, rows, now: TUE, fetch: f as unknown as typeof fetch, store: memoryStore().store });
+      expect(r.post?.posted).toBe("urn:li:share:7");
+      expect(String(f.mock.calls[0][0])).toContain("api.linkedin.com");
+    });
+    it("still refuses a personal LinkedIn author, even with Buffer unset", async () => {
+      const r = await runLinkedIn("post", { env: { LINKEDIN_ENABLED: "true", LINKEDIN_LIVE: "true", LINKEDIN_ACCESS_TOKEN: "tok", LINKEDIN_AUTHOR_URN: "urn:li:person:a" }, rows, now: TUE, store: memoryStore().store });
+      expect(r.skipped).toMatch(/company page/);
+    });
+  });
   it("never posts from a personal profile, or from anything that is not the company page", async () => {
     for (const author of ["urn:li:person:a", "urn:li:member:9", "somebody", "organization:1"]) {
       const f = vi.fn();

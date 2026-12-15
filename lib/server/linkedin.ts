@@ -1,4 +1,5 @@
 import { createPost, listComments, replyToComment, type Fetch } from "@/lib/linkedin/api";
+import { checkPageChannel, createBufferPost } from "@/lib/linkedin/buffer";
 import { pickPost, type Draft } from "@/lib/linkedin/content";
 import { decideReply } from "@/lib/linkedin/replies";
 import { opportunityRows, type OpportunityRow } from "@/lib/opportunities";
@@ -86,13 +87,21 @@ export async function runLinkedIn(task: "post" | "replies" | "both" = "both", d:
   const token = env.LINKEDIN_ACCESS_TOKEN;
   const author = env.LINKEDIN_AUTHOR_URN;
   const now = d.now ?? new Date();
+  // Buffer carries the post only when we have no company-page token of our own: once LinkedIn approves the page app,
+  // setting the organization URN and token switches the job to the direct route.
+  const direct = !!token && !!author?.startsWith(PAGE_AUTHOR_PREFIX);
+  const bufferKey = env.BUFFER_API_KEY;
+  const bufferChannel = env.BUFFER_CHANNEL_ID;
+  const viaBuffer = !direct && !!bufferKey && !!bufferChannel;
 
   if (live) {
-    if (!token || !author) return { skipped: "LINKEDIN_ACCESS_TOKEN and LINKEDIN_AUTHOR_URN must be set to go live" };
-    // Posts go out as the Level6 company page and never as a person. A personal URN (or anything else) stops the run, so a
-    // leftover personal token cannot publish on someone's own profile.
-    if (!author.startsWith(PAGE_AUTHOR_PREFIX)) return { skipped: "LINKEDIN_AUTHOR_URN must be the company page (urn:li:organization:...). The job never posts from a personal profile" };
-    const exp = env.LINKEDIN_TOKEN_EXPIRES ? Date.parse(env.LINKEDIN_TOKEN_EXPIRES) : NaN;
+    // Posts go out as the Level6 company page and never as a person. Either LinkedIn's own API with a company-page URN, or
+    // Buffer (a channel that is checked to be the Level6 page) while that approval is pending. Anything else stops the run.
+    if (!viaBuffer) {
+      if (!token || !author) return { skipped: "LINKEDIN_ACCESS_TOKEN and LINKEDIN_AUTHOR_URN must be set to go live (or BUFFER_API_KEY and BUFFER_CHANNEL_ID)" };
+      if (!author.startsWith(PAGE_AUTHOR_PREFIX)) return { skipped: "LINKEDIN_AUTHOR_URN must be the company page (urn:li:organization:...). The job never posts from a personal profile" };
+    }
+    const exp = !viaBuffer && env.LINKEDIN_TOKEN_EXPIRES ? Date.parse(env.LINKEDIN_TOKEN_EXPIRES) : NaN;
     if (!Number.isNaN(exp)) {
       if (exp <= now.getTime()) return { skipped: "the LinkedIn access token has expired: sign in again and replace it" };
       const left = Math.floor((exp - now.getTime()) / 86_400_000);
@@ -114,7 +123,11 @@ export async function runLinkedIn(task: "post" | "replies" | "both" = "both", d:
       else if (!(await store!.claimPost(draft.key, draft.kind, draft.text))) out.post = { skipped: `already posted ${draft.key}` };
       else {
         try {
-          const urn = await createPost({ token: token!, author: author!, text: draft.text, fetch: f });
+          let urn: string;
+          if (viaBuffer) {
+            await checkPageChannel({ key: bufferKey!, channelId: bufferChannel!, fetch: f });
+            urn = await createBufferPost({ key: bufferKey!, channelId: bufferChannel!, text: draft.text, now, fetch: f });
+          } else urn = await createPost({ token: token!, author: author!, text: draft.text, fetch: f });
           await store!.finishPost(draft.key, urn);
           out.post = { draft: shown, posted: urn };
         } catch (e) {
