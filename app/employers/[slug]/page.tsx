@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FIRMS, getFirm } from "@/lib/firms";
 import { extraAdvice, extraBlocks, extraOaTests } from "@/lib/firms/dedupe";
-import { glance, practiceLinks } from "@/lib/firms/glance";
+import { brief, glance, practiceLinks } from "@/lib/firms/glance";
 import { providersForText } from "@/lib/games/providers";
 import JsonLd from "@/components/JsonLd";
 import LiteEmployerPage, { liteDescription, liteTitle } from "@/components/LiteEmployerPage";
@@ -42,6 +42,14 @@ function windowLine(slug: string): string {
   return "";
 }
 
+/** "Pay: ..." from the firm's sourced pay line, so searches for the salary see the figure in the snippet; empty without a £ figure. */
+function payLine(firm: NonNullable<ReturnType<typeof getFirm>>): string {
+  const text = firm.pay?.text;
+  if (!text || !/£/.test(text)) return "";
+  const line = brief(text);
+  return line.length <= 140 ? `Pay: ${line}` : "";
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const slug = (await params).slug;
   const firm = getFirm(slug);
@@ -53,7 +61,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const stages = firm.stages.map((s) => s.name.split(/[(:]/)[0].trim().toLowerCase()).join(", ");
   return pageMeta({
     title: `${firm.name} degree apprenticeship 2027: ${titleTail(firm.slug)}`,
-    description: `${windowLine(firm.slug)} How the ${firm.name} degree apprenticeship application works: ${stages}. Entry requirements, reported questions and tips.`.trim().slice(0, 300),
+    description: `${windowLine(firm.slug)} ${payLine(firm)} How the ${firm.name} degree apprenticeship application works: ${stages}. Entry requirements, reported questions and tips.`.trim().slice(0, 300),
     path: `/employers/${firm.slug}`,
     image: { url: `/card/${firm.slug}`, alt: `${firm.name} degree apprenticeship dates` },
   });
