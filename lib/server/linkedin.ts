@@ -10,6 +10,8 @@ export const MAX_REPLIES_PER_RUN = 10;
 export const REPLY_WINDOW_DAYS = 7;
 /** Warn when the access token has this long left. */
 export const TOKEN_WARN_DAYS = 10;
+/** The only author the job will post as: the Level6 company page. */
+export const PAGE_AUTHOR_PREFIX = "urn:li:organization:";
 
 export type PostRow = { key: string; urn: string | null; kind: string; posted_at: string };
 /** Everything the run remembers. Supabase in production, a Map in the tests. */
@@ -87,6 +89,9 @@ export async function runLinkedIn(task: "post" | "replies" | "both" = "both", d:
 
   if (live) {
     if (!token || !author) return { skipped: "LINKEDIN_ACCESS_TOKEN and LINKEDIN_AUTHOR_URN must be set to go live" };
+    // Posts go out as the Level6 company page and never as a person. A personal URN (or anything else) stops the run, so a
+    // leftover personal token cannot publish on someone's own profile.
+    if (!author.startsWith(PAGE_AUTHOR_PREFIX)) return { skipped: "LINKEDIN_AUTHOR_URN must be the company page (urn:li:organization:...). The job never posts from a personal profile" };
     const exp = env.LINKEDIN_TOKEN_EXPIRES ? Date.parse(env.LINKEDIN_TOKEN_EXPIRES) : NaN;
     if (!Number.isNaN(exp)) {
       if (exp <= now.getTime()) return { skipped: "the LinkedIn access token has expired: sign in again and replace it" };
@@ -122,7 +127,7 @@ export async function runLinkedIn(task: "post" | "replies" | "both" = "both", d:
 
   if (task !== "post") {
     if (env.LINKEDIN_REPLIES_ENABLED !== "true") out.replies = { skipped: "LINKEDIN_REPLIES_ENABLED is not true", replied: 0, left: 0 };
-    else if (!author?.startsWith("urn:li:organization:")) out.replies = { skipped: "replies need LINKEDIN_AUTHOR_URN to be a company page (urn:li:organization:...)", replied: 0, left: 0 };
+    else if (!author?.startsWith(PAGE_AUTHOR_PREFIX)) out.replies = { skipped: "replies need LINKEDIN_AUTHOR_URN to be a company page (urn:li:organization:...)", replied: 0, left: 0 };
     else if (!token) out.replies = { skipped: "LINKEDIN_ACCESS_TOKEN is not set", replied: 0, left: 0 };
     else if (!store) out.replies = { skipped: "Supabase is not configured", replied: 0, left: 0 };
     else out.replies = await runReplies({ store, token, author, rows, now, fetch: f, live });

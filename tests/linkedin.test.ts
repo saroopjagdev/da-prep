@@ -163,12 +163,28 @@ function memoryStore() {
   return { store, posts, comments };
 }
 
-const LIVE = { LINKEDIN_ENABLED: "true", LINKEDIN_LIVE: "true", LINKEDIN_ACCESS_TOKEN: "tok", LINKEDIN_AUTHOR_URN: "urn:li:person:a" };
+const LIVE = { LINKEDIN_ENABLED: "true", LINKEDIN_LIVE: "true", LINKEDIN_ACCESS_TOKEN: "tok", LINKEDIN_AUTHOR_URN: "urn:li:organization:123" };
 
 describe("the daily run", () => {
   const rows = [closing("Soon", "2026-11-12", { slug: "soon" })];
   const ok = () => vi.fn(async () => new Response("{}", { status: 201, headers: { "x-restli-id": "urn:li:share:7" } }));
 
+  it("never posts from a personal profile, or from anything that is not the company page", async () => {
+    for (const author of ["urn:li:person:a", "urn:li:member:9", "somebody", "organization:1"]) {
+      const f = vi.fn();
+      const { store, posts } = memoryStore();
+      const r = await runLinkedIn("both", { env: { ...LIVE, LINKEDIN_AUTHOR_URN: author }, rows, now: TUE, fetch: f as unknown as typeof fetch, store });
+      expect(r.skipped, author).toMatch(/company page/);
+      expect(f, author).not.toHaveBeenCalled();
+      expect(posts.size, author).toBe(0);
+    }
+  });
+  it("still previews the day's post without posting when the author is a person", async () => {
+    const f = vi.fn();
+    const r = await runLinkedIn("post", { env: { LINKEDIN_ENABLED: "true", LINKEDIN_AUTHOR_URN: "urn:li:person:a" }, rows, now: TUE, fetch: f as unknown as typeof fetch, store: memoryStore().store });
+    expect(r.mode).toBe("dry-run");
+    expect(f).not.toHaveBeenCalled();
+  });
   it("does nothing unless switched on", async () => {
     expect(await runLinkedIn("both", { env: {}, rows, now: TUE })).toEqual({ skipped: "LINKEDIN_ENABLED is not true" });
   });
@@ -209,7 +225,7 @@ describe("the daily run", () => {
   it("only replies when switched on and posting as a company page", async () => {
     const { store } = memoryStore();
     expect((await runLinkedIn("replies", { env: LIVE, rows, now: TUE, store })).replies?.skipped).toContain("LINKEDIN_REPLIES_ENABLED");
-    const asPerson = await runLinkedIn("replies", { env: { ...LIVE, LINKEDIN_REPLIES_ENABLED: "true" }, rows, now: TUE, store });
+    const asPerson = await runLinkedIn("replies", { env: { LINKEDIN_ENABLED: "true", LINKEDIN_ACCESS_TOKEN: "tok", LINKEDIN_AUTHOR_URN: "urn:li:person:a", LINKEDIN_REPLIES_ENABLED: "true" }, rows, now: TUE, store });
     expect(asPerson.replies?.skipped).toContain("company page");
   });
   it("replies once to a thank-you, leaves the rest, and does not answer the same comment twice", async () => {

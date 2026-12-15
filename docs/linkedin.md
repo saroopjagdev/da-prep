@@ -18,7 +18,7 @@ A row is only used if its source is `official` and `checked` is within 14 days (
 | `LINKEDIN_ENABLED=true` | The job runs. Without LINKEDIN_LIVE it only returns what it would post or reply. |
 | `LINKEDIN_LIVE=true` | It really posts and replies. |
 | `LINKEDIN_REPLIES_ENABLED=true` | Turns on replies. Needs a company page author (below). |
-| `LINKEDIN_AUTHOR_URN` | `urn:li:person:...` (your profile) or `urn:li:organization:...` (the Level6 page). |
+| `LINKEDIN_AUTHOR_URN` | Must be `urn:li:organization:...` (the Level6 page). A personal `urn:li:person:...` makes a live run stop without posting: the job never posts from a profile. |
 | `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_TOKEN_EXPIRES` | The token, and the date it stops working (warns 10 days before). |
 | `LINKEDIN_API_VERSION` | Optional `Linkedin-Version` header, `YYYYMM`. Default `202610`. |
 
@@ -27,7 +27,7 @@ Preview a day safely (nothing is sent): with `LINKEDIN_ENABLED=true` and `LINKED
 
 ## Setup, in order
 
-**1. Your own profile first (works the same day).**
+**1. Your own profile (no longer used for posting).** The job refuses to post from a profile. This section is kept only to explain the first app, which has `w_member_social`.
 1. Go to https://www.linkedin.com/developers/apps and create an app. It needs a LinkedIn Page to associate with (see 2; create the page first if you have none).
 2. On the app's Products tab add **Share on LinkedIn** (self-serve). That grants `w_member_social`.
 3. Run the 3-legged OAuth flow with the `w_member_social` scope (the app's Auth tab has the redirect URL setup and an OAuth token tool). Copy the access token. Note the expiry LinkedIn shows.
@@ -39,7 +39,7 @@ Preview a day safely (nothing is sent): with `LINKEDIN_ENABLED=true` and `LINKED
 2. **Create a second, separate developer app** for the page, linked to the same Page and verified by its admin. LinkedIn only grants Community Management API (Development tier) to a new app that has no other product on it, so it cannot be added to the app from section 1, and a rejected request cannot be retried on the same app (you would make another new app). On the new app's Products tab request **Community Management API**. LinkedIn reviews this by hand and can refuse. The form asks for the organisation's details, the website, the privacy policy URL (https://www.level6.uk/privacy) and what you will use it for. It adds `r_organization_social_feed` and `w_organization_social_feed` (read and reply to comments) and `w_organization_social` (post as the page).
 3. When approved, generate a token for the new app with those scopes, set `LINKEDIN_AUTHOR_URN=urn:li:organization:<page id>` (the number in the page's admin address, `linkedin.com/company/<number>/admin/`), `LINKEDIN_ACCESS_TOKEN` and `LINKEDIN_TOKEN_EXPIRES` from the new app's token, and `LINKEDIN_REPLIES_ENABLED=true`. The job uses one token, so the page app replaces the personal one.
 
-Until it is approved, the job posts from your personal profile (section 1). If you would rather it stayed quiet than post personally, set `LINKEDIN_LIVE` to anything other than `true`.
+Until the page app is approved the job does not post live (it only previews). It never posts from your personal profile: a live run stops unless `LINKEDIN_AUTHOR_URN` is the company page.
 
 Reading comments on a personal profile is not available through the API (`r_member_social` is restricted), which is why replies wait for the page.
 
