@@ -58,8 +58,8 @@ function Feature({
   return (
     <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
       <div className={`space-y-5 ${flip ? "md:order-2" : ""}`}>
-        <h3 className="card-title text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h3>
-        <p className="lead max-w-xl text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">{body}</p>
+        <h3 className="card-title fluid-h3 leading-[1.05]">{title}</h3>
+        <p className="lead fluid-lead max-w-xl leading-relaxed">{body}</p>
         <Link href={href} className="inline-block text-lg font-bold text-brand-700 underline underline-offset-4">
           {cta} →
         </Link>
@@ -82,8 +82,8 @@ export default function Home() {
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-line bg-white">
           <HeroBackdrop />
-          <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-16 text-center sm:pt-24">
-            <h1 className="text-balance text-5xl font-bold leading-[1.03] tracking-tight sm:text-7xl lg:text-8xl">
+          <div className="relative mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 pb-10 pt-16 text-center sm:pt-24">
+            <h1 className="text-balance fluid-h1 font-bold leading-[1.03] tracking-tight">
               Know every stage <span className="highlight">before you apply</span>
             </h1>
             <p className="lead mx-auto mt-6 max-w-2xl text-lg sm:text-xl">
@@ -100,7 +100,7 @@ export default function Home() {
           </div>
 
           {/* Product preview */}
-          <div className="relative mx-auto max-w-3xl px-4 pb-16">
+          <div className="relative mx-auto max-w-3xl px-5 sm:px-8 lg:px-10 pb-16">
             <div className="rounded-2xl bg-brand-50 p-3 ring-1 ring-brand-100 sm:p-4">
               <div className="overflow-hidden rounded-xl border border-line bg-white shadow-[0_18px_40px_-20px_rgba(27,40,41,0.35)]">
                 <div className="flex items-center justify-between border-b border-line bg-soft px-4 py-2.5 text-xs font-semibold text-muted">
@@ -137,7 +137,7 @@ export default function Home() {
 
         {/* Live proof: who is open right now */}
         {open.length > 0 && (
-          <section className="mx-auto max-w-6xl px-4 pb-12" aria-label="Open now">
+          <section className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 pb-12" aria-label="Open now">
             <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-white p-4">
               <span className="rounded-full bg-mint-50 px-3 py-1 text-xs font-bold text-mint-700 ring-1 ring-mint-200">Open now</span>
               {open.slice(0, 6).map((o) => (
@@ -153,10 +153,10 @@ export default function Home() {
         )}
 
         {/* Four ways */}
-        <section className="mx-auto max-w-6xl space-y-24 px-4 py-20" aria-labelledby="ways">
+        <section className="mx-auto max-w-6xl space-y-24 px-5 sm:px-8 lg:px-10 py-20" aria-labelledby="ways">
 <Reveal>
             <div className="space-y-3 text-center">
-              <h2 id="ways" className="card-title text-4xl sm:text-6xl lg:text-7xl">
+              <h2 id="ways" className="card-title fluid-h2">
                 <span className="highlight">Four ways</span> Level6 gets you ahead
               </h2>
             </div>
@@ -211,8 +211,8 @@ export default function Home() {
 
         {/* Employer guides */}
         <section className="band border-y border-line">
-          <div className="mx-auto max-w-5xl space-y-8 px-4 py-20 text-center">
-            <h2 className="card-title text-4xl sm:text-6xl lg:text-7xl">
+          <div className="mx-auto max-w-5xl space-y-8 px-5 sm:px-8 lg:px-10 py-20 text-center">
+            <h2 className="card-title fluid-h2">
               <span className="highlight">{countLabel(stats.pages)}</span> employer guides
             </h2>
             <p className="lead">What each employer tests, in what order, and what candidates say about it: online tests, video interviews, assessment centres and final interviews.</p>
@@ -222,10 +222,10 @@ export default function Home() {
           </div>
         </section>
 
-        <StudentComments className="mx-auto max-w-6xl px-4 pt-16" />
+        <StudentComments className="mx-auto max-w-6xl px-5 sm:px-8 lg:px-10 pt-16" />
 
         {/* Plans */}
-        <section className="mx-auto max-w-6xl space-y-8 px-4 py-20" aria-labelledby="plans">
+        <section className="mx-auto max-w-6xl space-y-8 px-5 sm:px-8 lg:px-10 py-20" aria-labelledby="plans">
           <h2 id="plans" className="card-title text-center text-3xl sm:text-4xl"><span className="highlight">Free to start</span>. Pro if you want more.</h2>
           <div className="grid gap-5 md:grid-cols-3">
             <div className="card space-y-2 p-5">
@@ -254,7 +254,7 @@ export default function Home() {
         </section>
 
         {/* Quick answers */}
-        <section className="mx-auto max-w-3xl space-y-8 px-4 pb-20" aria-labelledby="quick">
+        <section className="mx-auto max-w-3xl space-y-8 px-5 sm:px-8 lg:px-10 pb-20" aria-labelledby="quick">
           <h2 id="quick" className="card-title text-center text-3xl sm:text-4xl">Quick answers</h2>
           <div className="divide-y divide-line rounded-2xl border border-line bg-white">
             {ANSWERS.map(([q, a]) => (
@@ -276,7 +276,7 @@ export default function Home() {
 
         {/* Closing call to action */}
         <section className="bg-navy">
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 md:flex-row md:items-center">
+          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 sm:px-8 lg:px-10 py-14 md:flex-row md:items-center">
             <div className="max-w-md space-y-2">
               <h2 className="card-title text-3xl text-white">Start with a free account</h2>
               <p className="flex items-center gap-2 text-white/75">
