@@ -546,7 +546,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "civil-service-judgement-test",
     title: "The Civil Service judgement test: what it is and how to prepare",
-    seoTitle: "Civil Service judgement test: what it is and how to prepare",
+    seoTitle: "Civil Service situational judgement test: how to prepare",
     description:
       "How the Civil Service judgement test works: two parts, no time limit, how it is scored, whether there is a pass mark, retakes and how to prepare, from the official GOV.UK guidance.",
     intro:
