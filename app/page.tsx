@@ -1,6 +1,10 @@
 import Link from "next/link";
 import FirmMarquee, { type MarqueeFirm } from "@/components/FirmMarquee";
 import HeroBackdrop from "@/components/HeroBackdrop";
+import CvVisual from "@/components/visuals/CvVisual";
+import InterviewVisual from "@/components/visuals/InterviewVisual";
+import TestsVisual from "@/components/visuals/TestsVisual";
+import TrackerVisual from "@/components/visuals/TrackerVisual";
 import HeroSignup from "@/components/HeroSignup";
 import Reveal from "@/components/Reveal";
 import HomeSwitch from "@/components/HomeSwitch";
@@ -37,7 +41,6 @@ const ANSWERS = [
 ];
 
 function Feature({
-  n,
   title,
   body,
   href,
@@ -45,7 +48,6 @@ function Feature({
   flip,
   children,
 }: {
-  n: string;
   title: string;
   body: string;
   href: string;
@@ -54,16 +56,15 @@ function Feature({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-      <div className={`space-y-4 ${flip ? "md:order-2" : ""}`}>
-        <span className="grid h-10 w-10 place-items-center rounded-full bg-navy text-sm font-bold text-white">{n}</span>
-        <h3 className="card-title text-3xl leading-tight">{title}</h3>
-        <p className="lead max-w-md">{body}</p>
-        <Link href={href} className="inline-block text-sm font-bold text-brand-700 underline underline-offset-4">
+    <div className="grid items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
+      <div className={`space-y-5 ${flip ? "md:order-2" : ""}`}>
+        <h3 className="card-title text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">{title}</h3>
+        <p className="lead max-w-xl text-xl leading-relaxed sm:text-2xl sm:leading-relaxed">{body}</p>
+        <Link href={href} className="inline-block text-lg font-bold text-brand-700 underline underline-offset-4">
           {cta} →
         </Link>
       </div>
-      <div className={`rounded-2xl bg-brand-50 p-4 ring-1 ring-brand-100 sm:p-6 ${flip ? "md:order-1" : ""}`}>{children}</div>
+      <div className={flip ? "md:order-1" : ""}>{children}</div>
     </div>
   );
 }
@@ -163,106 +164,47 @@ export default function Home() {
 
           <Reveal>
             <Feature
-              n="01"
               title="Know who is open, and when."
               body="One tracker for every degree apprenticeship employer: open now, opening soon or closed. Add the ones you apply to and see your next step."
               href="/opportunities"
               cta="Open the tracker"
             >
-              <div className="space-y-4 rounded-xl border border-line bg-white p-5 shadow-[0_18px_40px_-24px_rgba(27,40,41,0.35)]">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted">
-                  <span>Opportunities tracker</span>
-                  <span>{stats.employers} employers</span>
-                </div>
-                <div className="flex flex-wrap gap-2 text-xs font-bold">
-                  <span className="rounded-full bg-mint-50 px-3 py-1 text-mint-700 ring-1 ring-mint-200">Open now</span>
-                  <span className="rounded-full bg-sun-50 px-3 py-1 text-sun-600">Opening soon</span>
-                  <span className="rounded-full bg-soft px-3 py-1 text-muted ring-1 ring-line">Closed</span>
-                </div>
-                <ul className="divide-y divide-line text-sm">
-                  {(open.length > 0 ? open.slice(0, 3).map((o) => o.name) : ["Barclays", "Rolls-Royce", "Deloitte"]).map((name) => (
-                    <li key={name} className="flex items-center justify-between py-2.5">
-                      <span className="font-semibold">{name}</span>
-                      <span className="text-xs text-muted">{open.length > 0 ? "Open now" : "See dates"}</span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-xs text-muted">{stats.guides} employers also have a full stage-by-stage guide.</p>
-              </div>
+              <TrackerVisual />
             </Feature>
           </Reveal>
 
           <Reveal>
             <Feature
-              n="02"
               flip
               title="Practise the real tests."
               body="Numerical, verbal, situational judgement and game-style tests that copy real formats and timings, with an explanation for every answer."
               href="/practice"
               cta="Try a practice test"
             >
-              <div className="space-y-4 rounded-xl border border-line bg-white p-5 shadow-[0_18px_40px_-24px_rgba(27,40,41,0.35)]">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted">
-                  <span>Numerical reasoning · Question 4 of 10</span>
-                  <span className="rounded bg-soft px-2 py-1 font-mono">02:41</span>
-                </div>
-                <p className="text-[15px] font-semibold leading-snug">Revenue rose from £240k to £288k. What was the percentage increase?</p>
-                <ul className="grid grid-cols-2 gap-2 text-sm font-semibold">
-                  {["15%", "20%", "25%", "48%"].map((o, i) => (
-                    <li
-                      key={o}
-                      className={`rounded-md border px-3 py-2 ${i === 1 ? "border-brand-600 bg-brand-50 text-brand-700" : "border-line bg-white"}`}
-                    >
-                      {String.fromCharCode(65 + i)}. {o}
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-xs text-muted">Example question. Every test shows the working afterwards.</p>
-              </div>
+              <TestsVisual />
             </Feature>
           </Reveal>
 
           <Reveal>
             <Feature
-              n="03"
               title="Get marked on what you actually said."
               body="Paste a real advert, answer by text or video, and see which published behaviours your answer showed, with your own words quoted as evidence, and a stronger version of each answer. Run a firm's whole process in its real order."
               href="/interview"
               cta="Start a mock interview"
             >
-              <div className="space-y-3 rounded-xl border border-line bg-white p-5 shadow-[0_18px_40px_-24px_rgba(27,40,41,0.35)]">
-                <p className="text-xs font-semibold text-muted">Barclays · Final interview</p>
-                <p className="text-[15px] font-bold leading-snug">Why do you want to work here rather than at another bank?</p>
-                <div className="flex items-center gap-4 border-t border-line pt-3">
-                  <ScoreRing value={72} size={72} label="% of behaviours shown" />
-                  <p className="text-sm text-muted">Strong motivation. Name one product or value from Barclays to make it specific to them.</p>
-                </div>
-              </div>
+              <InterviewVisual />
             </Feature>
           </Reveal>
 
           <Reveal>
             <Feature
-              n="04"
               flip
               title="Make every line of your CV count."
               body="Get marked feedback on your CV, cover letter and personal statement, with what is missing and what to change, before an employer reads it."
               href="/review"
               cta="Review my CV"
             >
-              <div className="space-y-3 rounded-xl border border-line bg-white p-5 shadow-[0_18px_40px_-24px_rgba(27,40,41,0.35)]">
-                <div className="flex items-center justify-between text-xs font-semibold text-muted">
-                  <span>Personal statement</span>
-                  <span className="rounded-full bg-sun-50 px-2 py-1 font-bold text-sun-600">68 / 100</span>
-                </div>
-                <p className="text-sm leading-relaxed">
-                  I am a hard-working student who{" "}
-                  <mark className="rounded-full bg-coral-50 px-1 text-coral-600">enjoys working in a team</mark>. In Year 12 I rebuilt our school robotics scoring system.
-                </p>
-                <p className="rounded-md bg-soft p-3 text-xs text-muted">
-                  Replace &quot;enjoys working in a team&quot; with what you did and what changed. Your robotics example already does this, so lead with it.
-                </p>
-              </div>
+              <CvVisual />
             </Feature>
           </Reveal>
         </section>
