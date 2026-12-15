@@ -308,6 +308,21 @@ body {
     letter-spacing: -0.005em;
     line-height: 1.35;
   }
+  /* Landing page headings scale with the window, so a small laptop (or a large display scale) is not filled by one
+     headline. They reach the old sizes (96px, 72px, 60px) at about 1440px wide and stay there on larger screens.
+     Kept below .lead and .card-title, whose own font sizes they replace. */
+  .fluid-h1 {
+    font-size: clamp(2.5rem, 0.5rem + 5.9vw, 6rem);
+  }
+  .fluid-h2 {
+    font-size: clamp(2rem, 0.5rem + 4.4vw, 4.5rem);
+  }
+  .fluid-h3 {
+    font-size: clamp(2.25rem, 0.6rem + 3.4vw, 3.75rem);
+  }
+  .fluid-lead {
+    font-size: clamp(1.125rem, 0.85rem + 0.9vw, 1.5rem);
+  }
   .section-title + p,
   .section-title + .lead {
     margin-top: 0.25rem;
