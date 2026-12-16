@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-16",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -90,16 +90,6 @@
    "deadline": "2027-02-19",
    "posted": "2026-10-02",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000055815"
-  },
-  "2000056571": {
-   "id": "2000056571",
-   "employer": "DALCOUR MACLAREN LIMITED",
-   "title": "Chartered Surveyor (Rural) Degree Apprenticeship - Bicester, Oxfordshire",
-   "level": "6",
-   "location": "Bicester OX26",
-   "deadline": "2027-01-22",
-   "posted": "2026-10-01",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000056571"
   },
   "2000057112": {
    "id": "2000057112",
@@ -490,86 +480,6 @@
    "deadline": "2027-01-15",
    "posted": "2026-10-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059173"
-  },
-  "2000059344": {
-   "id": "2000059344",
-   "employer": "DALCOUR MACLAREN LIMITED",
-   "title": "Chartered Surveyor (Real Estate) Degree Apprenticeship - Stamford, Lincolnshire",
-   "level": "6",
-   "location": "Stamford PE9",
-   "deadline": "2027-01-22",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059344"
-  },
-  "2000059345": {
-   "id": "2000059345",
-   "employer": "DALCOUR MACLAREN LIMITED",
-   "title": "Chartered Surveyor (Rural) Degree Apprenticeship (Bristol)",
-   "level": "6",
-   "location": "Bristol BS35",
-   "deadline": "2027-01-22",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059345"
-  },
-  "2000059350": {
-   "id": "2000059350",
-   "employer": "DALCOUR MACLAREN LIMITED",
-   "title": "Chartered Surveyor (Rural) Degree Apprenticeship - Crewe, Cheshire",
-   "level": "6",
-   "location": "Crewe CW1",
-   "deadline": "2027-01-22",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059350"
-  },
-  "2000059355": {
-   "id": "2000059355",
-   "employer": "DALCOUR MACLAREN LIMITED",
-   "title": "Chartered Surveyor (Rural) Degree Apprenticeship - Tewkesbury, Gloucestershire",
-   "level": "6",
-   "location": "Tewkesbury GL20",
-   "deadline": "2027-01-22",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059355"
-  },
-  "2000059356": {
-   "id": "2000059356",
-   "employer": "DALCOUR MACLAREN LIMITED",
-   "title": "Chartered Surveyor (Real Estate) Degree Apprenticeship - Melbourne, Derbyshire",
-   "level": "6",
-   "location": "Derby DE73",
-   "deadline": "2027-01-22",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059356"
-  },
-  "2000059363": {
-   "id": "2000059363",
-   "employer": "DALCOUR MACLAREN LIMITED",
-   "title": "Chartered Surveyor (Rural) Degree Apprenticeship (Cirencester)",
-   "level": "6",
-   "location": "Cirencester GL7",
-   "deadline": "2027-01-22",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059363"
-  },
-  "2000059366": {
-   "id": "2000059366",
-   "employer": "DALCOUR MACLAREN LIMITED",
-   "title": "Chartered Surveyor (Rural) Degree Apprenticeship - East Midlands",
-   "level": "6",
-   "location": "Derby DE73",
-   "deadline": "2027-01-22",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059366"
-  },
-  "2000059367": {
-   "id": "2000059367",
-   "employer": "DALCOUR MACLAREN LIMITED",
-   "title": "Chartered Surveyor (Rural) Degree Apprenticeship - Stamford",
-   "level": "6",
-   "location": "Stamford PE9",
-   "deadline": "2027-01-22",
-   "posted": "2026-10-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059367"
   },
   "2000059368": {
    "id": "2000059368",
@@ -1761,16 +1671,6 @@
    "posted": "2026-12-04",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067238"
   },
-  "2000067317": {
-   "id": "2000067317",
-   "employer": "ALLIANZ GLOBAL CORPORATE & SPECIALTY AG",
-   "title": "Underwriting Apprentice",
-   "level": "6",
-   "location": "London EC2N",
-   "deadline": "2026-12-14",
-   "posted": "2026-12-07",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067317"
-  },
   "2000067326": {
    "id": "2000067326",
    "employer": "ASMPT UK HOLDING LIMITED",
@@ -2050,6 +1950,16 @@
    "deadline": "2027-01-07",
    "posted": "2026-12-11",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068135"
+  },
+  "2000068142": {
+   "id": "2000068142",
+   "employer": "HASKONING UK LIMITED",
+   "title": "Degree Apprentice Transport Planner",
+   "level": "6",
+   "location": "Peterborough PE2",
+   "deadline": "2027-01-04",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068142"
   },
   "2000068144": {
    "id": "2000068144",
@@ -2540,6 +2450,116 @@
    "deadline": "2027-02-25",
    "posted": "2026-12-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068450"
+  },
+  "2000068469": {
+   "id": "2000068469",
+   "employer": "AtkinsRéalis",
+   "title": "Electrical and Electronic Engineer Degree Apprentice – Transportation – York",
+   "level": "6",
+   "location": "York YO1",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068469"
+  },
+  "2000068496": {
+   "id": "2000068496",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Bridge Engineering Apprentice (Reading)",
+   "level": "6",
+   "location": "Reading RG1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068496"
+  },
+  "2000068502": {
+   "id": "2000068502",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Bridge Engineering Apprentice (Leeds)",
+   "level": "6",
+   "location": "Leeds LS10",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068502"
+  },
+  "2000068510": {
+   "id": "2000068510",
+   "employer": "OVE ARUP & PARTNERS INTERNATIONAL LIMITED",
+   "title": "Apprenticeship Level 6 - Economics and Planning",
+   "level": "6",
+   "location": "London W1T",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068510"
+  },
+  "2000068619": {
+   "id": "2000068619",
+   "employer": "OVE ARUP & PARTNERS INTERNATIONAL LIMITED",
+   "title": "Project Controls- Apprenticeship Level 6- London",
+   "level": "6",
+   "location": "London W1T",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068619"
+  },
+  "2000068636": {
+   "id": "2000068636",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Bridge Engineering Apprentice (Stockton on Tees)",
+   "level": "6",
+   "location": "Newcastle Upon Tyne NE1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068636"
+  },
+  "2000068640": {
+   "id": "2000068640",
+   "employer": "AtkinsRéalis",
+   "title": "Project Manager Degree Apprentice - Transportation - Derby",
+   "level": "6",
+   "location": "Pride Park DE24",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068640"
+  },
+  "2000068641": {
+   "id": "2000068641",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Engineering Degree Apprenticeship - Derby, UK",
+   "level": "6",
+   "location": "Derby DE24",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068641"
+  },
+  "2000068652": {
+   "id": "2000068652",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Bridge Engineering Apprentice (London)",
+   "level": "6",
+   "location": "London SE1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068652"
+  },
+  "2000068674": {
+   "id": "2000068674",
+   "employer": "AtkinsRéalis",
+   "title": "Electrical and Electronic Engineer Degree Apprentice - Nuclear - Whitehaven",
+   "level": "6",
+   "location": "Moor Row CA24",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068674"
+  },
+  "2000068690": {
+   "id": "2000068690",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Bridge Engineering Apprentice",
+   "level": "6",
+   "location": "Bristol BS2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-15",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068690"
   }
  }
 }

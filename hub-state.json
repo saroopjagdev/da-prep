@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14",
+ "checked": "2026-12-16",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -271,16 +271,6 @@
    "status": "open",
    "apply": "https://www.lloydsbankinggrouptalent.com/our-opportunities/apprenticeships/colleague-user-experience-professional-degree-apprenticeship/"
   },
-  "6e996820-6ecc-48ab-a758-71ef8f605fe8": {
-   "id": "6e996820-6ecc-48ab-a758-71ef8f605fe8",
-   "employer": "Lloyds Banking Group",
-   "title": "Digital and Technology Solutions Degree Apprenticeship 2027",
-   "level": "6",
-   "location": "Manchester",
-   "deadline": "2026-12-15",
-   "status": "closing_soon",
-   "apply": "https://lbg.wd3.myworkdayjobs.com/LBG_Careers/job/Manchester/Digital---Technology-Solutions-Degree-Apprenticeship---Manchester_164903"
-  },
   "e8536708-1d53-4434-8c13-600ee343cf2c": {
    "id": "e8536708-1d53-4434-8c13-600ee343cf2c",
    "employer": "Trowers & Hamlins",
@@ -501,6 +491,16 @@
    "status": "open",
    "apply": "https://www.weightmans.com/careers/early-careers/apprenticeships/"
   },
+  "9eb4c1b7-e018-4066-bf72-372c1972861f": {
+   "id": "9eb4c1b7-e018-4066-bf72-372c1972861f",
+   "employer": "Grant Thornton",
+   "title": "Financial Services Audit School Leaver Programme",
+   "level": "6",
+   "location": "London, United Kingdom",
+   "deadline": "",
+   "status": "open",
+   "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
+  },
   "97d76ed2-b069-4947-8c8c-3f47a0bce2de": {
    "id": "97d76ed2-b069-4947-8c8c-3f47a0bce2de",
    "employer": "Bates Wells",
@@ -550,6 +550,16 @@
    "deadline": "2026-12-01",
    "status": "reference_only",
    "apply": "https://lbg.wd3.myworkdayjobs.com/LBG_Careers/job/Bristol/Accounting-and-Finance-Degree-Apprenticeship---Bristol_164870"
+  },
+  "6e996820-6ecc-48ab-a758-71ef8f605fe8": {
+   "id": "6e996820-6ecc-48ab-a758-71ef8f605fe8",
+   "employer": "Lloyds Banking Group",
+   "title": "Digital and Technology Solutions Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Manchester",
+   "deadline": "2026-12-15",
+   "status": "reference_only",
+   "apply": "https://lbg.wd3.myworkdayjobs.com/LBG_Careers/job/Manchester/Digital---Technology-Solutions-Degree-Apprenticeship---Manchester_164903"
   },
   "58ad0f0f-f94f-436d-a9dc-214347fdc9c5": {
    "id": "58ad0f0f-f94f-436d-a9dc-214347fdc9c5",
@@ -990,16 +1000,6 @@
    "deadline": "2026-09-25",
    "status": "reference_only",
    "apply": "https://search.jobs.barclays/job/northampton/2027-technology-developer-degree-apprenticeship-programme-northampton/13015/JR-0000129431"
-  },
-  "6d51c8db-ca19-4f8e-97ea-b0259711f9f1": {
-   "id": "6d51c8db-ca19-4f8e-97ea-b0259711f9f1",
-   "employer": "Barclays",
-   "title": "Technology Developer Degree Apprenticeship Programme 2027 – Knutsford",
-   "level": "6",
-   "location": "Knutsford",
-   "deadline": "2026-09-25",
-   "status": "reference_only",
-   "apply": "https://search.jobs.barclays/job/knutsford/2027-technology-developer-degree-apprenticeship-programme-knutsford/13015/JR-0000129443"
   }
  }
 }
