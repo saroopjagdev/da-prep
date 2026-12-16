@@ -535,7 +535,7 @@ export const WINDOWS: WindowEntry[] = [
     state: "not-announced",
     note: "The early careers page describes Level 6 degree apprenticeships but gives no dates, and its vacancies page showed no apprenticeship roles when we read it.",
     confidence: "official",
-    checked: "2026-12-14",
+    checked: "2026-12-16",
   },
   {
     name: "Cala Group",
