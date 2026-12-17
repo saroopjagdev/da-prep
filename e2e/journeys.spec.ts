@@ -322,7 +322,7 @@ test("the old mock index and guides filter links go to the employer guides page"
 test("a new visitor sees the pitch with a way to start, and opportunities still follows ?q=", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /Know every stage before you apply/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /See who is open now/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /See degree apprenticeships open now/ })).toBeVisible();
   await expect(page.getByText("Your next steps")).toBeHidden();
   await page.goto("/opportunities?q=natwest");
   await expect(page.getByLabel("Search employers or programmes")).toHaveValue("natwest");

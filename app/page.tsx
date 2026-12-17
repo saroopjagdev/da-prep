@@ -87,14 +87,14 @@ export default function Home() {
               Know every stage <span className="highlight">before you apply</span>
             </h1>
             <p className="lead mx-auto mt-6 max-w-2xl text-lg sm:text-xl">
-              Employer-style tests, mock interviews marked against published behaviours, and a live tracker of who is open now.
+              Tests, mock interviews and a live tracker for UK <strong className="font-semibold text-ink">degree apprenticeship</strong> applications.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <Link href="/login?mode=signup" className="btn btn-primary !px-8 !py-3.5 text-base">
                 Sign up free
               </Link>
               <Link href="/opportunities" className="btn btn-secondary !px-8 !py-3.5 text-base">
-                See who is open now
+                See degree apprenticeships open now
               </Link>
             </div>
           </div>
