@@ -74,7 +74,7 @@ export default function Home() {
   const open = openNow();
 
   return (
-    <div>
+    <div className="home-root">
       {/* Signed-in people get the dashboard instead of everything below (see lib/home-gate.ts). */}
       <HomeSwitch open={open} />
 

@@ -319,6 +319,20 @@ test("the old mock index and guides filter links go to the employer guides page"
   await expect(page).toHaveURL(/\/employers$/);
 });
 
+test("the landing page stays full width even if the server sent it inside the narrow page column", async ({ page }) => {
+  // A cached server render of "/" once carried the max-w-5xl wrapper, which clipped the hero and its floating cards until the
+  // visitor navigated away and back. Recreate that wrapper and check the hero still spans the window.
+  await page.goto("/");
+  const hero = page.locator(".landing > section").first();
+  await expect(hero).toBeVisible();
+  await page.locator(".page-shell").evaluate((el) => {
+    el.setAttribute("class", "page-shell animate-fade-up mx-auto w-full max-w-5xl px-4 py-10 sm:pb-14");
+  });
+  const viewport = page.viewportSize()!.width;
+  const box = (await hero.boundingBox())!;
+  expect(Math.round(box.width)).toBeGreaterThanOrEqual(viewport - 20);
+});
+
 test("a new visitor sees the pitch with a way to start, and opportunities still follows ?q=", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /Know every stage before you apply/ })).toBeVisible();

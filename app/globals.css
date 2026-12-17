@@ -432,6 +432,15 @@ body {
   }
 }
 
+/* The home page lays out its own full-width bands. app/template.tsx normally knows that from the path, but a cached server
+   render of "/" once carried the narrow page column, which clipped the hero and its floating cards until the visitor
+   navigated away and back. This makes the home page full width whatever wrapper it arrived in. */
+.page-shell:has(> .home-root) {
+  max-width: none;
+  margin-inline: 0;
+  padding: 0;
+}
+
 /* Home page: signed-in visitors see the dashboard, everyone else the pitch. The head script sets data-returning
    before first paint so neither flashes. Crawlers have no storage, so they always get the pitch. */
 html[data-returning="1"] .landing {
