@@ -2,6 +2,7 @@ import Link from "next/link";
 import FirmMarquee, { type MarqueeFirm } from "@/components/FirmMarquee";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import CvVisual from "@/components/visuals/CvVisual";
+import DashboardLaptop from "@/components/visuals/DashboardLaptop";
 import InterviewVisual from "@/components/visuals/InterviewVisual";
 import TestsVisual from "@/components/visuals/TestsVisual";
 import TrackerVisual from "@/components/visuals/TrackerVisual";
@@ -9,7 +10,6 @@ import HeroSignup from "@/components/HeroSignup";
 import Reveal from "@/components/Reveal";
 import HomeSwitch from "@/components/HomeSwitch";
 import Icon from "@/components/Icon";
-import ScoreRing from "@/components/ScoreRing";
 import StudentComments from "@/components/StudentComments";
 import { FIRMS } from "@/lib/firms";
 import { countLabel, homeStats, openNow } from "@/lib/home";
@@ -99,35 +99,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Product preview */}
-          <div className="relative mx-auto max-w-3xl px-5 sm:px-8 lg:px-10 pb-16">
-            <div className="rounded-2xl bg-brand-50 p-3 ring-1 ring-brand-100 sm:p-4">
-              <div className="overflow-hidden rounded-xl border border-line bg-white shadow-[0_18px_40px_-20px_rgba(27,40,41,0.35)]">
-                <div className="flex items-center justify-between border-b border-line bg-soft px-4 py-2.5 text-xs font-semibold text-muted">
-                  <span>Mock interview · Motivation</span>
-                  <span>Question 2 of 5</span>
-                </div>
-                <div className="space-y-4 p-5">
-                  <p className="text-[17px] font-bold leading-snug">Tell us about a time you worked in a team.</p>
-                  <p className="rounded-xl border border-line bg-soft p-3 text-sm leading-relaxed">
-                    In Year 11 I led a four-person robotics group. We were behind on the build, so I split the jobs by who was strongest at each, and we finished
-                    two days early.
-                  </p>
-                  <div className="flex items-center gap-5 border-t border-line pt-4">
-                    <ScoreRing value={64} size={84} label="% of behaviours shown" />
-                    <div className="space-y-2 text-xs font-semibold">
-                      <div className="flex flex-wrap gap-1.5">
-                        <span className="rounded-full bg-mint-50 px-2 py-1 text-mint-600">✓ Situation</span>
-                        <span className="rounded-full bg-mint-50 px-2 py-1 text-mint-600">✓ Action</span>
-                        <span className="rounded-full bg-coral-50 px-2 py-1 text-coral-600">✗ Result</span>
-                      </div>
-                      <p className="text-sm font-normal text-muted">Add a number: how did you measure &quot;early&quot;?</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p className="px-1 pt-3 text-center text-xs text-muted">Example of the marked feedback you get</p>
-            </div>
+          {/* Product preview: the dashboard on a laptop, with a camera that zooms through it */}
+          <div className="relative mx-auto max-w-5xl px-5 pb-16 sm:px-8 lg:px-10">
+            <DashboardLaptop />
           </div>
         </section>
 

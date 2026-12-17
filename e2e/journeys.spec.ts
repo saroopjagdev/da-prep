@@ -323,7 +323,8 @@ test("a new visitor sees the pitch with a way to start, and opportunities still 
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1, name: /Know every stage before you apply/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /See degree apprenticeships open now/ })).toBeVisible();
-  await expect(page.getByText("Your next steps")).toBeHidden();
+  // The decorative laptop on the landing page shows a copy of the dashboard, so look for the real heading, not the text.
+  await expect(page.getByRole("heading", { name: "Your next steps" })).toBeHidden();
   await page.goto("/opportunities?q=natwest");
   await expect(page.getByLabel("Search employers or programmes")).toHaveValue("natwest");
   await expect(page.locator("tbody tr").filter({ hasText: "NatWest Group" }).getByText("Not open yet", { exact: true }).filter({ visible: true })).toBeVisible();
