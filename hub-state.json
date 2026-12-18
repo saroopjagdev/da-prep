@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -100,16 +100,6 @@
    "deadline": "2027-01-08",
    "status": "open",
    "apply": "https://www.reedsmith.com/join-us/united-kingdom/solicitor-apprenticeships/"
-  },
-  "7c286d04-5513-4989-8bf6-8fcf4bf49cac": {
-   "id": "7c286d04-5513-4989-8bf6-8fcf4bf49cac",
-   "employer": "Dentons",
-   "title": "Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "London, Milton Keynes",
-   "deadline": "2026-12-18",
-   "status": "closing_soon",
-   "apply": "https://ukime-earlycareers.dentons.com/p/10"
   },
   "e310cba4-c505-43b8-9c4c-dc93cecb2898": {
    "id": "e310cba4-c505-43b8-9c4c-dc93cecb2898",
@@ -500,6 +490,26 @@
    "deadline": "",
    "status": "open",
    "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
+  },
+  "c844bf5d-f456-4482-8a98-63f320f21e66": {
+   "id": "c844bf5d-f456-4482-8a98-63f320f21e66",
+   "employer": "Grant Thornton",
+   "title": "IT Audit School Leaver Programme",
+   "level": "6",
+   "location": "London, United Kingdom",
+   "deadline": "",
+   "status": "open",
+   "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
+  },
+  "7c286d04-5513-4989-8bf6-8fcf4bf49cac": {
+   "id": "7c286d04-5513-4989-8bf6-8fcf4bf49cac",
+   "employer": "Dentons",
+   "title": "Solicitor Apprenticeship 2027",
+   "level": "7",
+   "location": "London, Milton Keynes",
+   "deadline": "2026-12-18",
+   "status": "reference_only",
+   "apply": "https://ukime-earlycareers.dentons.com/p/10"
   },
   "97d76ed2-b069-4947-8c8c-3f47a0bce2de": {
    "id": "97d76ed2-b069-4947-8c8c-3f47a0bce2de",
@@ -990,16 +1000,6 @@
    "deadline": "2026-09-25",
    "status": "reference_only",
    "apply": "https://search.jobs.barclays/job/london/2027-operations-analyst-degree-apprenticeship-programme-london/13015/JR-0000129617"
-  },
-  "881dbfd0-6f80-4811-bd53-2c32605066ad": {
-   "id": "881dbfd0-6f80-4811-bd53-2c32605066ad",
-   "employer": "Barclays",
-   "title": "Technology Developer Degree Apprenticeship Programme 2027 – Northampton",
-   "level": "6",
-   "location": "Northampton",
-   "deadline": "2026-09-25",
-   "status": "reference_only",
-   "apply": "https://search.jobs.barclays/job/northampton/2027-technology-developer-degree-apprenticeship-programme-northampton/13015/JR-0000129431"
   }
  }
 }

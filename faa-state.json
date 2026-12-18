@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -511,6 +511,16 @@
    "posted": "2026-10-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059710"
   },
+  "2000060482": {
+   "id": "2000060482",
+   "employer": "LEONARDO MW LTD",
+   "title": "Electronics Engineering Degree Apprentice",
+   "level": "6",
+   "location": "Road SS14",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-17",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000060482"
+  },
   "2000060574": {
    "id": "2000060574",
    "employer": "PAUL BASHAM ASSOCIATES LTD ",
@@ -951,23 +961,13 @@
    "posted": "2026-11-16",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064232"
   },
-  "2000064236": {
-   "id": "2000064236",
-   "employer": "Network Rail",
-   "title": "Level 6 Digital & Technology Solutions Apprenticeship",
-   "level": "6",
-   "location": "Milton Keynes MK9",
-   "deadline": "2026-12-21",
-   "posted": "2026-11-16",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064236"
-  },
   "2000064248": {
    "id": "2000064248",
    "employer": "Network Rail",
    "title": "Level 6 Rail & Rail Systems Engineering Apprenticeship",
    "level": "6",
    "location": "Birmingham B1 +9 more",
-   "deadline": "2026-12-21",
+   "deadline": "2027-01-11",
    "posted": "2026-11-16",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064248"
   },
@@ -2001,56 +2001,6 @@
    "posted": "2026-12-11",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068240"
   },
-  "2000068258": {
-   "id": "2000068258",
-   "employer": "Forestry Commission",
-   "title": "Development Woodland Officer - Degree Apprenticeship - South West",
-   "level": "6",
-   "location": "national",
-   "deadline": "2027-02-21",
-   "posted": "2026-12-11",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068258"
-  },
-  "2000068259": {
-   "id": "2000068259",
-   "employer": "Forestry Commission",
-   "title": "Development Woodland Officer - Degree Apprenticeship - Yorkshire and North East",
-   "level": "6",
-   "location": "national",
-   "deadline": "2027-02-21",
-   "posted": "2026-12-11",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068259"
-  },
-  "2000068262": {
-   "id": "2000068262",
-   "employer": "Forestry Commission",
-   "title": "Development Woodland Officer - Degree Apprenticeship - South East and London",
-   "level": "6",
-   "location": "national",
-   "deadline": "2027-02-21",
-   "posted": "2026-12-11",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068262"
-  },
-  "2000068263": {
-   "id": "2000068263",
-   "employer": "Forestry Commission",
-   "title": "Development Woodland Officer - Degree Apprenticeship - North West West Midlands",
-   "level": "6",
-   "location": "national",
-   "deadline": "2027-02-21",
-   "posted": "2026-12-11",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068263"
-  },
-  "2000068265": {
-   "id": "2000068265",
-   "employer": "Forestry Commission",
-   "title": "Development Woodland Officer - Degree Apprenticeship - East and East Midlands Area Team",
-   "level": "6",
-   "location": "national",
-   "deadline": "2027-02-21",
-   "posted": "2026-12-11",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068265"
-  },
   "2000068267": {
    "id": "2000068267",
    "employer": "AtkinsRéalis",
@@ -2090,16 +2040,6 @@
    "deadline": "2027-01-31",
    "posted": "2026-12-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068299"
-  },
-  "2000068300": {
-   "id": "2000068300",
-   "employer": "INVICTUS EDUCATION TRUST",
-   "title": "Digital Marketing Apprentice",
-   "level": "6",
-   "location": "Kinver DY7",
-   "deadline": "2026-12-21",
-   "posted": "2026-12-14",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068300"
   },
   "2000068303": {
    "id": "2000068303",
@@ -2691,6 +2631,26 @@
    "posted": "2026-12-16",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068918"
   },
+  "2000068924": {
+   "id": "2000068924",
+   "employer": "AtkinsRéalis",
+   "title": "Project Manager Degree Apprentice - Defence - Cheltenham",
+   "level": "6",
+   "location": "Clarence Street GL50",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-18",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068924"
+  },
+  "2000068925": {
+   "id": "2000068925",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Water - Derby",
+   "level": "6",
+   "location": "Pride Park DE24",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-17",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068925"
+  },
   "2000068976": {
    "id": "2000068976",
    "employer": "JACOBS U.K. LIMITED",
@@ -2700,6 +2660,76 @@
    "deadline": "2027-01-31",
    "posted": "2026-12-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068976"
+  },
+  "2000068989": {
+   "id": "2000068989",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice",
+   "level": "6",
+   "location": "London SE1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-17",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068989"
+  },
+  "2000069005": {
+   "id": "2000069005",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Mechanical Engineering Apprentice",
+   "level": "6",
+   "location": "Manchester M2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-17",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069005"
+  },
+  "2000069011": {
+   "id": "2000069011",
+   "employer": "OVE ARUP & PARTNERS INTERNATIONAL LIMITED",
+   "title": "Electrical Engineering - Building Services - Bristol, Apprenticeship Level 6",
+   "level": "6",
+   "location": "Redcliffe BS1",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-17",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069011"
+  },
+  "2000069014": {
+   "id": "2000069014",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice",
+   "level": "6",
+   "location": "Leeds LS10",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-17",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069014"
+  },
+  "2000069023": {
+   "id": "2000069023",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice (Newcastle)",
+   "level": "6",
+   "location": "Newcastle Upon Tyne NE1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-17",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069023"
+  },
+  "2000069033": {
+   "id": "2000069033",
+   "employer": "OVE ARUP & PARTNERS INTERNATIONAL LIMITED",
+   "title": "Building Services - Facilities Management, Apprenticeship Level 6",
+   "level": "6",
+   "location": "Redcliffe BS1",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-17",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069033"
+  },
+  "2000069087": {
+   "id": "2000069087",
+   "employer": "LEONARDO MW LTD",
+   "title": "Electronics Engineering Degree Apprentice",
+   "level": "6",
+   "location": "Road SS14",
+   "deadline": "2027-02-27",
+   "posted": "2026-12-17",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069087"
   }
  }
 }
