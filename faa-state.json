@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -240,166 +240,6 @@
    "deadline": "2027-02-17",
    "posted": "2026-10-07",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057615"
-  },
-  "2000058198": {
-   "id": "2000058198",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Water - Redditch (2027)",
-   "level": "6",
-   "location": "Redditch B98",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058198"
-  },
-  "2000058377": {
-   "id": "2000058377",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer",
-   "level": "6",
-   "location": "Bristol BS1",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058377"
-  },
-  "2000058410": {
-   "id": "2000058410",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer",
-   "level": "6",
-   "location": "Exeter EX5",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058410"
-  },
-  "2000058417": {
-   "id": "2000058417",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer",
-   "level": "6",
-   "location": "Manchester United Kingdom M2",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058417"
-  },
-  "2000058440": {
-   "id": "2000058440",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Apprentice Civil Engineer",
-   "level": "6",
-   "location": "Manchester M2",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058440"
-  },
-  "2000058444": {
-   "id": "2000058444",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Water - Warrington (2027)",
-   "level": "6",
-   "location": "Birchwood WA3",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058444"
-  },
-  "2000058453": {
-   "id": "2000058453",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Structural Engineer - Buildings - Oxford (2027)",
-   "level": "6",
-   "location": "Oxford OX1",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058453"
-  },
-  "2000058465": {
-   "id": "2000058465",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Manchester",
-   "level": "6",
-   "location": "Manchester M2",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058465"
-  },
-  "2000058471": {
-   "id": "2000058471",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Reading/Oxford (2027)",
-   "level": "6",
-   "location": "Oxford OX1 +1 more",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058471"
-  },
-  "2000058481": {
-   "id": "2000058481",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Water - Newcastle (2027)",
-   "level": "6",
-   "location": "Newcastle Upon Tyne NE1",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058481"
-  },
-  "2000058487": {
-   "id": "2000058487",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Water - Leeds (2027)",
-   "level": "6",
-   "location": "Leeds LS1",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058487"
-  },
-  "2000058490": {
-   "id": "2000058490",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Water - Brighton (2027)",
-   "level": "6",
-   "location": "Brighton BN1",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058490"
-  },
-  "2000058492": {
-   "id": "2000058492",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Water - High Wycombe (2027)",
-   "level": "6",
-   "location": "High Wycombe HP11",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058492"
-  },
-  "2000058497": {
-   "id": "2000058497",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Water - Reading (2027)",
-   "level": "6",
-   "location": "Waterman Place RG1",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058497"
-  },
-  "2000058587": {
-   "id": "2000058587",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Glasgow",
-   "level": "6",
-   "location": "Glasgow G2",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-12",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058587"
-  },
-  "2000058598": {
-   "id": "2000058598",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Glasgow",
-   "level": "6",
-   "location": "Glasgow G2",
-   "deadline": "2026-12-18",
-   "posted": "2026-10-12",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000058598"
   },
   "2000059042": {
    "id": "2000059042",
@@ -1181,36 +1021,6 @@
    "posted": "2026-11-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064651"
   },
-  "2000064717": {
-   "id": "2000064717",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Structural Engineer - Birmingham",
-   "level": "6",
-   "location": "Birmingham B2",
-   "deadline": "2026-12-18",
-   "posted": "2026-11-18",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064717"
-  },
-  "2000064721": {
-   "id": "2000064721",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Civil Engineer - Bristol",
-   "level": "6",
-   "location": "Bristol BS1",
-   "deadline": "2026-12-18",
-   "posted": "2026-11-18",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064721"
-  },
-  "2000064728": {
-   "id": "2000064728",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice Structural Engineer - Bristol",
-   "level": "6",
-   "location": "Bristol BS1",
-   "deadline": "2026-12-18",
-   "posted": "2026-11-18",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064728"
-  },
   "2000064829": {
    "id": "2000064829",
    "employer": "BAM NUTTALL LIMITED",
@@ -1240,16 +1050,6 @@
    "deadline": "2027-01-15",
    "posted": "2026-11-18",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064862"
-  },
-  "2000064864": {
-   "id": "2000064864",
-   "employer": "Office of Communications (Ofcom)",
-   "title": "Spectrum Engineering Officer Apprentice",
-   "level": "6",
-   "location": "Baldock SG7",
-   "deadline": "2026-12-18",
-   "posted": "2026-11-18",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064864"
   },
   "2000064869": {
    "id": "2000064869",
@@ -1341,16 +1141,6 @@
    "posted": "2026-11-24",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065549"
   },
-  "2000065779": {
-   "id": "2000065779",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Apprentice Structural Engineer - Reading",
-   "level": "6",
-   "location": "Waterman Place RG1",
-   "deadline": "2026-12-18",
-   "posted": "2026-11-25",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065779"
-  },
   "2000065865": {
    "id": "2000065865",
    "employer": "AJ Bell plc",
@@ -1430,16 +1220,6 @@
    "deadline": "2027-02-26",
    "posted": "2026-12-02",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066673"
-  },
-  "2000066675": {
-   "id": "2000066675",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Degree Apprentice M&E (Building Services) - Reading",
-   "level": "6",
-   "location": "Waterman Place RG1",
-   "deadline": "2026-12-18",
-   "posted": "2026-12-02",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066675"
   },
   "2000066679": {
    "id": "2000066679",
@@ -1671,16 +1451,6 @@
    "posted": "2026-12-08",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067507"
   },
-  "2000067528": {
-   "id": "2000067528",
-   "employer": "STANTEC UK LIMITED",
-   "title": "Apprentice Data and Digital Services",
-   "level": "6",
-   "location": "Leeds LS1 +4 more",
-   "deadline": "2026-12-18",
-   "posted": "2026-12-08",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067528"
-  },
   "2000067683": {
    "id": "2000067683",
    "employer": "DEVONPORT ROYAL DOCKYARD LIMITED",
@@ -1780,16 +1550,6 @@
    "deadline": "2027-01-31",
    "posted": "2026-12-10",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067935"
-  },
-  "2000067964": {
-   "id": "2000067964",
-   "employer": "Arcadis",
-   "title": "Apprentice Quantity Surveyor",
-   "level": "6",
-   "location": "Newcastle Upon Tyne NE1",
-   "deadline": "2026-12-18",
-   "posted": "2026-12-10",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067964"
   },
   "2000067982": {
    "id": "2000067982",
@@ -2171,16 +1931,6 @@
    "posted": "2026-12-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068361"
   },
-  "2000068366": {
-   "id": "2000068366",
-   "employer": "AtkinsRéalis",
-   "title": "Project Manager Degree Apprentice - Buildings and Places - Bristol",
-   "level": "6",
-   "location": "Almondsbury BS32",
-   "deadline": "2027-02-25",
-   "posted": "2026-12-14",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068366"
-  },
   "2000068367": {
    "id": "2000068367",
    "employer": "AMAZON UK SERVICES LTD.",
@@ -2210,26 +1960,6 @@
    "deadline": "2027-01-22",
    "posted": "2026-12-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068384"
-  },
-  "2000068400": {
-   "id": "2000068400",
-   "employer": "AtkinsRéalis",
-   "title": "Electro-Mechanical Engineer Degree Apprentice – Transportation – Swindon",
-   "level": "6",
-   "location": "Swindon SN1",
-   "deadline": "2027-02-25",
-   "posted": "2026-12-14",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068400"
-  },
-  "2000068402": {
-   "id": "2000068402",
-   "employer": "AtkinsRéalis",
-   "title": "Building Surveyor Degree Apprentice - Buildings and Places - Nottingham",
-   "level": "6",
-   "location": "Nottingham NG1",
-   "deadline": "2027-02-25",
-   "posted": "2026-12-14",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068402"
   },
   "2000068433": {
    "id": "2000068433",
@@ -2360,16 +2090,6 @@
    "deadline": "2027-01-31",
    "posted": "2026-12-15",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068636"
-  },
-  "2000068640": {
-   "id": "2000068640",
-   "employer": "AtkinsRéalis",
-   "title": "Project Manager Degree Apprentice - Transportation - Derby",
-   "level": "6",
-   "location": "Pride Park DE24",
-   "deadline": "2027-02-25",
-   "posted": "2026-12-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068640"
   },
   "2000068641": {
    "id": "2000068641",
@@ -2730,6 +2450,86 @@
    "deadline": "2027-02-27",
    "posted": "2026-12-17",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069087"
+  },
+  "2000069238": {
+   "id": "2000069238",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Non-Destructive Testing Engineering Degree Apprenticeship - Derby, UK",
+   "level": "6",
+   "location": "Derby DE24",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-18",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069238"
+  },
+  "2000069248": {
+   "id": "2000069248",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Non-Destructive Testing Engineering Degree Apprenticeship - Bristol, UK",
+   "level": "6",
+   "location": "Bristol BS34",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-18",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069248"
+  },
+  "2000069257": {
+   "id": "2000069257",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Non-Destructive Testing Engineering Degree Apprenticeship - Ansty, UK",
+   "level": "6",
+   "location": "Coventry CV7",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-18",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069257"
+  },
+  "2000069261": {
+   "id": "2000069261",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Non-Destructive Testing Engineering Degree Apprenticeship - Barnoldswick, UK",
+   "level": "6",
+   "location": "Barnoldswick BB18",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-18",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069261"
+  },
+  "2000069263": {
+   "id": "2000069263",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Non-Destructive Testing Engineering Degree Apprenticeship - Rotherham, UK",
+   "level": "6",
+   "location": "Rotherham S60",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-18",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069263"
+  },
+  "2000069265": {
+   "id": "2000069265",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Nuclear Submarines Non-Destructive Testing Degree Apprenticeship - Raynesway, UK",
+   "level": "6",
+   "location": "Derby DE21",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-18",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069265"
+  },
+  "2000069285": {
+   "id": "2000069285",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Manufacturing Engineering Degree Apprenticeship - Solihull, UK",
+   "level": "6",
+   "location": "Solihull Parkway B37",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-18",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069285"
+  },
+  "2000069294": {
+   "id": "2000069294",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Manufacturing Engineering Degree Apprenticeship - Barnoldswick, UK",
+   "level": "6",
+   "location": "Barnoldswick BB18",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-18",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069294"
   }
  }
 }
