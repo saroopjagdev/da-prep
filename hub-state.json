@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19",
+ "checked": "2026-12-20",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -138,7 +138,7 @@
    "level": "7",
    "location": "London",
    "deadline": "2027-01-03",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://www.apply4law.com/whitecase"
   },
   "fee790bc-5e01-4a59-a9b0-c7d13f3488ca": {
@@ -200,26 +200,6 @@
    "deadline": "2027-01-10",
    "status": "open",
    "apply": "https://higherin.com/jobs/46016/awe/electronic-design-level-6-apprenticeship-2027"
-  },
-  "9a63f16e-c0fd-4fa7-9696-668d335fc8f8": {
-   "id": "9a63f16e-c0fd-4fa7-9696-668d335fc8f8",
-   "employer": "AWE",
-   "title": "Building Services Asset Engineering Level 6 Apprenticeship 2027",
-   "level": "6",
-   "location": "Aldermaston, Burghfield",
-   "deadline": "2026-12-20",
-   "status": "closing_soon",
-   "apply": "https://higherin.com/jobs/46012/awe/building-services-asset-engineering-level-6-apprenticeship-2027"
-  },
-  "8ed7ecf5-15c0-40a7-933e-96e0c22132f3": {
-   "id": "8ed7ecf5-15c0-40a7-933e-96e0c22132f3",
-   "employer": "AWE",
-   "title": "Manufacturing Engineer Level 6 Apprenticeship 2027",
-   "level": "6",
-   "location": "Aldermaston, Burghfield",
-   "deadline": "2026-12-20",
-   "status": "closing_soon",
-   "apply": "https://higherin.com/jobs/46019/awe/manufacturing-engineer-level-6-apprenticeship-2027"
   },
   "84013fd8-ea3c-47ca-a09c-ae9c502547d9": {
    "id": "84013fd8-ea3c-47ca-a09c-ae9c502547d9",
@@ -501,6 +481,26 @@
    "status": "open",
    "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
   },
+  "ed50727d-1ef0-4929-ab9e-b723c806c50d": {
+   "id": "ed50727d-1ef0-4929-ab9e-b723c806c50d",
+   "employer": "Grant Thornton",
+   "title": "Not for Profit Audit School Leaver Programme",
+   "level": "6",
+   "location": "London, Birmingham, United Kingdom",
+   "deadline": "",
+   "status": "open",
+   "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
+  },
+  "bc9a8441-0bb0-41e8-bb7d-a2802ed47401": {
+   "id": "bc9a8441-0bb0-41e8-bb7d-a2802ed47401",
+   "employer": "Grant Thornton",
+   "title": "Pension Audit School Leaver Programme",
+   "level": "6",
+   "location": "Manchester, United Kingdom",
+   "deadline": "",
+   "status": "open",
+   "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
+  },
   "7c286d04-5513-4989-8bf6-8fcf4bf49cac": {
    "id": "7c286d04-5513-4989-8bf6-8fcf4bf49cac",
    "employer": "Dentons",
@@ -540,6 +540,26 @@
    "deadline": "2026-11-24",
    "status": "reference_only",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000062570"
+  },
+  "9a63f16e-c0fd-4fa7-9696-668d335fc8f8": {
+   "id": "9a63f16e-c0fd-4fa7-9696-668d335fc8f8",
+   "employer": "AWE",
+   "title": "Building Services Asset Engineering Level 6 Apprenticeship 2027",
+   "level": "6",
+   "location": "Aldermaston, Burghfield",
+   "deadline": "2026-12-20",
+   "status": "reference_only",
+   "apply": "https://higherin.com/jobs/46012/awe/building-services-asset-engineering-level-6-apprenticeship-2027"
+  },
+  "8ed7ecf5-15c0-40a7-933e-96e0c22132f3": {
+   "id": "8ed7ecf5-15c0-40a7-933e-96e0c22132f3",
+   "employer": "AWE",
+   "title": "Manufacturing Engineer Level 6 Apprenticeship 2027",
+   "level": "6",
+   "location": "Aldermaston, Burghfield",
+   "deadline": "2026-12-20",
+   "status": "reference_only",
+   "apply": "https://higherin.com/jobs/46019/awe/manufacturing-engineer-level-6-apprenticeship-2027"
   },
   "5fc93154-198e-4883-a21e-daaa6b6a120b": {
    "id": "5fc93154-198e-4883-a21e-daaa6b6a120b",
@@ -980,26 +1000,6 @@
    "deadline": "2026-09-25",
    "status": "reference_only",
    "apply": "https://search.jobs.barclays/job/london/2027-business-banking-degree-apprenticeship-programme-london/13015/JR-0000129411"
-  },
-  "dbce8cc2-a318-47ab-942c-957c57003bad": {
-   "id": "dbce8cc2-a318-47ab-942c-957c57003bad",
-   "employer": "Barclays",
-   "title": "Business Banking Degree Apprenticeship Programme 2027 – Northampton",
-   "level": "6",
-   "location": "Northampton",
-   "deadline": "2026-09-25",
-   "status": "reference_only",
-   "apply": "https://search.jobs.barclays/job/northampton/2027-business-banking-degree-apprenticeship-programme-northampton/13015/JR-0000129419"
-  },
-  "cf0aa56f-fd16-4d67-8aa5-6e2c3dca9f1e": {
-   "id": "cf0aa56f-fd16-4d67-8aa5-6e2c3dca9f1e",
-   "employer": "Barclays",
-   "title": "Operations Analyst Degree Apprenticeship Programme 2027 – London",
-   "level": "6",
-   "location": "London",
-   "deadline": "2026-09-25",
-   "status": "reference_only",
-   "apply": "https://search.jobs.barclays/job/london/2027-operations-analyst-degree-apprenticeship-programme-london/13015/JR-0000129617"
   }
  }
 }
