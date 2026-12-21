@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -90,16 +90,6 @@
    "deadline": "2027-02-19",
    "posted": "2026-10-02",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000055815"
-  },
-  "2000057112": {
-   "id": "2000057112",
-   "employer": "BASKETDROP LTD. ",
-   "title": "Food Safety Manager Apprentice",
-   "level": "6",
-   "location": "national",
-   "deadline": "2026-12-20",
-   "posted": "2026-10-05",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057112"
   },
   "2000057141": {
    "id": "2000057141",
@@ -251,16 +241,6 @@
    "posted": "2026-10-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059042"
   },
-  "2000059071": {
-   "id": "2000059071",
-   "employer": "AWE PLC",
-   "title": "Building Services Asset Engineering Degree Apprenticeship",
-   "level": "6",
-   "location": "Reading RG7",
-   "deadline": "2026-12-20",
-   "posted": "2026-10-14",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059071"
-  },
   "2000059073": {
    "id": "2000059073",
    "employer": "AWE PLC",
@@ -270,16 +250,6 @@
    "deadline": "2027-01-10",
    "posted": "2026-10-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059073"
-  },
-  "2000059077": {
-   "id": "2000059077",
-   "employer": "AWE PLC",
-   "title": "Manufacturing Engineer Apprenticeship",
-   "level": "6",
-   "location": "Reading RG7",
-   "deadline": "2026-12-20",
-   "posted": "2026-10-14",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059077"
   },
   "2000059136": {
    "id": "2000059136",
@@ -1091,16 +1061,6 @@
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065027"
   },
-  "2000065032": {
-   "id": "2000065032",
-   "employer": "SVG IT LTD",
-   "title": "IT Engineer Apprentice",
-   "level": "6",
-   "location": "Stoke-On-Trent ST4",
-   "deadline": "2026-12-20",
-   "posted": "2026-11-19",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065032"
-  },
   "2000065045": {
    "id": "2000065045",
    "employer": "WSP UK LIMITED",
@@ -1120,16 +1080,6 @@
    "deadline": "2027-04-30",
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065092"
-  },
-  "2000065348": {
-   "id": "2000065348",
-   "employer": "WINSCOMBE EYE CLINIC LTD ",
-   "title": "Apprentice Dispensing Optician (Funded Level 6 Apprenticeship)",
-   "level": "6",
-   "location": "WINSCOMBE BS25",
-   "deadline": "2026-12-20",
-   "posted": "2026-11-23",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065348"
   },
   "2000065549": {
    "id": "2000065549",
@@ -1800,6 +1750,16 @@
    "deadline": "2027-01-31",
    "posted": "2026-12-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068299"
+  },
+  "2000068302": {
+   "id": "2000068302",
+   "employer": "LUBRIZOL LIMITED",
+   "title": "Degree Apprenticeship Course: BEng Materials Technologist",
+   "level": "6",
+   "location": "Hazelwood DE6",
+   "deadline": "2027-01-03",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068302"
   },
   "2000068303": {
    "id": "2000068303",
@@ -2511,6 +2471,26 @@
    "posted": "2026-12-18",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069265"
   },
+  "2000069277": {
+   "id": "2000069277",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Manufacturing Engineering Degree Apprenticeship - Derby, UK",
+   "level": "6",
+   "location": "Derby DE24",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069277"
+  },
+  "2000069284": {
+   "id": "2000069284",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Manufacturing Engineering Degree Apprenticeship - Bristol, UK",
+   "level": "6",
+   "location": "Bristol BS34",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069284"
+  },
   "2000069285": {
    "id": "2000069285",
    "employer": "ROLLS-ROYCE PLC",
@@ -2521,6 +2501,16 @@
    "posted": "2026-12-18",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069285"
   },
+  "2000069289": {
+   "id": "2000069289",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Manufacturing Engineering Degree Apprenticeship - Annesley, UK",
+   "level": "6",
+   "location": "Nottingham NG15",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069289"
+  },
   "2000069294": {
    "id": "2000069294",
    "employer": "ROLLS-ROYCE PLC",
@@ -2530,6 +2520,146 @@
    "deadline": "2027-02-19",
    "posted": "2026-12-18",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069294"
+  },
+  "2000069299": {
+   "id": "2000069299",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Manufacturing Engineering Degree Apprenticeship - Rotherham, UK",
+   "level": "6",
+   "location": "Rotherham S60",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069299"
+  },
+  "2000069300": {
+   "id": "2000069300",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Manufacturing Engineering Degree Apprenticeship - Washington, UK",
+   "level": "6",
+   "location": "Washington NE38",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069300"
+  },
+  "2000069302": {
+   "id": "2000069302",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Power Systems Manufacturing Engineering Degree Apprenticeship - Winsford, UK",
+   "level": "6",
+   "location": "Winsford CW7",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069302"
+  },
+  "2000069303": {
+   "id": "2000069303",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Software Engineering Degree Apprenticeship - Solihull, UK",
+   "level": "6",
+   "location": "Solihull Parkway B37",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069303"
+  },
+  "2000069304": {
+   "id": "2000069304",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Power Systems Software Engineering Degree Apprenticeship - Heybridge, UK",
+   "level": "6",
+   "location": "Heybridge, Maldon CM9",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069304"
+  },
+  "2000069317": {
+   "id": "2000069317",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Enterprise (Aerospace) Business Degree Apprenticeship - Derby, UK",
+   "level": "6",
+   "location": "Derby DE24",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069317"
+  },
+  "2000069321": {
+   "id": "2000069321",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Enterprise (Aerospace) Business Degree Apprenticeship - Bristol, UK",
+   "level": "6",
+   "location": "Bristol BS34",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069321"
+  },
+  "2000069323": {
+   "id": "2000069323",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Project Management Degree Apprenticeship - Derby, UK",
+   "level": "6",
+   "location": "Derby DE24",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069323"
+  },
+  "2000069324": {
+   "id": "2000069324",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Project Management Degree Apprenticeship - Bristol, UK",
+   "level": "6",
+   "location": "Bristol BS34",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069324"
+  },
+  "2000069325": {
+   "id": "2000069325",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Supply Chain Management Degree Apprenticeship - Derby, UK",
+   "level": "6",
+   "location": "Derby DE24",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069325"
+  },
+  "2000069329": {
+   "id": "2000069329",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Supply Chain Management Degree Apprenticeship - Bristol, UK",
+   "level": "6",
+   "location": "Bristol BS34",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069329"
+  },
+  "2000069333": {
+   "id": "2000069333",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Supply Chain Management Degree Apprenticeship - Solihull, UK",
+   "level": "6",
+   "location": "Solihull Parkway B37",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069333"
+  },
+  "2000069335": {
+   "id": "2000069335",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Supply Chain Management Degree Apprenticeship - Washington, UK",
+   "level": "6",
+   "location": "Washington NE38",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069335"
+  },
+  "2000069346": {
+   "id": "2000069346",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Civil Engineering Apprentice (Manchester)",
+   "level": "6",
+   "location": "Manchester M2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069346"
   }
  }
 }

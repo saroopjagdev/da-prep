@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -428,7 +428,7 @@
    "level": "6",
    "location": "Broughton, North Wales, United Kingdom",
    "deadline": "2027-01-04",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Broughton/Supply-Chain--Business-Degree--Apprenticeship_JR10427958"
   },
   "7d5b189a-5863-428d-9914-ede0bf0e4a0f": {
@@ -438,7 +438,7 @@
    "level": "6",
    "location": "Filton, Bristol, United Kingdom",
    "deadline": "2027-01-04",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Bristol-Area/Customer-Service-Engineering-Degree-Apprenticeship_JR10429178"
   },
   "11208ba4-70bd-49ab-8c7b-667ca1f0cfa2": {
