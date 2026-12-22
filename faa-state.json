@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21",
+ "checked": "2026-12-22",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -520,16 +520,6 @@
    "deadline": "2027-02-01",
    "posted": "2026-11-09",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000063275"
-  },
-  "2000063431": {
-   "id": "2000063431",
-   "employer": "AMAZON UK SERVICES LTD.",
-   "title": "Solutions Architect Apprentice (42-Month Fixed Term Contract)",
-   "level": "6",
-   "location": "London EC1A",
-   "deadline": "2026-12-21",
-   "posted": "2026-11-10",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000063431"
   },
   "2000063552": {
    "id": "2000063552",
@@ -1487,7 +1477,7 @@
    "title": "Registered Nurse Degree Apprenticeship",
    "level": "6",
    "location": "Whitby YO21 +1 more",
-   "deadline": "2027-01-05",
+   "deadline": "2026-12-27",
    "posted": "2026-12-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067924"
   },
@@ -1970,16 +1960,6 @@
    "deadline": "2027-02-25",
    "posted": "2026-12-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068450"
-  },
-  "2000068469": {
-   "id": "2000068469",
-   "employer": "AtkinsRéalis",
-   "title": "Electrical and Electronic Engineer Degree Apprentice – Transportation – York",
-   "level": "6",
-   "location": "York YO1",
-   "deadline": "2027-02-25",
-   "posted": "2026-12-15",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068469"
   },
   "2000068496": {
    "id": "2000068496",
@@ -2651,6 +2631,16 @@
    "posted": "2026-12-21",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069335"
   },
+  "2000069343": {
+   "id": "2000069343",
+   "employer": "R A B CONSULTANTS LTD ",
+   "title": "Apprentice Civil Engineer",
+   "level": "6",
+   "location": "LICHFIELD WS13",
+   "deadline": "2027-07-31",
+   "posted": "2026-12-22",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069343"
+  },
   "2000069346": {
    "id": "2000069346",
    "employer": "JACOBS U.K. LIMITED",
@@ -2660,6 +2650,116 @@
    "deadline": "2027-01-31",
    "posted": "2026-12-21",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069346"
+  },
+  "2000069354": {
+   "id": "2000069354",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Electrical Engineering Apprentice",
+   "level": "6",
+   "location": "Manchester M2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069354"
+  },
+  "2000069362": {
+   "id": "2000069362",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Highways Engineering Apprentice (Manchester)",
+   "level": "6",
+   "location": "Manchester M2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069362"
+  },
+  "2000069365": {
+   "id": "2000069365",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Highways Engineering Apprentice (Birmingham)",
+   "level": "6",
+   "location": "Birmingham B4",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069365"
+  },
+  "2000069381": {
+   "id": "2000069381",
+   "employer": "NOVEUM LIMITED",
+   "title": "Degree Apprentice Systems Engineer",
+   "level": "6",
+   "location": "Stafford, ST18",
+   "deadline": "2027-03-08",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069381"
+  },
+  "2000069389": {
+   "id": "2000069389",
+   "employer": "INNOSPEC LIMITED",
+   "title": "Chemist Apprentice",
+   "level": "6",
+   "location": "Ellesmere Port CH65",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069389"
+  },
+  "2000069390": {
+   "id": "2000069390",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Highways Engineering Apprentice (Bristol)",
+   "level": "6",
+   "location": "Bristol BS2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069390"
+  },
+  "2000069409": {
+   "id": "2000069409",
+   "employer": "ROLLS-ROYCE PLC",
+   "title": "Electrical and Electronics Degree Apprenticeship - Solihull, UK",
+   "level": "6",
+   "location": "Solihull Parkway B37",
+   "deadline": "2027-02-19",
+   "posted": "2026-12-21",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069409"
+  },
+  "2000069440": {
+   "id": "2000069440",
+   "employer": "Troup Bywaters + Anders",
+   "title": "L6 Building Services Engineer Degree Apprenticeship",
+   "level": "6",
+   "location": "London NW1",
+   "deadline": "2027-01-04",
+   "posted": "2026-12-22",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069440"
+  },
+  "2000069442": {
+   "id": "2000069442",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Highways Engineering Apprentice (Stevenage)",
+   "level": "6",
+   "location": "London SE1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-22",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069442"
+  },
+  "2000069445": {
+   "id": "2000069445",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Highways Engineering Apprentice (Stockton)",
+   "level": "6",
+   "location": "Stockton on Tees TS18",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-22",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069445"
+  },
+  "2000069464": {
+   "id": "2000069464",
+   "employer": "Cogent Ssc Limited",
+   "title": "Data Scientist apprentice (Access & Value) - Pfizer",
+   "level": "6",
+   "location": "Dorking Road KT20",
+   "deadline": "2027-03-05",
+   "posted": "2026-12-22",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069464"
   }
  }
 }
