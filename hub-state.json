@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -118,7 +118,7 @@
    "level": "7",
    "location": "London",
    "deadline": "2027-01-06",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://joinus.slaughterandmay.com/V2/Vacancy"
   },
   "2873ca67-31b3-48af-809c-0a51a7e62695": {

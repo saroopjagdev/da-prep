@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22",
+ "checked": "2026-12-23",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -1371,16 +1371,6 @@
    "posted": "2026-12-07",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067449"
   },
-  "2000067459": {
-   "id": "2000067459",
-   "employer": "LAING O'ROURKE SERVICES LIMITED",
-   "title": "2027 Quantity Surveying Apprenticeship",
-   "level": "6",
-   "location": "national",
-   "deadline": "2027-01-03",
-   "posted": "2026-12-07",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067459"
-  },
   "2000067507": {
    "id": "2000067507",
    "employer": "LAING O'ROURKE SERVICES LIMITED",
@@ -2501,6 +2491,16 @@
    "posted": "2026-12-18",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069294"
   },
+  "2000069297": {
+   "id": "2000069297",
+   "employer": "GNT UK LIMITED",
+   "title": "Food Science & Applications Degree Apprentice",
+   "level": "6",
+   "location": "MICKLEOVER DE3",
+   "deadline": "2027-02-15",
+   "posted": "2026-12-22",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069297"
+  },
   "2000069299": {
    "id": "2000069299",
    "employer": "ROLLS-ROYCE PLC",
@@ -2727,7 +2727,7 @@
    "title": "L6 Building Services Engineer Degree Apprenticeship",
    "level": "6",
    "location": "London NW1",
-   "deadline": "2027-01-04",
+   "deadline": "2027-02-19",
    "posted": "2026-12-22",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069440"
   },
@@ -2760,6 +2760,96 @@
    "deadline": "2027-03-05",
    "posted": "2026-12-22",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069464"
+  },
+  "2000069551": {
+   "id": "2000069551",
+   "employer": "RHOTIC MEDIA LIMITED",
+   "title": "Sales Manager Apprenticeship",
+   "level": "6",
+   "location": "Chelmsford CM1",
+   "deadline": "2027-02-26",
+   "posted": "2026-12-22",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069551"
+  },
+  "2000069557": {
+   "id": "2000069557",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Water - Birmingham",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069557"
+  },
+  "2000069558": {
+   "id": "2000069558",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Water - Bristol",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069558"
+  },
+  "2000069559": {
+   "id": "2000069559",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Buildings and Places - Epsom",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069559"
+  },
+  "2000069560": {
+   "id": "2000069560",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Water - Birmingham",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069560"
+  },
+  "2000069561": {
+   "id": "2000069561",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Buildings and Places - Exeter",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069561"
+  },
+  "2000069562": {
+   "id": "2000069562",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Water - Bristol",
+   "level": "6",
+   "location": "Almondsbury BS32",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069562"
+  },
+  "2000069563": {
+   "id": "2000069563",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Highways Engineering Apprentice (London)",
+   "level": "6",
+   "location": "London SE1",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069563"
+  },
+  "2000069565": {
+   "id": "2000069565",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Apprentice Civil Engineer (Rivers & Surface Water) Leeds",
+   "level": "6",
+   "location": "Leeds LS10",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069565"
   }
  }
 }
