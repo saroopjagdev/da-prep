@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -2691,6 +2691,16 @@
    "posted": "2026-12-21",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069381"
   },
+  "2000069382": {
+   "id": "2000069382",
+   "employer": "Cogent Ssc Limited",
+   "title": "Laboratory scientist (ARD) degree apprenticeship - Asymchem Ltd",
+   "level": "6",
+   "location": "Sandwich CT13",
+   "deadline": "2027-02-26",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069382"
+  },
   "2000069389": {
    "id": "2000069389",
    "employer": "INNOSPEC LIMITED",
@@ -2850,6 +2860,216 @@
    "deadline": "2027-01-31",
    "posted": "2026-12-23",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069565"
+  },
+  "2000069566": {
+   "id": "2000069566",
+   "employer": "JACOBS U.K. LIMITED",
+   "title": "Apprentice Civil Engineer Bristol (Rivers)",
+   "level": "6",
+   "location": "Bristol BS2",
+   "deadline": "2027-01-31",
+   "posted": "2026-12-24",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069566"
+  },
+  "2000069589": {
+   "id": "2000069589",
+   "employer": "Cogent Ssc Limited",
+   "title": "Analytical Scientist Apprentice - Viatris",
+   "level": "6",
+   "location": "Sandwich CT13",
+   "deadline": "2027-02-26",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069589"
+  },
+  "2000069593": {
+   "id": "2000069593",
+   "employer": "Cogent Ssc Limited",
+   "title": "Formulation & Process Scientist Apprentice - Viatris",
+   "level": "6",
+   "location": "Sandwich CT13",
+   "deadline": "2027-02-26",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069593"
+  },
+  "2000069596": {
+   "id": "2000069596",
+   "employer": "AtkinsRéalis",
+   "title": "Electrical and Electronic Engineer Degree Apprentice - Transportation - Derby",
+   "level": "6",
+   "location": "Pride Park DE24",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069596"
+  },
+  "2000069604": {
+   "id": "2000069604",
+   "employer": "Cogent Ssc Limited",
+   "title": "Laboratory scientist (Process Safety) degree apprenticeship - Asymchem Ltd",
+   "level": "6",
+   "location": "Sandwich CT13",
+   "deadline": "2027-02-26",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069604"
+  },
+  "2000069610": {
+   "id": "2000069610",
+   "employer": "ASSURE TECHNICAL LIMITED",
+   "title": "Cyber Security & Digital Solutions Degree Apprentice",
+   "level": "6",
+   "location": "Malvern WR14",
+   "deadline": "2027-01-22",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069610"
+  },
+  "2000069626": {
+   "id": "2000069626",
+   "employer": "TELEDYNE UK LIMITED",
+   "title": "Manufacturing Engineer Apprenticeship",
+   "level": "6",
+   "location": "Essex CM1",
+   "deadline": "2027-03-03",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069626"
+  },
+  "2000069647": {
+   "id": "2000069647",
+   "employer": "Vital Energi",
+   "title": "Vital Energi Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Blackburn BB1",
+   "deadline": "2027-03-08",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069647"
+  },
+  "2000069650": {
+   "id": "2000069650",
+   "employer": "AtkinsRéalis",
+   "title": "Transport Planner Degree Apprentice - Transportation - Newcastle upon Tyne",
+   "level": "6",
+   "location": "Newcastle Business Park NE4",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069650"
+  },
+  "2000069651": {
+   "id": "2000069651",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Transportation - Birmingham",
+   "level": "6",
+   "location": "Birmingham B3",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069651"
+  },
+  "2000069653": {
+   "id": "2000069653",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Transportation - Stockton on Tees",
+   "level": "6",
+   "location": "Stockton-On-Tees TS17",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069653"
+  },
+  "2000069654": {
+   "id": "2000069654",
+   "employer": "Vital Energi",
+   "title": "Vital Energi Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Blackburn BB1",
+   "deadline": "2027-03-08",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069654"
+  },
+  "2000069655": {
+   "id": "2000069655",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Transportation - Newcastle Upon Tyne",
+   "level": "6",
+   "location": "Newcastle Business Park NE4",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069655"
+  },
+  "2000069657": {
+   "id": "2000069657",
+   "employer": "Vital Energi",
+   "title": "Mechanical Design Degree Apprenticeship",
+   "level": "6",
+   "location": "Blackburn BB1",
+   "deadline": "2027-03-08",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069657"
+  },
+  "2000069658": {
+   "id": "2000069658",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Transportation - Epsom",
+   "level": "6",
+   "location": "Ashley Road KT18",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069658"
+  },
+  "2000069659": {
+   "id": "2000069659",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Transportation - Cambridge",
+   "level": "6",
+   "location": "Girton CB3",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069659"
+  },
+  "2000069660": {
+   "id": "2000069660",
+   "employer": "AtkinsRéalis",
+   "title": "Civil Engineer Degree Apprentice - Transportation - Chelmsford",
+   "level": "6",
+   "location": "Chelmsford CM1",
+   "deadline": "2027-02-25",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069660"
+  },
+  "2000069661": {
+   "id": "2000069661",
+   "employer": "Cummins Ltd",
+   "title": "Degree Apprentice - Data Scientist (Supply Chain) Level 6",
+   "level": "6",
+   "location": "Huddersfield HD1",
+   "deadline": "2027-01-28",
+   "posted": "2026-12-23",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069661"
+  },
+  "2000069673": {
+   "id": "2000069673",
+   "employer": "R A B CONSULTANTS LTD ",
+   "title": "Apprentice Civil Engineer",
+   "level": "6",
+   "location": "LICHFIELD WS13",
+   "deadline": "2027-07-31",
+   "posted": "2026-12-24",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069673"
+  },
+  "2000069674": {
+   "id": "2000069674",
+   "employer": "R A B CONSULTANTS LTD ",
+   "title": "Apprentice Civil Engineer",
+   "level": "6",
+   "location": "LICHFIELD WS13",
+   "deadline": "2027-07-31",
+   "posted": "2026-12-24",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069674"
+  },
+  "2000069676": {
+   "id": "2000069676",
+   "employer": "R A B CONSULTANTS LTD ",
+   "title": "Apprentice Civil Engineer",
+   "level": "6",
+   "location": "LICHFIELD WS13",
+   "deadline": "2027-07-31",
+   "posted": "2026-12-24",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000069676"
   }
  }
 }
