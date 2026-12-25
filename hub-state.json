@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24",
+ "checked": "2026-12-25",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -98,7 +98,7 @@
    "level": "7",
    "location": "London",
    "deadline": "2027-01-08",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://www.reedsmith.com/join-us/united-kingdom/solicitor-apprenticeships/"
   },
   "e310cba4-c505-43b8-9c4c-dc93cecb2898": {
