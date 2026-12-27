@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26",
+ "checked": "2026-12-27",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -198,7 +198,7 @@
    "level": "6",
    "location": "Aldermaston, Burghfield",
    "deadline": "2027-01-10",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://higherin.com/jobs/46016/awe/electronic-design-level-6-apprenticeship-2027"
   },
   "84013fd8-ea3c-47ca-a09c-ae9c502547d9": {
