@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27",
+ "checked": "2026-12-28",
  "jobs": {
   "7f949662-465a-43cb-a95e-1216afb54e93": {
    "id": "7f949662-465a-43cb-a95e-1216afb54e93",
@@ -188,7 +188,7 @@
    "level": "7",
    "location": "Manchester, Lancaster, Preston, Kendal",
    "deadline": "2027-01-11",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://careers.mha.co.uk/job/Manchester-Audit-Junior-AATACA-%28Apprenticeship%29-Manchester-September-2027-M2-3FX/1367897855/"
   },
   "df8438c0-93c7-4bcd-ab46-1c48f64a4952": {
