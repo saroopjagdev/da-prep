@@ -1,505 +1,505 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "jobs": {
-  "7f949662-465a-43cb-a95e-1216afb54e93": {
-   "id": "7f949662-465a-43cb-a95e-1216afb54e93",
-   "employer": "PA Consulting",
-   "title": "Data Science Degree Apprenticeship 2027",
+  "478cb035-b846-41fa-8200-e449a8fc1429": {
+   "id": "478cb035-b846-41fa-8200-e449a8fc1429",
+   "employer": "The Magnum Ice Cream Company",
+   "title": "Food Industry Technologist Degree Apprenticeship 2027",
    "level": "6",
-   "location": "London, Belfast",
-   "deadline": "",
+   "location": "Sharnbrook, Bedfordshire",
+   "deadline": "2027-02-12",
    "status": "open",
-   "apply": "https://www.paconsulting.com/careers/early-careers/uk-apprenticeships"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000064873"
   },
-  "6b8e4ccf-a2ea-4bb3-b599-e404bbc874de": {
-   "id": "6b8e4ccf-a2ea-4bb3-b599-e404bbc874de",
-   "employer": "PA Consulting",
-   "title": "Digital Software Degree Apprenticeship 2027",
+  "b2639b37-2790-4449-81b3-769a9f533bed": {
+   "id": "b2639b37-2790-4449-81b3-769a9f533bed",
+   "employer": "National Grid",
+   "title": "Environmental Degree Apprenticeship 2027",
    "level": "6",
-   "location": "London, Belfast, Manchester",
-   "deadline": "",
+   "location": "Warwick",
+   "deadline": "2027-02-28",
    "status": "open",
-   "apply": "https://www.paconsulting.com/careers/early-careers/uk-apprenticeships"
+   "apply": "https://higherin.com/jobs/47248/national-grid/environmental-degree-apprenticeship-shec-warwick"
   },
-  "1486db83-99a7-4a3f-9f55-0616fd965946": {
-   "id": "1486db83-99a7-4a3f-9f55-0616fd965946",
-   "employer": "Stantec",
-   "title": "Degree Apprentice Civil and Structural Engineer 2027",
+  "46fa89a4-d390-4550-a458-d4bc3a855e3a": {
+   "id": "46fa89a4-d390-4550-a458-d4bc3a855e3a",
+   "employer": "Mott MacDonald",
+   "title": "Environmental Practitioner Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Bristol",
+   "deadline": "2027-01-15",
+   "status": "open",
+   "apply": "https://higherin.com/jobs/47778/mott-macdonald/2027-uk-degree-apprenticeship-programme-environmental-practitioner"
+  },
+  "5c4c8a5e-9b2c-4b33-b5f9-2015f776a397": {
+   "id": "5c4c8a5e-9b2c-4b33-b5f9-2015f776a397",
+   "employer": "Morrisons",
+   "title": "Retail Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Bridlington, Chippenham, Maidstone, Manchester, Mansfield, Sheffield, Sutton, Tynemouth North Shields, Winsford",
+   "deadline": "2027-02-01",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000060939"
+  },
+  "092f2a12-9b28-45fe-bc35-c169b9d8a8d8": {
+   "id": "092f2a12-9b28-45fe-bc35-c169b9d8a8d8",
+   "employer": "Morrisons",
+   "title": "Food Technical Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Knaresborough",
+   "deadline": "2027-02-01",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000050834"
+  },
+  "ecf931c2-02a1-45bc-bafd-5604033ecb0c": {
+   "id": "ecf931c2-02a1-45bc-bafd-5604033ecb0c",
+   "employer": "Jacobs",
+   "title": "Water Scientist Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Manchester",
+   "deadline": "2027-01-31",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000067935"
+  },
+  "ead668d1-7ec4-4a46-816b-94a232ceef99": {
+   "id": "ead668d1-7ec4-4a46-816b-94a232ceef99",
+   "employer": "Halo",
+   "title": "Project Management Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Ipswich",
+   "deadline": "2027-04-30",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000059136"
+  },
+  "7f01b6b6-2916-4771-aa74-80f65f515d2f": {
+   "id": "7f01b6b6-2916-4771-aa74-80f65f515d2f",
+   "employer": "GNT",
+   "title": "Food Science and Applications Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Derby",
+   "deadline": "2027-02-15",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069297"
+  },
+  "b544e0fd-9b49-496f-9dc7-433752dcd876": {
+   "id": "b544e0fd-9b49-496f-9dc7-433752dcd876",
+   "employer": "FGP Surveyors",
+   "title": "Rural Practice Chartered Surveyor Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Knutsford",
+   "deadline": "2027-04-01",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000061339"
+  },
+  "f20ccb41-b73d-4111-9902-0cd62acbe57e": {
+   "id": "f20ccb41-b73d-4111-9902-0cd62acbe57e",
+   "employer": "AtkinsRéalis",
+   "title": "Environmental Practitioner Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Peterborough",
+   "deadline": "2027-02-25",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000067982"
+  },
+  "0203e257-282d-4cfa-8fc2-6c29e0c5ee78": {
+   "id": "0203e257-282d-4cfa-8fc2-6c29e0c5ee78",
+   "employer": "Arup",
+   "title": "Environment, Climate and Sustainability (Ecologist) Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Manchester",
+   "deadline": "2027-01-22",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000068207"
+  },
+  "bdc36212-4682-4eaf-919a-9f86c98618d5": {
+   "id": "bdc36212-4682-4eaf-919a-9f86c98618d5",
+   "employer": "Arup",
+   "title": "Ecologist Degree Apprenticeship 2027, Birmingham",
+   "level": "6",
+   "location": "Birmingham",
+   "deadline": "2027-01-22",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000068195"
+  },
+  "16c254aa-c78b-4fd3-aa01-6645464e8e83": {
+   "id": "16c254aa-c78b-4fd3-aa01-6645464e8e83",
+   "employer": "Rhotic Media",
+   "title": "Sales Manager Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Chelmsford",
+   "deadline": "2027-02-26",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069551"
+  },
+  "dad84a9a-0e45-4294-82ac-f0d8210eab7c": {
+   "id": "dad84a9a-0e45-4294-82ac-f0d8210eab7c",
+   "employer": "Molson Coors",
+   "title": "Sales Degree Apprenticeship 2027",
    "level": "6",
    "location": "Multiple UK locations",
-   "deadline": "",
+   "deadline": "2027-01-15",
    "status": "open",
-   "apply": "https://stantec.jobs/campaigns/apprenticeships/jobs/"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000059145"
   },
-  "67ab411b-e569-48a8-a4f6-18b4df3895da": {
-   "id": "67ab411b-e569-48a8-a4f6-18b4df3895da",
+  "72acfceb-36db-49cf-bb11-fa103a6eeb78": {
+   "id": "72acfceb-36db-49cf-bb11-fa103a6eeb78",
+   "employer": "Caterpillar",
+   "title": "Sales and Marketing Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Peterborough",
+   "deadline": "2027-01-28",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000067187"
+  },
+  "3e0936a0-13e2-47e4-ac21-b895e33eb3ed": {
+   "id": "3e0936a0-13e2-47e4-ac21-b895e33eb3ed",
+   "employer": "Amazon",
+   "title": "Sales Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "London",
+   "deadline": "2027-01-31",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000068367"
+  },
+  "7c800643-43fb-45c6-ba11-79530f5d7006": {
+   "id": "7c800643-43fb-45c6-ba11-79530f5d7006",
+   "employer": "Viatris",
+   "title": "Formulation and Process Scientist Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Sandwich, Kent",
+   "deadline": "2027-02-26",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069593"
+  },
+  "7755330d-4f8b-44a3-a02d-3aa0a1b861da": {
+   "id": "7755330d-4f8b-44a3-a02d-3aa0a1b861da",
+   "employer": "Viatris",
+   "title": "Analytical Scientist Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Sandwich, Kent",
+   "deadline": "2027-02-26",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069589"
+  },
+  "38a5c340-388d-470e-b708-a0044204214b": {
+   "id": "38a5c340-388d-470e-b708-a0044204214b",
+   "employer": "Pfizer",
+   "title": "Project Manager Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Sandwich, Kent",
+   "deadline": "2027-04-07",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066730"
+  },
+  "d08005a7-3537-47a0-97c7-f3e50e0be69e": {
+   "id": "d08005a7-3537-47a0-97c7-f3e50e0be69e",
+   "employer": "Pfizer",
+   "title": "Laboratory Scientist Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Sandwich, Kent",
+   "deadline": "2027-02-26",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066679"
+  },
+  "d994ecdc-5d63-4a12-aa76-b512d5e0b249": {
+   "id": "d994ecdc-5d63-4a12-aa76-b512d5e0b249",
+   "employer": "Pfizer",
+   "title": "Design Engineering Sciences Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Cambridge",
+   "deadline": "2027-02-26",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066673"
+  },
+  "9f5cc23c-2e40-4cfb-9fc6-1c075ba37a86": {
+   "id": "9f5cc23c-2e40-4cfb-9fc6-1c075ba37a86",
+   "employer": "Pfizer",
+   "title": "Data Scientist Degree Apprenticeship 2027 (Access and Value)",
+   "level": "6",
+   "location": "Tadworth, Surrey",
+   "deadline": "2027-03-05",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069464"
+  },
+  "f1b58225-a343-485a-90a1-ebc3222f6ecf": {
+   "id": "f1b58225-a343-485a-90a1-ebc3222f6ecf",
+   "employer": "Innospec",
+   "title": "Chemist Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Ellesmere Port",
+   "deadline": "2027-01-22",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069389"
+  },
+  "2830bbbc-2126-4e43-a0d9-a59911162b6c": {
+   "id": "2830bbbc-2126-4e43-a0d9-a59911162b6c",
+   "employer": "Asymchem",
+   "title": "Laboratory Scientist Degree Apprenticeship 2027 (Analytical and Process Safety)",
+   "level": "6",
+   "location": "Sandwich, Kent",
+   "deadline": "2027-02-26",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeships?searchTerm=Asymchem&levelIds=6"
+  },
+  "c4207c9f-0e49-4548-b311-236eac7dee41": {
+   "id": "c4207c9f-0e49-4548-b311-236eac7dee41",
+   "employer": "Rolls-Royce",
+   "title": "Supply Chain Management Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Bristol, Derby, Solihull, Washington",
+   "deadline": "2027-02-19",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeships?searchTerm=Rolls%20Royce%20Supply%20Chain%20Management&levelIds=6"
+  },
+  "47f1db82-dddb-4e8e-a541-6c0eb59eb248": {
+   "id": "47f1db82-dddb-4e8e-a541-6c0eb59eb248",
+   "employer": "Rolls-Royce",
+   "title": "Nuclear Submarines Business Management Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Derby",
+   "deadline": "2027-02-19",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000068834"
+  },
+  "7128ea14-851e-41e5-b124-6f63021c7628": {
+   "id": "7128ea14-851e-41e5-b124-6f63021c7628",
+   "employer": "Rolls-Royce",
+   "title": "Enterprise (Aerospace) Business Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Bristol, Derby",
+   "deadline": "2027-02-19",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeships?searchTerm=Rolls%20Royce%20Enterprise%20Aerospace&levelIds=6"
+  },
+  "b7aa2e0e-c10b-4e7c-a2c4-50a6b3ff1bec": {
+   "id": "b7aa2e0e-c10b-4e7c-a2c4-50a6b3ff1bec",
+   "employer": "Morrisons",
+   "title": "Manufacturing Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Bradford, Colne, Derby, Grimsby, Kettering, Knaresborough, Rudheath, Spalding, Winsford",
+   "deadline": "2027-02-01",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000060932"
+  },
+  "ee4fa1a3-603e-46b9-a458-f7419216847b": {
+   "id": "ee4fa1a3-603e-46b9-a458-f7419216847b",
+   "employer": "Molson Coors",
+   "title": "Operations Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Burton upon Trent",
+   "deadline": "2027-01-15",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000059173"
+  },
+  "1d04e472-59c7-4ff2-8c24-09fab939cfa7": {
+   "id": "1d04e472-59c7-4ff2-8c24-09fab939cfa7",
+   "employer": "Molson Coors",
+   "title": "Logistics Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Burton upon Trent",
+   "deadline": "2027-01-15",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000059137"
+  },
+  "9bd8d952-2a75-48e1-87d3-3a01bb7773a6": {
+   "id": "9bd8d952-2a75-48e1-87d3-3a01bb7773a6",
+   "employer": "Cranswick",
+   "title": "Food Manufacturing Operations Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Barnsley, Hull, Leeds, Malton",
+   "deadline": "2027-04-01",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000051163"
+  },
+  "9128f7ce-3cf5-4a3e-aea5-7c9d805a7bde": {
+   "id": "9128f7ce-3cf5-4a3e-aea5-7c9d805a7bde",
+   "employer": "Caterpillar",
+   "title": "Supply Chain Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Peterborough",
+   "deadline": "2027-01-28",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000066838"
+  },
+  "72668e5e-aee2-4f57-8606-d290636647a3": {
+   "id": "72668e5e-aee2-4f57-8606-d290636647a3",
+   "employer": "Amazon",
+   "title": "Future Operations Leader Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "East of England, East Midlands, North East, North West, South East, South West, West Midlands, Yorkshire and the Humber",
+   "deadline": "2027-02-01",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeships?searchTerm=Amazon%20Future%20Operations%20Leader&levelIds=6"
+  },
+  "c855e08d-9b8d-401c-b9de-5d058d09ac25": {
+   "id": "c855e08d-9b8d-401c-b9de-5d058d09ac25",
+   "employer": "Airbus",
+   "title": "Supply Chain Operations Degree Apprenticeship 2027, Filton",
+   "level": "6",
+   "location": "Filton, Bristol",
+   "deadline": "2027-01-04",
+   "status": "closing_soon",
+   "apply": "https://higherin.com/jobs/45700/airbus/supply-chain-operations-degree-apprenticeship-2027-filton"
+  },
+  "6d534eca-2e5b-43b4-9851-c2fd74e9dcc8": {
+   "id": "6d534eca-2e5b-43b4-9851-c2fd74e9dcc8",
+   "employer": "WSP",
+   "title": "Rail and Rail Systems Engineering Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Manchester",
+   "deadline": "2027-04-30",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000064316"
+  },
+  "9099ab81-0600-41d7-b721-d8043dee2055": {
+   "id": "9099ab81-0600-41d7-b721-d8043dee2055",
+   "employer": "WSP",
+   "title": "Civil Engineering Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Bristol, Derby, Exeter, Shrewsbury, Truro",
+   "deadline": "2027-04-30",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeships?searchTerm=WSP%20Civil%20Engineering&levelIds=6"
+  },
+  "0e33a899-f060-4456-bd74-40724d07f946": {
+   "id": "0e33a899-f060-4456-bd74-40724d07f946",
+   "employer": "WSP",
+   "title": "Building Services Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Birmingham",
+   "deadline": "2027-04-30",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000064314"
+  },
+  "72775350-0a9b-414e-a1b5-c06e1453d1ab": {
+   "id": "72775350-0a9b-414e-a1b5-c06e1453d1ab",
+   "employer": "Vital Energi",
+   "title": "Quantity Surveying Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Blackburn",
+   "deadline": "2027-03-08",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069647"
+  },
+  "feb6f678-bd43-4dea-9f64-254568c30ac2": {
+   "id": "feb6f678-bd43-4dea-9f64-254568c30ac2",
+   "employer": "Vital Energi",
+   "title": "Mechanical Design Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Blackburn",
+   "deadline": "2027-03-08",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069657"
+  },
+  "4036d180-7267-49d4-8b1c-a47ceed1f9e2": {
+   "id": "4036d180-7267-49d4-8b1c-a47ceed1f9e2",
+   "employer": "Vital Energi",
+   "title": "Electrical and Electronic Engineering Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Blackburn",
+   "deadline": "2027-03-08",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069654"
+  },
+  "7078aca5-828b-4f35-941f-fb0875009cad": {
+   "id": "7078aca5-828b-4f35-941f-fb0875009cad",
+   "employer": "Troup Bywaters + Anders",
+   "title": "Building Services Engineer Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "London",
+   "deadline": "2027-02-19",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069440"
+  },
+  "ee471350-ddd0-48a3-bc36-49d7fb0e4f59": {
+   "id": "ee471350-ddd0-48a3-bc36-49d7fb0e4f59",
    "employer": "Thales",
-   "title": "2027 Integration and Testing Engineering Degree Apprenticeship",
+   "title": "Systems Engineering Degree Apprenticeship 2027, Cheadle and Templecombe",
+   "level": "6",
+   "location": "Cheadle, Templecombe",
+   "deadline": "2027-02-17",
+   "status": "open",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeships?searchTerm=Thales%20Systems%20Engineering&levelIds=6"
+  },
+  "0c1620e5-7a46-44da-9765-29b3e9a5bfc9": {
+   "id": "0c1620e5-7a46-44da-9765-29b3e9a5bfc9",
+   "employer": "Thales",
+   "title": "Obsolescence Management Engineer Degree Apprenticeship 2027",
    "level": "6",
    "location": "Crawley",
    "deadline": "2027-02-17",
    "status": "open",
-   "apply": "https://thales.wd3.myworkdayjobs.com/Careers/job/Crawley/XMLNAME-2027-Integration-and-Testing-Production-Repair-Engineering-Apprentice---Level-6-Electrical-and-Electronic-Engineering_R0337723"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000057615"
   },
-  "0592b3f4-93dd-49aa-93fb-70813f07c846": {
-   "id": "0592b3f4-93dd-49aa-93fb-70813f07c846",
-   "employer": "Oliver Wyman",
-   "title": "Data & Analytics Degree Apprenticeship 2027",
+  "d9d431b7-7ddf-4ecf-87af-d34da88a0890": {
+   "id": "d9d431b7-7ddf-4ecf-87af-d34da88a0890",
+   "employer": "Thales",
+   "title": "Mechanical Engineering Degree Apprenticeship 2027",
    "level": "6",
-   "location": "Newcastle",
-   "deadline": "2027-03-12",
+   "location": "Templecombe",
+   "deadline": "2027-02-17",
    "status": "open",
-   "apply": "https://mmc.wd1.myworkdayjobs.com/MMC/job/Newcastle---Bank/Oliver-Wyman---Data---Analytics-Apprenticeship-2027---Newcastle_R_369738-1"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000057266"
   },
-  "95ded116-90a7-4f41-a3c9-223b6682b56f": {
-   "id": "95ded116-90a7-4f41-a3c9-223b6682b56f",
-   "employer": "Forsters",
-   "title": "Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-02-01",
-   "status": "open",
-   "apply": "https://forsters.grad.allhires.com/app/"
-  },
-  "ad8860a5-9b10-4cde-a180-4e0a22fbe256": {
-   "id": "ad8860a5-9b10-4cde-a180-4e0a22fbe256",
-   "employer": "Mills & Reeve",
-   "title": "Solicitor Degree Apprenticeship 2027",
-   "level": "7",
-   "location": "Birmingham, Manchester, Norwich",
-   "deadline": "2027-02-18",
-   "status": "open",
-   "apply": "https://www.mills-reeve.com/careers/emerging-talent-be-part-of-it/solicitor-degree-apprenticeships/"
-  },
-  "d8e13189-ee40-498c-985d-62e96c0b9796": {
-   "id": "d8e13189-ee40-498c-985d-62e96c0b9796",
-   "employer": "Bird & Bird",
-   "title": "Solicitor Apprenticeship Programme 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-01-29",
-   "status": "open",
-   "apply": "https://www.twobirds.com/en/careers/united-kingdom/early-careers/solicitor-apprenticeship-programme"
-  },
-  "bb9096e1-7e25-43e9-b7d1-a8e3387bfde7": {
-   "id": "bb9096e1-7e25-43e9-b7d1-a8e3387bfde7",
-   "employer": "Stephenson Harwood",
-   "title": "Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-02-15",
-   "status": "open",
-   "apply": "https://www.shlegal.com/careers/early-careers/"
-  },
-  "03002ca0-bba3-4b61-b258-7c383c54146f": {
-   "id": "03002ca0-bba3-4b61-b258-7c383c54146f",
-   "employer": "Reed Smith",
-   "title": "Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-01-08",
-   "status": "closing_soon",
-   "apply": "https://www.reedsmith.com/join-us/united-kingdom/solicitor-apprenticeships/"
-  },
-  "e310cba4-c505-43b8-9c4c-dc93cecb2898": {
-   "id": "e310cba4-c505-43b8-9c4c-dc93cecb2898",
-   "employer": "Eversheds Sutherland",
-   "title": "UK Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "London, Birmingham, Manchester, Leeds",
-   "deadline": "2027-01-25",
-   "status": "open",
-   "apply": "https://www.eversheds-sutherland.com/en/united-kingdom/careers/careers-page/students-and-recent-graduates/apprenticeships"
-  },
-  "5adf4841-d003-4707-8b9c-8c1ec16a4f61": {
-   "id": "5adf4841-d003-4707-8b9c-8c1ec16a4f61",
-   "employer": "Slaughter and May",
-   "title": "Solicitor Apprenticeship Programme 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-01-06",
-   "status": "closing_soon",
-   "apply": "https://joinus.slaughterandmay.com/V2/Vacancy"
-  },
-  "2873ca67-31b3-48af-809c-0a51a7e62695": {
-   "id": "2873ca67-31b3-48af-809c-0a51a7e62695",
-   "employer": "Accenture",
-   "title": "London Technology Degree Apprenticeship 2027",
+  "1f171d3d-bbcc-4d57-8002-abf74812b7de": {
+   "id": "1f171d3d-bbcc-4d57-8002-abf74812b7de",
+   "employer": "Thales",
+   "title": "Industrial Process Engineer Degree Apprenticeship 2027",
    "level": "6",
-   "location": "London",
-   "deadline": "",
+   "location": "Templecombe",
+   "deadline": "2027-02-17",
    "status": "open",
-   "apply": "https://accenture.pinpointhq.com/postings/0f0d4251-2c54-4614-8be7-f0042813b9d3"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000059042"
   },
-  "4c62ec59-02ec-4b41-8160-de4dea35ab0e": {
-   "id": "4c62ec59-02ec-4b41-8160-de4dea35ab0e",
-   "employer": "White & Case",
-   "title": "Launch into Law Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-01-03",
-   "status": "closing_soon",
-   "apply": "https://www.apply4law.com/whitecase"
-  },
-  "fee790bc-5e01-4a59-a9b0-c7d13f3488ca": {
-   "id": "fee790bc-5e01-4a59-a9b0-c7d13f3488ca",
-   "employer": "Unilever",
-   "title": "Technology Management Degree Apprenticeship (DTS) 2027",
+  "bf8273bf-87fc-4fe3-b502-8e14a7bfd428": {
+   "id": "bf8273bf-87fc-4fe3-b502-8e14a7bfd428",
+   "employer": "Thales",
+   "title": "Hardware Engineering Degree Apprenticeship 2027",
    "level": "6",
-   "location": "Port Sunlight, Kingston upon Thames",
-   "deadline": "",
+   "location": "Crawley",
+   "deadline": "2027-02-17",
    "status": "open",
-   "apply": "https://higherin.com/jobs/43095/unilever/register-your-interest-digital-technology-solutions-technology-management-degree-apprenticeship-2027"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000057303"
   },
-  "6482ab7b-2aad-4342-8c21-1b70d85f487f": {
-   "id": "6482ab7b-2aad-4342-8c21-1b70d85f487f",
-   "employer": "Unilever",
-   "title": "Digital Marketing Degree Apprenticeship 2027",
+  "3d9e3710-0d88-488e-bc85-ceda325252e2": {
+   "id": "3d9e3710-0d88-488e-bc85-ceda325252e2",
+   "employer": "Thales",
+   "title": "Electronics Engineer Degree Apprenticeship 2027",
    "level": "6",
-   "location": "Kingston upon Thames",
-   "deadline": "",
+   "location": "Templecombe",
+   "deadline": "2027-02-17",
    "status": "open",
-   "apply": "https://higherin.com/jobs/43096/unilever/register-your-interest-digital-marketing-degree-apprenticeship-2027"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000057418"
   },
-  "3a564153-2e9d-4a28-b952-6df388e67dbc": {
-   "id": "3a564153-2e9d-4a28-b952-6df388e67dbc",
-   "employer": "Lloyds Banking Group",
-   "title": "Software Development Graduate Apprenticeship (Scotland) 2027",
+  "64f664ad-0b1b-46f7-a635-f2aa2d239b2e": {
+   "id": "64f664ad-0b1b-46f7-a635-f2aa2d239b2e",
+   "employer": "Teledyne e2v",
+   "title": "Manufacturing Engineer Degree Apprenticeship 2027",
    "level": "6",
-   "location": "Edinburgh",
-   "deadline": "2027-01-26",
+   "location": "Chelmsford",
+   "deadline": "2027-03-03",
    "status": "open",
-   "apply": "https://lbg.wd3.myworkdayjobs.com/LBG_Careers/job/Edinburgh/Software-Development-Graduate-Apprenticeship---Edinburgh_164882"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000069626"
   },
-  "17d832b8-3fc9-48d9-a046-ba181fa16573": {
-   "id": "17d832b8-3fc9-48d9-a046-ba181fa16573",
-   "employer": "Lloyds Banking Group",
-   "title": "Accountancy Graduate Apprenticeship (Scotland) 2027",
-   "level": "7",
-   "location": "Edinburgh",
-   "deadline": "2027-01-26",
-   "status": "open",
-   "apply": "https://lbg.wd3.myworkdayjobs.com/LBG_Careers/job/Edinburgh/Accountancy-Graduate-Apprenticeship---Edinburgh_164867"
-  },
-  "8111f380-4b4f-4cce-af37-1d9bc930c6b2": {
-   "id": "8111f380-4b4f-4cce-af37-1d9bc930c6b2",
-   "employer": "MHA",
-   "title": "Audit and Accounts Junior AAT/ACA Apprenticeship 2027",
-   "level": "7",
-   "location": "Manchester, Lancaster, Preston, Kendal",
-   "deadline": "2027-01-11",
-   "status": "closing_soon",
-   "apply": "https://careers.mha.co.uk/job/Manchester-Audit-Junior-AATACA-%28Apprenticeship%29-Manchester-September-2027-M2-3FX/1367897855/"
-  },
-  "df8438c0-93c7-4bcd-ab46-1c48f64a4952": {
-   "id": "df8438c0-93c7-4bcd-ab46-1c48f64a4952",
-   "employer": "AWE",
-   "title": "Electronic Design Level 6 Apprenticeship 2027",
+  "04ec5e70-9be6-4fe5-b008-54ae4c0be4dd": {
+   "id": "04ec5e70-9be6-4fe5-b008-54ae4c0be4dd",
+   "employer": "TKMS ATLAS UK",
+   "title": "Electrical and Electronics Engineering Degree Apprenticeship 2027",
    "level": "6",
-   "location": "Aldermaston, Burghfield",
-   "deadline": "2027-01-10",
-   "status": "closing_soon",
-   "apply": "https://higherin.com/jobs/46016/awe/electronic-design-level-6-apprenticeship-2027"
-  },
-  "84013fd8-ea3c-47ca-a09c-ae9c502547d9": {
-   "id": "84013fd8-ea3c-47ca-a09c-ae9c502547d9",
-   "employer": "Linklaters",
-   "title": "Solicitor Apprenticeship Programme 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-02-12",
-   "status": "open",
-   "apply": "https://apply.candidats.io/f7f2dbe0-43d3-4a10-b327-fc9d2520c849"
-  },
-  "9a1ed638-0139-4a2e-bc55-de9c3e419e95": {
-   "id": "9a1ed638-0139-4a2e-bc55-de9c3e419e95",
-   "employer": "Freshfields",
-   "title": "UK Solicitor Apprenticeship Programme 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-01-28",
-   "status": "open",
-   "apply": "https://www.freshfields.com/en/your-career/united-kingdom/early-careers/solicitor-apprenticeship-program"
-  },
-  "0bea4053-d938-4bd5-98a1-9fdeca54fb03": {
-   "id": "0bea4053-d938-4bd5-98a1-9fdeca54fb03",
-   "employer": "Hogan Lovells Cadwalader",
-   "title": "2027 Solicitor Apprenticeship",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-01-31",
-   "status": "open",
-   "apply": "https://apply.candidats.io/b1576638-e528-4248-8cce-b5192a84b795"
-  },
-  "78cecf87-7e83-4213-9049-ad554483cc3b": {
-   "id": "78cecf87-7e83-4213-9049-ad554483cc3b",
-   "employer": "Lloyds Banking Group",
-   "title": "Colleague User Experience Professional Degree Apprenticeship 2027",
-   "level": "6",
-   "location": "Leeds",
-   "deadline": "2027-01-12",
-   "status": "open",
-   "apply": "https://www.lloydsbankinggrouptalent.com/our-opportunities/apprenticeships/colleague-user-experience-professional-degree-apprenticeship/"
-  },
-  "e8536708-1d53-4434-8c13-600ee343cf2c": {
-   "id": "e8536708-1d53-4434-8c13-600ee343cf2c",
-   "employer": "Trowers & Hamlins",
-   "title": "Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "London, Manchester, Exeter",
+   "location": "Dorchester",
    "deadline": "2027-02-19",
    "status": "open",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000055814"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000063559"
   },
-  "ec26b0d9-b11d-4f25-945f-b24c70d4e67c": {
-   "id": "ec26b0d9-b11d-4f25-945f-b24c70d4e67c",
-   "employer": "Mayer Brown",
-   "title": "2027 London Solicitor Apprenticeship",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-02-14",
-   "status": "open",
-   "apply": "https://mayerbrown.grad.allhires.com/app/"
-  },
-  "332d6553-f190-49ee-9fe3-2b1929f2433c": {
-   "id": "332d6553-f190-49ee-9fe3-2b1929f2433c",
-   "employer": "Herbert Smith Freehills Kramer",
-   "title": "2027 London Solicitor Apprenticeship",
-   "level": "7",
-   "location": "London",
-   "deadline": "2027-02-15",
-   "status": "open",
-   "apply": "https://tracking.allaboutlaw.co.uk/x10u"
-  },
-  "a73ac9da-4844-48c3-9d11-a593a22fc536": {
-   "id": "a73ac9da-4844-48c3-9d11-a593a22fc536",
-   "employer": "Mishcon de Reya",
-   "title": "Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "London",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://fsr.cvmailuk.com/mishcon/main.cfm?page=jobSpecific&jobId=79064&rcd=473429&queryString=srxksl%3D1"
-  },
-  "72c7cd66-6d74-41ea-99c3-1ca70b1cc25f": {
-   "id": "72c7cd66-6d74-41ea-99c3-1ca70b1cc25f",
-   "employer": "Thales",
-   "title": "Level 6 Academy Engineer Degree Apprenticeship (Belfast)",
+  "9e93de86-f231-4335-89e8-f03bbefdecc4": {
+   "id": "9e93de86-f231-4335-89e8-f03bbefdecc4",
+   "employer": "Smith Consult",
+   "title": "Building Services Engineering Degree Apprenticeship 2027",
    "level": "6",
-   "location": "Belfast",
-   "deadline": "2027-02-17",
+   "location": "Clevedon",
+   "deadline": "2027-02-28",
    "status": "open",
-   "apply": "https://higherin.com/jobs/45855/thales/level-6-academy-engineer-degree-apprenticeship"
-  },
-  "3a93e255-00d3-4912-80f1-c3022abc8a4c": {
-   "id": "3a93e255-00d3-4912-80f1-c3022abc8a4c",
-   "employer": "Thales",
-   "title": "2027 Systems Engineering Degree Apprenticeship",
-   "level": "6",
-   "location": "Crawley, Reading",
-   "deadline": "2027-02-17",
-   "status": "open",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000057141"
-  },
-  "b9cb4733-c78a-4cfb-98bd-b68c9ea9321d": {
-   "id": "b9cb4733-c78a-4cfb-98bd-b68c9ea9321d",
-   "employer": "Capgemini",
-   "title": "Engineering Digital and Technology Solutions Degree Apprenticeship 2027",
-   "level": "6",
-   "location": "Telford",
-   "deadline": "2027-01-31",
-   "status": "open",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059708"
-  },
-  "5b6289ae-f47c-4c1a-b8dc-da0fb0600d8d": {
-   "id": "5b6289ae-f47c-4c1a-b8dc-da0fb0600d8d",
-   "employer": "Goldman Sachs",
-   "title": "2027 Engineering Degree Apprenticeship",
-   "level": "6",
-   "location": "London, Birmingham",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://higher.gs.com/roles/174814"
-  },
-  "8d4ebdfd-0387-48f8-a5a1-e3df6ca6ab1a": {
-   "id": "8d4ebdfd-0387-48f8-a5a1-e3df6ca6ab1a",
-   "employer": "Barclays",
-   "title": "UK Corporate Banking Degree Apprenticeship 2027",
-   "level": "6",
-   "location": "London, Birmingham, Leeds, Belfast",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://search.jobs.barclays/job/london/uk-corporate-banking-degree-apprenticeship-programme-2027-london/13015/100812856416"
-  },
-  "2c6e0d3c-9dd0-43e6-881a-137a0dbfecca": {
-   "id": "2c6e0d3c-9dd0-43e6-881a-137a0dbfecca",
-   "employer": "Saffery",
-   "title": "School Leaver Audit Trainee (ACA) 2027",
-   "level": "7",
-   "location": "London, Bournemouth, Inverness",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://saffery.kallidusrecruit.com/Search.aspx"
-  },
-  "e3814b5b-4194-4836-896f-ddeb56b59734": {
-   "id": "e3814b5b-4194-4836-896f-ddeb56b59734",
-   "employer": "RSM",
-   "title": "Tax School Leaver Programme 2027",
-   "level": "7",
-   "location": "Multiple UK locations",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.rsmuk.com/careers/jobs/ec128"
-  },
-  "687dc5b7-ac5c-42d5-bc9f-dc33faafc474": {
-   "id": "687dc5b7-ac5c-42d5-bc9f-dc33faafc474",
-   "employer": "RSM",
-   "title": "Audit School Leaver Programme 2027",
-   "level": "7",
-   "location": "Multiple UK locations",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.rsmuk.com/careers/jobs/ec197"
-  },
-  "2c4adff8-21b5-41d8-aa66-ba8b25f96c78": {
-   "id": "2c4adff8-21b5-41d8-aa66-ba8b25f96c78",
-   "employer": "Forvis Mazars",
-   "title": "Tax School Leaver Apprenticeship 2027",
-   "level": "7",
-   "location": "Leeds, Milton Keynes",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://higherin.com/jobs/46292/forvis-mazars/tax-indirect-tax-school-leaver-apprenticeship-leeds-september-2027"
-  },
-  "999348b1-4966-461c-95e2-ddba84b35694": {
-   "id": "999348b1-4966-461c-95e2-ddba84b35694",
-   "employer": "PwC",
-   "title": "Flying Start Degree Apprenticeship: Business Management (Belfast)",
-   "level": "6",
-   "location": "Belfast",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.pwc.co.uk/careers/early-careers/entry-level/flying-start.html"
-  },
-  "779dfd47-fce4-44f3-abca-c142bec36ef3": {
-   "id": "779dfd47-fce4-44f3-abca-c142bec36ef3",
-   "employer": "PwC",
-   "title": "Flying Start Degree Programme: Accounting",
-   "level": "6",
-   "location": "London, Manchester, Newcastle, Reading",
-   "deadline": "2027-01-13",
-   "status": "open",
-   "apply": "https://www.pwc.co.uk/careers/early-careers/entry-level/flying-start.html"
-  },
-  "55b1a553-17e9-4a1f-8d9a-0fb277c8063d": {
-   "id": "55b1a553-17e9-4a1f-8d9a-0fb277c8063d",
-   "employer": "EY",
-   "title": "Audit Apprenticeship Programme 2027",
-   "level": "7",
-   "location": "Multiple UK locations",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://ukstudents.ey.com/"
-  },
-  "40730a88-3b4a-4d19-8006-cd67eaa321b6": {
-   "id": "40730a88-3b4a-4d19-8006-cd67eaa321b6",
-   "employer": "KPMG",
-   "title": "2027 Tax Apprenticeship",
-   "level": "7",
-   "location": "Reading, Bristol, Glasgow",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipstaxapprenticeshipreadingautumn2027/c64431b0-934c-5407-5f5b-7afe72394d87"
-  },
-  "574b6df9-1012-4022-8cb9-ce2257d79d69": {
-   "id": "574b6df9-1012-4022-8cb9-ce2257d79d69",
-   "employer": "KPMG",
-   "title": "2027 Audit Apprenticeship",
-   "level": "7",
-   "location": "Multiple UK locations",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.kpmgcareers.co.uk/Vacancies/apprenticeshipsauditapprenticeshiplondonautumn2027/638ea412-944f-86c7-dff0-85e72feb1095"
-  },
-  "5972dfb9-03bc-4a6a-89f2-8fe4a459074e": {
-   "id": "5972dfb9-03bc-4a6a-89f2-8fe4a459074e",
-   "employer": "Airbus",
-   "title": "Supply Chain (Business Degree) Apprenticeship",
-   "level": "6",
-   "location": "Broughton, North Wales, United Kingdom",
-   "deadline": "2027-01-04",
-   "status": "closing_soon",
-   "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Broughton/Supply-Chain--Business-Degree--Apprenticeship_JR10427958"
-  },
-  "7d5b189a-5863-428d-9914-ede0bf0e4a0f": {
-   "id": "7d5b189a-5863-428d-9914-ede0bf0e4a0f",
-   "employer": "Airbus",
-   "title": "Customer Service Engineering Degree Apprenticeship",
-   "level": "6",
-   "location": "Filton, Bristol, United Kingdom",
-   "deadline": "2027-01-04",
-   "status": "closing_soon",
-   "apply": "https://ag.wd3.myworkdayjobs.com/en-US/Airbus/job/Bristol-Area/Customer-Service-Engineering-Degree-Apprenticeship_JR10429178"
-  },
-  "11208ba4-70bd-49ab-8c7b-667ca1f0cfa2": {
-   "id": "11208ba4-70bd-49ab-8c7b-667ca1f0cfa2",
-   "employer": "TLT",
-   "title": "Legal Solicitor Apprenticeship 2027",
-   "level": "7",
-   "location": "Bristol / London / Manchester / Birmingham, United Kingdom",
-   "deadline": "2027-02-21",
-   "status": "open",
-   "apply": "https://www.tlt.com/careers/"
-  },
-  "e5cd589e-aff8-4c9c-a7a8-476a76c009fc": {
-   "id": "e5cd589e-aff8-4c9c-a7a8-476a76c009fc",
-   "employer": "Weightmans",
-   "title": "Solicitor Degree Apprenticeship",
-   "level": "7",
-   "location": "",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.weightmans.com/careers/early-careers/apprenticeships/"
-  },
-  "9eb4c1b7-e018-4066-bf72-372c1972861f": {
-   "id": "9eb4c1b7-e018-4066-bf72-372c1972861f",
-   "employer": "Grant Thornton",
-   "title": "Financial Services Audit School Leaver Programme",
-   "level": "6",
-   "location": "London, United Kingdom",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
-  },
-  "c844bf5d-f456-4482-8a98-63f320f21e66": {
-   "id": "c844bf5d-f456-4482-8a98-63f320f21e66",
-   "employer": "Grant Thornton",
-   "title": "IT Audit School Leaver Programme",
-   "level": "6",
-   "location": "London, United Kingdom",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
-  },
-  "ed50727d-1ef0-4929-ab9e-b723c806c50d": {
-   "id": "ed50727d-1ef0-4929-ab9e-b723c806c50d",
-   "employer": "Grant Thornton",
-   "title": "Not for Profit Audit School Leaver Programme",
-   "level": "6",
-   "location": "London, Birmingham, United Kingdom",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
-  },
-  "bc9a8441-0bb0-41e8-bb7d-a2802ed47401": {
-   "id": "bc9a8441-0bb0-41e8-bb7d-a2802ed47401",
-   "employer": "Grant Thornton",
-   "title": "Pension Audit School Leaver Programme",
-   "level": "6",
-   "location": "Manchester, United Kingdom",
-   "deadline": "",
-   "status": "open",
-   "apply": "https://www.grantthornton.co.uk/careers/early-careers-job-search/?jobPostingGrouping=Apprenticeship#career-results"
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000067033"
   },
   "7c286d04-5513-4989-8bf6-8fcf4bf49cac": {
    "id": "7c286d04-5513-4989-8bf6-8fcf4bf49cac",

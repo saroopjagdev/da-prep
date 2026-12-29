@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-29",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -270,16 +270,6 @@
    "deadline": "2027-01-15",
    "posted": "2026-10-14",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059137"
-  },
-  "2000059145": {
-   "id": "2000059145",
-   "employer": "Molson Coors Beverage Company",
-   "title": "Sales Degree Apprentice",
-   "level": "6",
-   "location": "national",
-   "deadline": "2027-01-15",
-   "posted": "2026-10-14",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000059145"
   },
   "2000059173": {
    "id": "2000059173",
@@ -1610,16 +1600,6 @@
    "deadline": "2027-01-21",
    "posted": "2026-12-11",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068204"
-  },
-  "2000068206": {
-   "id": "2000068206",
-   "employer": "EXLEY OPTICIAN LTD",
-   "title": "Level 6 Dispensing Optician Apprenticeship",
-   "level": "6",
-   "location": "SKIPTON BD23",
-   "deadline": "2026-12-28",
-   "posted": "2026-12-11",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000068206"
   },
   "2000068207": {
    "id": "2000068207",
