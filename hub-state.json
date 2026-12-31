@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30",
+ "checked": "2026-12-31",
  "jobs": {
   "478cb035-b846-41fa-8200-e449a8fc1429": {
    "id": "478cb035-b846-41fa-8200-e449a8fc1429",
@@ -501,6 +501,76 @@
    "status": "open",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000067033"
   },
+  "e4e36850-79ac-4f09-9113-f1782f9d6d5d": {
+   "id": "e4e36850-79ac-4f09-9113-f1782f9d6d5d",
+   "employer": "Siemens Mobility",
+   "title": "Rail Signalling Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Croydon, York, Manchester, Chippenham, Derby, Birmingham",
+   "deadline": "2026-12-31",
+   "status": "reference_only",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeships?searchTerm=Siemens%20Rail%20Signalling&levelIds=6"
+  },
+  "85b3c572-33fe-4d02-a9bf-9557f6b4263a": {
+   "id": "85b3c572-33fe-4d02-a9bf-9557f6b4263a",
+   "employer": "Siemens Mobility",
+   "title": "Networks and Telecoms Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Chippenham",
+   "deadline": "2026-12-31",
+   "status": "reference_only",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000067202"
+  },
+  "6b5c3cb8-fa97-4d5c-8886-fcfce4f087b9": {
+   "id": "6b5c3cb8-fa97-4d5c-8886-fcfce4f087b9",
+   "employer": "Siemens Mobility",
+   "title": "Mobile Communications Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Poole",
+   "deadline": "2026-12-31",
+   "status": "reference_only",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000064177"
+  },
+  "d129460f-34d8-42b5-8a43-3253df22ab87": {
+   "id": "d129460f-34d8-42b5-8a43-3253df22ab87",
+   "employer": "Siemens Mobility",
+   "title": "Electrification Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Birmingham, York",
+   "deadline": "2026-12-31",
+   "status": "reference_only",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeships?searchTerm=Siemens%20Mobility%20Electrification&levelIds=6"
+  },
+  "3fb0cfa5-35cf-4081-89f1-8b5313877d8e": {
+   "id": "3fb0cfa5-35cf-4081-89f1-8b5313877d8e",
+   "employer": "Siemens Mobility",
+   "title": "CIS Systems Engineer Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Ashby-de-la-Zouch",
+   "deadline": "2026-12-31",
+   "status": "reference_only",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000067189"
+  },
+  "d7ffb0c5-83df-4b06-af12-018df064e857": {
+   "id": "d7ffb0c5-83df-4b06-af12-018df064e857",
+   "employer": "Yunex Traffic",
+   "title": "Software Engineering Degree Apprenticeship 2027",
+   "level": "6",
+   "location": "Christchurch",
+   "deadline": "2026-12-31",
+   "status": "reference_only",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000063227"
+  },
+  "ad034834-a8b4-4867-aecc-cb9e01469018": {
+   "id": "ad034834-a8b4-4867-aecc-cb9e01469018",
+   "employer": "Accenture",
+   "title": "Technology Degree Apprenticeship 2027 (Software Engineering), Newcastle",
+   "level": "6",
+   "location": "Newcastle",
+   "deadline": "2026-12-31",
+   "status": "reference_only",
+   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000065549"
+  },
   "7c286d04-5513-4989-8bf6-8fcf4bf49cac": {
    "id": "7c286d04-5513-4989-8bf6-8fcf4bf49cac",
    "employer": "Dentons",
@@ -930,76 +1000,6 @@
    "deadline": "2026-10-12",
    "status": "reference_only",
    "apply": "https://apply.deloitte.co.uk/UKEarlyCareers/SearchJobs/?4934=2772633&4934_format=4380&listFilterMode=1&jobRecordsPerPage=20&"
-  },
-  "41525f60-6c03-4116-b760-f98b9de98a18": {
-   "id": "41525f60-6c03-4116-b760-f98b9de98a18",
-   "employer": "Deloitte",
-   "title": "BrightStart Higher Apprenticeship - Enterprise Applications Consulting (Sales & Service) - Business Technology",
-   "level": "6",
-   "location": "Belfast, United Kingdom",
-   "deadline": "2026-10-12",
-   "status": "reference_only",
-   "apply": "https://apply.deloitte.co.uk/UKEarlyCareers/SearchJobs/?4934=2772633&4934_format=4380&listFilterMode=1&jobRecordsPerPage=20&"
-  },
-  "2436fa6c-ed56-4308-ba5c-c91088c01b6a": {
-   "id": "2436fa6c-ed56-4308-ba5c-c91088c01b6a",
-   "employer": "Deloitte",
-   "title": "BrightStart Higher Apprenticeship - Human Capital Consulting (Transformation Activation NI)",
-   "level": "6",
-   "location": "Belfast, United Kingdom",
-   "deadline": "2026-10-23",
-   "status": "reference_only",
-   "apply": "https://apply.deloitte.co.uk/UKEarlyCareers/SearchJobs/?4934=2772633&4934_format=4380&listFilterMode=1&jobRecordsPerPage=20&"
-  },
-  "e0974890-6670-48f5-8d74-348784955f5e": {
-   "id": "e0974890-6670-48f5-8d74-348784955f5e",
-   "employer": "Deloitte",
-   "title": "BrightStart Higher Apprenticeship - Business Transformation Consulting (Customer Products)",
-   "level": "6",
-   "location": "Belfast, United Kingdom",
-   "deadline": "2026-10-12",
-   "status": "reference_only",
-   "apply": "https://apply.deloitte.co.uk/UKEarlyCareers/JobDetail/Business-Transformation-Consulting-Customer-Products/25179"
-  },
-  "7250b2b0-9ae1-44ce-ba86-3835e9c8079f": {
-   "id": "7250b2b0-9ae1-44ce-ba86-3835e9c8079f",
-   "employer": "HSBC",
-   "title": "Retail Banking - Rotational Degree Apprenticeship",
-   "level": "6",
-   "location": "Leeds, Birmingham, United Kingdom",
-   "deadline": "2026-11-01",
-   "status": "reference_only",
-   "apply": "https://www.hsbc.com/careers/students-and-graduates/find-a-programme?page=1&take=20&programme-type=degree-apprenticeship"
-  },
-  "27dd6277-42aa-4b4d-8702-ea9cc4d223cb": {
-   "id": "27dd6277-42aa-4b4d-8702-ea9cc4d223cb",
-   "employer": "HSBC",
-   "title": "Relationship Management - Commercial Banking - Degree Apprenticeship",
-   "level": "6",
-   "location": "Manchester, London, Bristol, Birmingham, United Kingdom",
-   "deadline": "2026-11-01",
-   "status": "reference_only",
-   "apply": "https://www.hsbc.com/careers/students-and-graduates/find-a-programme?page=1&take=20&programme-type=degree-apprenticeship"
-  },
-  "ac66109e-87a4-47d6-a3d5-7c9fb7f52bf5": {
-   "id": "ac66109e-87a4-47d6-a3d5-7c9fb7f52bf5",
-   "employer": "Barclays",
-   "title": "Business Banking Degree Apprenticeship Programme 2027 – Manchester",
-   "level": "6",
-   "location": "Manchester",
-   "deadline": "2026-09-25",
-   "status": "reference_only",
-   "apply": "https://search.jobs.barclays/job/manchester/2027-business-banking-degree-apprenticeship-programme-manchester/13015/JR-0000129406"
-  },
-  "a29c61e5-66de-461b-85de-22974b486577": {
-   "id": "a29c61e5-66de-461b-85de-22974b486577",
-   "employer": "Barclays",
-   "title": "Business Banking Degree Apprenticeship Programme 2027 – London",
-   "level": "6",
-   "location": "London",
-   "deadline": "2026-09-25",
-   "status": "reference_only",
-   "apply": "https://search.jobs.barclays/job/london/2027-business-banking-degree-apprenticeship-programme-london/13015/JR-0000129411"
   }
  }
 }
