@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -481,16 +481,6 @@
    "posted": "2026-11-06",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000062991"
   },
-  "2000063227": {
-   "id": "2000063227",
-   "employer": "Yunex Traffic",
-   "title": "Degree Apprentice - Software Engineering",
-   "level": "6",
-   "location": "CHRISTCHURCH BH23",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-09",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000063227"
-  },
   "2000063275": {
    "id": "2000063275",
    "employer": "AMAZON UK SERVICES LTD.",
@@ -631,56 +621,6 @@
    "posted": "2026-11-12",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000063990"
   },
-  "2000064065": {
-   "id": "2000064065",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Rail Signalling - Degree Apprentice (Level 6)",
-   "level": "6",
-   "location": "Manchester M1",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-12",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064065"
-  },
-  "2000064086": {
-   "id": "2000064086",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Rail Signalling - Degree Apprentice (Level 6)",
-   "level": "6",
-   "location": "London Road DE24",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-13",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064086"
-  },
-  "2000064133": {
-   "id": "2000064133",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Rail Signalling - Degree Apprentice (Level 6)",
-   "level": "6",
-   "location": "Birmingham B4",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-13",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064133"
-  },
-  "2000064134": {
-   "id": "2000064134",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Rail Signalling - Degree Apprentice (Level 6)",
-   "level": "6",
-   "location": "Chippenham Wiltshire SN15",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-13",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064134"
-  },
-  "2000064135": {
-   "id": "2000064135",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Rail Signalling - Degree Apprentice (Level 6)",
-   "level": "6",
-   "location": "York YO1",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-13",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064135"
-  },
   "2000064161": {
    "id": "2000064161",
    "employer": "CISCO INTERNATIONAL LIMITED",
@@ -690,16 +630,6 @@
    "deadline": "2027-01-24",
    "posted": "2026-11-16",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064161"
-  },
-  "2000064177": {
-   "id": "2000064177",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Mobile Communications - Degree Apprentice (Level 6)",
-   "level": "6",
-   "location": "Poole BH17",
-   "deadline": "2026-12-31",
-   "posted": "2026-12-04",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064177"
   },
   "2000064221": {
    "id": "2000064221",
@@ -751,16 +681,6 @@
    "posted": "2026-11-16",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064248"
   },
-  "2000064259": {
-   "id": "2000064259",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Rail Signalling - Degree Apprentice (Level 6)",
-   "level": "6",
-   "location": "Croydon CR0",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-16",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064259"
-  },
   "2000064271": {
    "id": "2000064271",
    "employer": "WSP UK LIMITED",
@@ -770,26 +690,6 @@
    "deadline": "2027-04-30",
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064271"
-  },
-  "2000064272": {
-   "id": "2000064272",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Electrification - High Voltage & Switch Gear Degree Apprentice - Level 6",
-   "level": "6",
-   "location": "Birmingham B4",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-16",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064272"
-  },
-  "2000064285": {
-   "id": "2000064285",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Electrification - Power Conversion Degree Apprentice - Level 6",
-   "level": "6",
-   "location": "York YO1",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-16",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064285"
   },
   "2000064314": {
    "id": "2000064314",
@@ -1051,16 +951,6 @@
    "posted": "2026-11-19",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065092"
   },
-  "2000065549": {
-   "id": "2000065549",
-   "employer": "ACCENTURE (UK) LIMITED",
-   "title": "Newcastle Technology Degree Apprenticeship 2027 -2028 (Software Engineering)",
-   "level": "6",
-   "location": "Cobalt Business Park NE27",
-   "deadline": "2026-12-31",
-   "posted": "2026-11-24",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065549"
-  },
   "2000065865": {
    "id": "2000065865",
    "employer": "AJ Bell plc",
@@ -1280,26 +1170,6 @@
    "deadline": "2027-01-28",
    "posted": "2026-12-07",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067187"
-  },
-  "2000067189": {
-   "id": "2000067189",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Degree Apprentice - CIS Systems Engineer (Level 6)",
-   "level": "6",
-   "location": "Leicester LE65",
-   "deadline": "2026-12-31",
-   "posted": "2026-12-04",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067189"
-  },
-  "2000067202": {
-   "id": "2000067202",
-   "employer": "SIEMENS MOBILITY LIMITED",
-   "title": "Degree Apprentice - Networks & Telecomms Apprentice (Level 6)",
-   "level": "6",
-   "location": "Chippenham Wiltshire SN15",
-   "deadline": "2026-12-31",
-   "posted": "2026-12-04",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000067202"
   },
   "2000067238": {
    "id": "2000067238",

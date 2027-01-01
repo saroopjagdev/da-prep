@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "jobs": {
   "478cb035-b846-41fa-8200-e449a8fc1429": {
    "id": "478cb035-b846-41fa-8200-e449a8fc1429",
@@ -28,7 +28,7 @@
    "level": "6",
    "location": "Bristol",
    "deadline": "2027-01-15",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://higherin.com/jobs/47778/mott-macdonald/2027-uk-degree-apprenticeship-programme-environmental-practitioner"
   },
   "5c4c8a5e-9b2c-4b33-b5f9-2015f776a397": {
@@ -138,7 +138,7 @@
    "level": "6",
    "location": "Multiple UK locations",
    "deadline": "2027-01-15",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000059145"
   },
   "72acfceb-36db-49cf-bb11-fa103a6eeb78": {
@@ -288,7 +288,7 @@
    "level": "6",
    "location": "Burton upon Trent",
    "deadline": "2027-01-15",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000059173"
   },
   "1d04e472-59c7-4ff2-8c24-09fab939cfa7": {
@@ -298,7 +298,7 @@
    "level": "6",
    "location": "Burton upon Trent",
    "deadline": "2027-01-15",
-   "status": "open",
+   "status": "closing_soon",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/VAC2000059137"
   },
   "9bd8d952-2a75-48e1-87d3-3a01bb7773a6": {
