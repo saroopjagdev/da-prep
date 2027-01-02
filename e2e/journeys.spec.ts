@@ -655,30 +655,62 @@ test("finishing a practice test adds it to progress", async ({ page }) => {
   await expect(page.getByText("1 attempt").first()).toBeVisible();
 });
 
-test("practice games need an account: a visitor sees what the game is and a sign-up prompt, not the game", async ({ page }) => {
+// A visitor without an account gets one free go at each game (up to three games), kept as a flag in the browser (lib/guestGames.ts).
+const usedGo = (page: Page, ids: string[]) => page.addInitScript((v) => localStorage.setItem("l6:guest-games", v), JSON.stringify(ids));
+
+test("a visitor without an account can try a game once: the description, a Start button and a note that no account is needed", async ({ page }) => {
   await page.goto("/games/balloon");
-  await expect(page.getByRole("heading", { name: "Create a free account to play Balloon bank" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Start" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1, name: "Balloon bank" })).toBeVisible();
+  await expect(page.getByText("Have a go, no account needed")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start" })).toBeVisible();
   await expect(page.getByText(/Appetite for risk/)).toBeVisible();
 });
 
-// Every playable game, not just one: a visitor never gets a Start button, whichever game or provider page they arrive on.
-for (const id of ["balloon", "cards", "tower", "digit-span", "flashback", "reaction", "sequence", "keypress", "money", "stroop"]) {
-  test(`the ${id} game is behind the account gate for a visitor`, async ({ page }) => {
+test("a visitor's free go runs to a result and then asks them to create an account, which leads back to the game", async ({ page }) => {
+  await page.goto("/games/balloon");
+  await page.getByRole("button", { name: "Start" }).click();
+  const result = resultRegion(page);
+  for (let n = 0; n < 60 && !(await result.isVisible()); n++) {
+    await page.getByRole("button", { name: "Pump" }).click();
+    const bank = page.getByRole("button", { name: /^Bank/ });
+    if (await bank.isEnabled().catch(() => false)) await bank.click();
+  }
+  await expect(result).toBeVisible();
+  await expect(page.getByRole("heading", { name: "That was your free go. Want another?" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Play again" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Create a free account" })).toHaveAttribute("href", "/login?mode=signup&next=%2Fgames%2Fballoon");
+  // The go is used: coming back shows the sign-up card, not the game.
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Create a free account to play Balloon bank again" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start" })).toHaveCount(0);
+});
+
+// Every playable game, not just one: once the free go at it is used, a visitor gets the sign-up card and no Start button.
+for (const id of ["balloon", "cards", "tower", "digit-span", "flashback", "stop", "sequence", "keypress", "money-exchange-1", "stroop"]) {
+  test(`the ${id} game asks a visitor to create an account once their free go is used`, async ({ page }) => {
+    await usedGo(page, [id]);
     await page.goto(`/games/${id}`);
-    await expect(page.getByRole("heading", { name: /^Create a free account to play / })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^Create a free account to play .* again$/ })).toBeVisible();
+    await expect(page.getByText("You have had your free go at this one.")).toBeVisible();
     await expect(page.getByRole("button", { name: /^(Start|Play|Begin)/ })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Create a free account" }).first()).toHaveAttribute("href", new RegExp(`^/login\\?mode=signup&next=%2Fgames%2F${id}$`));
   });
 }
 
-test("the Neurosight page is an explainer only: its games lead to the sign-up gate", async ({ page }) => {
+test("a visitor who has tried three games is asked to create an account for a fourth", async ({ page }) => {
+  await usedGo(page, ["cards", "tower", "stroop"]);
+  await page.goto("/games/balloon");
+  await expect(page.getByRole("heading", { name: /^Create a free account to play .* again$/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start" })).toHaveCount(0);
+});
+
+test("the Neurosight page is an explainer: its games open with a free go for a visitor", async ({ page }) => {
   await page.goto("/games/provider/neurosight");
   await expect(page.getByRole("heading", { level: 1, name: /Neurosight practice/ })).toBeVisible();
   await expect(page.getByRole("button", { name: /^(Start|Play|Begin)/ })).toHaveCount(0);
   await page.getByRole("link", { name: "Play", exact: true }).first().click();
   await expect(page).toHaveURL(/\/games\/(flashback|digit-span|reaction)$/);
-  await expect(page.getByRole("heading", { name: /^Create a free account to play / })).toBeVisible();
+  await expect(page.getByText("Have a go, no account needed")).toBeVisible();
 });
 
 test("a signed-in member can play Four decks to the end and see their numbers and the disclaimer", async ({ page }) => {

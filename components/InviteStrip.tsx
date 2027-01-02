@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { useInvite } from "@/components/useInvite";
 import { track } from "@/lib/funnel";
-import { REFERRAL_PAID } from "@/lib/referrals";
+import { REFERRAL, REFERRAL_PAID } from "@/lib/referrals";
 
 /**
  * The invite prompt, put where someone has just had a good moment (a result, the dashboard, a used-up allowance). It carries
@@ -28,11 +28,11 @@ export default function InviteStrip({ placement, variant = "strip" }: { placemen
       aria-label="Invite a friend"
     >
       <div className="space-y-1">
-        <h2 className={big ? "section-title" : "card-title"}>{big ? "Applying with a friend? Bring them in" : "Know someone else applying?"}</h2>
+        <h2 className={big ? "section-title" : "card-title"}>{big ? "Applying with a friend? Bring them in" : "Know someone else applying? Send them this"}</h2>
         <p className={`text-muted ${big ? "" : "text-sm"}`}>
           {paid
             ? `Their first month of Pro is ${REFERRAL_PAID.friendPercentOff}% off, and when they subscribe you get a month of Pro free.`
-            : "They get one more of every free try, and you get more too."}
+            : `They get ${REFERRAL.friendBonus} more of every free try. You get ${REFERRAL.perFriend} more of every free try for each friend who uses something, up to ${REFERRAL.maxFriends}.`}
         </p>
       </div>
       <div className="flex flex-wrap gap-2">
