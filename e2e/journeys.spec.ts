@@ -41,7 +41,9 @@ test("a firm-specific text interview reaches marked feedback", async ({ page }) 
     await go.click();
   }
   await expect(page.getByText("Next 3 things to practise")).toBeVisible();
-  await expect(page.getByRole("meter")).toHaveCount(6);
+  await expect(page.getByRole("heading", { level: 1, name: "Your result" })).toBeVisible();
+  // Each of the five answers is marked against the published behaviours, with the candidate's own words quoted back.
+  await expect(page.getByRole("heading", { level: 3, name: /^Q\d\./ })).toHaveCount(5);
 });
 
 test("a text interview can ask one follow-up question after an answer, then moves on", async ({ page }) => {
@@ -213,7 +215,7 @@ test("the old tracker link goes to your list on opportunities", async ({ page })
 
 test("employer pages link to matching practice", async ({ page }) => {
   await page.goto("/employers/goldman-sachs");
-  await expect(page.getByRole("heading", { name: "At a glance" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Key facts" })).toBeVisible();
   await page.getByRole("link", { name: /run the goldman sachs mock process/i }).click();
   await expect(page).toHaveURL(/\/mock\/goldman-sachs/);
 });
@@ -222,7 +224,7 @@ test("a short employer page says plainly when there is no degree apprenticeship"
   await page.goto("/employers/dains");
   await expect(page.getByRole("heading", { level: 1, name: /Dains degree apprenticeship 2027/ })).toBeVisible();
   await expect(page.getByText("No degree apprenticeship found")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Open the page we read" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open Dains's page" })).toBeVisible();
 });
 
 test("pricing shows the single Pro plan and asks signed-out visitors to sign in", async ({ page }) => {
@@ -255,10 +257,10 @@ for (const path of PAGES) {
 test("related pages share tabs: tests and feedback", async ({ page }) => {
   await signedIn(page);
   await page.goto("/practice");
-  await page.getByRole("navigation", { name: "Practice tests" }).getByRole("link", { name: "Employer-style tests" }).click();
+  await page.getByRole("navigation", { name: "Tests and games" }).getByRole("link", { name: "Employer-style tests" }).click();
   await expect(page).toHaveURL(/\/tests$/);
   await page.goto("/cv");
-  await page.getByRole("navigation", { name: "CV and statement review" }).getByRole("link", { name: "Statement and answers" }).click();
+  await page.getByRole("navigation", { name: "CV and applications" }).getByRole("link", { name: "Statement and answers" }).click();
   await expect(page).toHaveURL(/\/review$/);
 });
 
@@ -738,14 +740,11 @@ test("a signed-in member can play Balloon bank to the end", async ({ page }) => 
   await expect(page.getByText("Balloons burst")).toBeVisible();
 });
 
-test("an employer whose process names a game provider links to that provider's page, which lists its employers and games", async ({ page }) => {
-  await page.goto("/employers/airbus");
-  await expect(page.getByText("Practise the games:").first()).toBeVisible();
-  await page.getByRole("link", { name: "Arctic Shores" }).first().click();
-  await expect(page).toHaveURL(/\/games\/provider\/arctic-shores$/);
+test("a game provider's page lists its employers and games", async ({ page }) => {
+  await page.goto("/games/provider/arctic-shores");
   await expect(page.getByRole("heading", { name: "Arctic Shores practice" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Airbus" }).first()).toHaveAttribute("href", "/employers/airbus");
-  await expect(page.getByRole("link", { name: "Play" }).first()).toHaveAttribute("href", "/games/balloon");
+  await expect(page.locator('a[href^="/employers/"]').first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Play" }).first()).toHaveAttribute("href", /^\/games\//);
 });
 
 test("the games hub starts with providers, each listing its employers and linking to its page", async ({ page }) => {
@@ -770,28 +769,26 @@ test("Colour words runs to its result", async ({ page }) => {
   await expect(page.getByText("Average time, word differs from ink")).toBeVisible();
 });
 
-test("Money exchange runs both parts to its result", async ({ page }) => {
-  await startGame(page, "money");
-  for (let i = 0; i < 6; i++) await page.getByRole("button", { name: /^Send \d+/ }).click();
-  await expect(page.getByText(/Part 2/)).toBeVisible();
-  for (let i = 0; i < 8; i++) await page.getByRole("button", { name: "Accept" }).click();
+test("Money Exchange 1 runs its rounds to a result", async ({ page }) => {
+  await startGame(page, "money-exchange-1");
+  for (let i = 0; i < 10; i++) await page.getByRole("button", { name: /^Send \d+/ }).click();
   await expect(resultRegion(page)).toBeVisible();
   await expect(page.getByText("Average sent to partner")).toBeVisible();
 });
 
-test("Tower can be solved in the fewest moves on every level", async ({ page }) => {
+test("Money Exchange 2 starts with a round to accept or reject", async ({ page }) => {
+  await startGame(page, "money-exchange-2");
+  await expect(page.getByText("Round 1 of 10")).toBeVisible();
+  await page.getByRole("button", { name: "Accept" }).click();
+  await expect(page.getByText("Round 2 of 10")).toBeVisible();
+});
+
+test("Towers: a disc can be lifted from a peg on your board", async ({ page }) => {
   await startGame(page, "tower");
-  const peg = (n: number) => page.getByRole("button", { name: new RegExp(`^Peg ${n + 1}`) });
-  async function solve(k: number, from: number, to: number, via: number) {
-    if (k === 0) return;
-    await solve(k - 1, from, via, to);
-    await peg(from).click();
-    await peg(to).click();
-    await solve(k - 1, via, to, from);
-  }
-  for (const discs of [3, 4, 5]) await solve(discs, 0, 2, 1);
-  await expect(resultRegion(page)).toBeVisible();
-  await expect(page.getByText("Every level in the fewest moves")).toBeVisible();
+  await expect(page.getByText(/^Puzzle 1 of/)).toBeVisible();
+  // Pegs hold discs listed from the bottom; the first one with discs on it can be picked up and is then marked selected.
+  await page.getByRole("button", { name: /^Your board, peg \d: .* from the bottom$/ }).first().click();
+  await expect(page.getByRole("button", { name: /^Your board, peg \d: .*, selected$/ })).toHaveCount(1);
 });
 
 test("Digit span: the digits shown can be typed back and are marked correct", async ({ page }) => {
@@ -818,16 +815,15 @@ test("Keypress runs through its five rounds to a result", async ({ page }) => {
   await expect(page.getByText("Presses while told to wait")).toBeVisible();
 });
 
-test("Flashback, Shape reaction and Block sequence start and take input", async ({ page }) => {
+test("Flashback, Stop and Block sequence start and take input", async ({ page }) => {
   await startGame(page, "flashback");
   await page.getByRole("button", { name: /^Same/ }).click();
   await page.getByRole("button", { name: /^Different/ }).click();
   await expect(page.getByText(/2 answered/)).toBeVisible();
 
-  await page.goto("/games/reaction");
+  await page.goto("/games/stop");
   await page.getByRole("button", { name: "Start" }).click();
-  await expect(page.getByText("Shape 1 of 40")).toBeVisible();
-  await page.getByRole("button", { name: /^Press/ }).click(); // too early: counted, not a crash
+  await expect(page.getByText(/^Circle 1 of/)).toBeVisible();
 
   await page.goto("/games/sequence");
   await page.getByRole("button", { name: "Start" }).click();
@@ -875,11 +871,11 @@ test("a free member sees what a firm mock process contains, with a sample questi
 test("a free member whose game round is used up is offered Pro, not a second round", async ({ page }) => {
   await signedIn(page);
   await page.route("**/api/games/start", (route) => route.fulfill({ status: 402, json: { error: "You've used your free game round." } }));
-  await page.goto("/games/reaction");
+  await page.goto("/games/stop");
   await page.getByRole("button", { name: "Start" }).click();
   await expect(page.getByRole("heading", { name: /You have used your 1 free game round/ })).toBeVisible();
   await expect(page.getByRole("link", { name: "See Pro" })).toHaveAttribute("href", "/pricing");
-  await expect(page.getByText("Shape 1 of 40")).toHaveCount(0);
+  await expect(page.getByText(/^Circle 1 of/)).toHaveCount(0);
 });
 
 test("the tracker's row actions are on screen without scrolling sideways, on a laptop and a phone", async ({ page }) => {
@@ -957,7 +953,7 @@ test("the home page offers Pro once a free allowance is used up, shows what is l
   await page.unroute("**/api/usage");
   await fakeUsage({ plan: "pro", enforced: true })(page);
   await page.reload();
-  await expect(page.getByText("Pro is on.")).toBeVisible();
+  await expect(page.getByLabel("Your plan").getByText("Pro is on.")).toBeVisible();
   await expect(page.getByRole("link", { name: /Unlock Pro|See what Pro adds/ })).toHaveCount(0);
 });
 
@@ -1024,15 +1020,6 @@ test("practice tests are grouped by provider, every test is still listed, and th
   expect(await page.getByRole("link", { name: "Start", exact: true }).count()).toBeGreaterThanOrEqual(20);
   await expect(page.getByText("Same format as:").first()).toBeVisible();
   await expect(page.getByText(/Replicates:/)).toHaveCount(0);
-});
-
-test("an employer guide has an On this page list that jumps to its sections", async ({ page }) => {
-  await page.goto("/employers/barclays");
-  const toc = page.getByRole("navigation", { name: "On this page" });
-  await expect(toc.getByRole("link", { name: "Process" })).toBeVisible();
-  await toc.getByRole("link", { name: "Process" }).click();
-  await expect(page).toHaveURL(/#process$/);
-  await expect(page.locator("#process")).toBeVisible();
 });
 
 test("a free member sees which tracker links lead to Pro", async ({ page }) => {

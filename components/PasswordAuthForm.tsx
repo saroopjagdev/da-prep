@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { mailLink, rememberNext } from "@/lib/after-auth";
 import { track } from "@/lib/funnel";
+import { emailHint, passwordHint } from "@/lib/auth-hints";
 
 export const MIN_PASSWORD = 8;
 
@@ -29,6 +30,8 @@ export default function PasswordAuthForm({
   const [mode, setMode] = useState<Mode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  /** The email hint waits until the person leaves the field, so it never nags mid-typing. */
+  const [emailTouched, setEmailTouched] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
@@ -107,6 +110,10 @@ export default function PasswordAuthForm({
   }
 
   const label = `block text-sm font-medium ${dark ? "text-white" : ""}`;
+  const emailMsg = emailTouched ? emailHint(email) : "";
+  // Only coach the length when creating an account: on sign-in a short password is simply a wrong one.
+  const passwordMsg = mode === "signup" ? passwordHint(password, MIN_PASSWORD) : "";
+  const hintClass = `mt-1 text-sm ${dark ? "text-white" : "text-coral-600"}`;
   const action = mode === "signup" ? "Create free account" : mode === "signin" ? "Sign in" : "Email me a reset link";
 
   return (
@@ -125,7 +132,15 @@ export default function PasswordAuthForm({
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            onBlur={() => setEmailTouched(true)}
+            aria-invalid={emailMsg ? true : undefined}
+            aria-describedby={emailMsg ? `${idPrefix}-email-hint` : undefined}
           />
+          {emailMsg && (
+            <p id={`${idPrefix}-email-hint`} className={hintClass} role="status">
+              {emailMsg}
+            </p>
+          )}
         </div>
         {mode !== "reset" && (
           <div>
@@ -142,7 +157,13 @@ export default function PasswordAuthForm({
               placeholder={mode === "signup" ? `At least ${MIN_PASSWORD} characters` : "Your password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              aria-describedby={passwordMsg ? `${idPrefix}-password-hint` : undefined}
             />
+            {passwordMsg && (
+              <p id={`${idPrefix}-password-hint`} className={`mt-1 text-sm ${muted}`}>
+                {passwordMsg}
+              </p>
+            )}
           </div>
         )}
         <button className={`btn w-full !py-3 ${dark ? "btn-light" : "btn-primary"}`} disabled={busy}>
