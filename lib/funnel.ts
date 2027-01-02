@@ -29,6 +29,9 @@ export const FUNNEL_EVENTS = [
   "parent_share_click", // they pressed the button to send the plan to a parent or guardian
   "game_start", // they started a practice game
   "game_complete", // they finished one
+  "guest_game_start", // someone without an account started their free go at a game (the label says which game)
+  "guest_game_complete", // ...and finished it
+  "guest_game_signup_click", // ...and pressed Create a free account under their result
   "checkout_error", // they pressed Continue to payment and the page got an error back (the label says which kind)
   "checkout_return", // they came back from the payment page (the Plans page opened with ?success)
   "dash_track", // they tapped Track on an employer from the home page

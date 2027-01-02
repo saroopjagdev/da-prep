@@ -22,7 +22,7 @@ const PERKS = [
  * When accounts are not configured (local development, self-hosting) the tool is simply shown. The page around it stays
  * server-rendered, so search engines still read what the tool is.
  */
-export default function RequireAccount({ what, children, preview, heading: Heading = "h1" }: { what: string; children: React.ReactNode; /** The page's main heading is the sign-up prompt unless the preview brings its own. */ heading?: "h1" | "h2"; /** Server-rendered text shown with the sign-up card, so the page still describes itself to search engines. */ preview?: React.ReactNode }) {
+export default function RequireAccount({ what, children, preview, heading: Heading = "h1", note }: { what: string; children: React.ReactNode; /** The page's main heading is the sign-up prompt unless the preview brings its own. */ heading?: "h1" | "h2"; /** Server-rendered text shown with the sign-up card, so the page still describes itself to search engines. */ preview?: React.ReactNode; /** A line under the heading, for example that a free go has been used. */ note?: string }) {
   const { enabled, ready, user } = useAuth();
   const pathname = usePathname();
   const gated = enabled && ready && !user;
@@ -37,6 +37,7 @@ export default function RequireAccount({ what, children, preview, heading: Headi
     <section className="card mx-auto max-w-xl space-y-4 p-5" aria-label="Create a free account">
       <div className="space-y-1">
         <Heading className="text-xl font-bold tracking-tight">Create a free account to {what}</Heading>
+        {note && <p className="text-sm font-medium">{note}</p>}
         <p className="text-sm text-muted">It takes a minute and needs no card: an email and a password. You must be 16 or over.</p>
       </div>
       <ul className="list-disc space-y-1 pl-5 text-sm">

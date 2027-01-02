@@ -3,12 +3,13 @@
 //
 // The ask is a small banner, never a popup, on a screen where the person has just got something useful (a marked
 // practice test, interview, CV or statement review). It is deliberately hard to annoy with:
-//  - not before the person has had a second useful result, so it is never the first thing they meet;
+//  - after the first useful result, a few seconds after it is shown (it used to wait for a second, and almost nobody got that
+//    far: under ten people saw it in a fortnight and none sent feedback);
 //  - at most once every 30 days, and at most 3 times in all;
 //  - "Maybe later" asks again in 2 weeks; "Don't ask again" and sending feedback stop it for good;
 //  - it is never shown to someone who has already sent feedback (checked against their account, so a new device is fine).
 
-export const MIN_MOMENTS = 2;
+export const MIN_MOMENTS = 1;
 export const SHOW_DELAY_MS = 8_000;
 export const DAY = 86_400_000;
 /** Shown and ignored: the next ask is at least this far off. */

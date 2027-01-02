@@ -109,7 +109,7 @@ export default function Privacy() {
       <h2 className="card-title">Cookies and local storage</h2>
       <p>
         We use only what is strictly necessary: browser storage that keeps you signed in and holds your data on your
-        device, and, if you open an invite link, the invite code until you have an account. We do not use advertising or analytics cookies, and the anonymous daily totals and page-view counts need no cookie or stored identifier, so there is no cookie banner. You can clear this in
+        device, plus, if you open an invite link, the invite code until you have an account, and, if you try a practice game without an account, which games you have tried (so each gives one free go). We do not use advertising or analytics cookies, and the anonymous daily totals and page-view counts need no cookie or stored identifier, so there is no cookie banner. You can clear this in
         your browser settings, which signs you out and removes local copies.
       </p>
 

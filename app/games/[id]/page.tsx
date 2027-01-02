@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
-import RequireAccount from "@/components/RequireAccount";
-import GamePlayer from "@/components/games/GamePlayer";
+import GuestTry from "@/components/games/GuestTry";
 import { PLAYABLE, getGame, providersForGame } from "@/lib/games/catalog";
 import { breadcrumbLd } from "@/lib/seo";
 import { pageMeta } from "@/lib/site";
@@ -24,9 +23,11 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   const game = getGame((await params).id);
   if (!game || game.href) notFound();
 
-  const about = (
+  // The description of the game. With its heading it is the page while accounts load and beside the sign-up card; without it, it
+  // sits under the game for someone having their free go, where the game's own heading is already at the top.
+  const describe = (withHeading: boolean) => (
     <section className="mx-auto max-w-2xl space-y-3">
-      <h1 className="page-title">{game.name}</h1>
+      {withHeading && <h1 className="page-title">{game.name}</h1>}
       <p className="font-medium">{game.tagline}</p>
       <p className="text-sm">{game.about}</p>
       <div className="space-y-1 text-sm">
@@ -70,10 +71,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
           </Link>
         ))}
       </p>
-      <RequireAccount heading="h2" what={`play ${game.name}`} preview={about}>
-        <h1 className="page-title">{game.name}</h1>
-        <GamePlayer game={game} />
-      </RequireAccount>
+      <GuestTry game={game} about={describe(true)} details={describe(false)} />
     </div>
   );
 }
