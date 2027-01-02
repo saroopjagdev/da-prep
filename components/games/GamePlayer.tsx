@@ -23,11 +23,14 @@ import Stop from "@/components/games/Stop";
 import NightDay from "@/components/games/NightDay";
 import Tickets from "@/components/games/Tickets";
 import Tower from "@/components/games/Tower";
+import FeedbackAsk from "@/components/FeedbackAsk";
 import InviteStrip from "@/components/InviteStrip";
 import type { GameComponent, GameResult } from "@/components/games/types";
 import { GAMES, type Game } from "@/lib/games/catalog";
 import { postJson } from "@/lib/api";
 import { track } from "@/lib/funnel";
+import { markGuestPlayed } from "@/lib/guestGames";
+import { FREE_GAMES, FREE_INTERVIEWS, FREE_PRACTICE, FREE_REVIEWS, PRO_PLAN } from "@/lib/plans";
 
 const COMPONENTS: Record<string, GameComponent> = {
   balloon: Balloon,
@@ -69,8 +72,12 @@ const COMPONENTS: Record<string, GameComponent> = {
 
 type Phase = { name: "intro" } | { name: "play"; seed: number } | { name: "done"; result: GameResult };
 
-/** One game from start to finish: how it works, the game itself, then your numbers and what to try next. */
-export default function GamePlayer({ game }: { game: Game }) {
+/**
+ * One game from start to finish: how it works, the game itself, then your numbers and what to try next.
+ * `guest` is someone without an account on their one free go (lib/guestGames.ts): nothing is sent to the server, and under their
+ * result they are asked to make an account, not offered a replay.
+ */
+export default function GamePlayer({ game, guest = false, onGuestStart }: { game: Game; guest?: boolean; /** Told when a guest starts their go. */ onGuestStart?: () => void }) {
   const [phase, setPhase] = useState<Phase>({ name: "intro" });
   const usage = useUsage();
   const [busy, setBusy] = useState(false);
@@ -85,8 +92,14 @@ export default function GamePlayer({ game }: { game: Game }) {
     setError("");
     setBusy(true);
     try {
-      await postJson("/api/games/start");
-      track("game_start");
+      if (guest) {
+        onGuestStart?.();
+        markGuestPlayed(game.id);
+        track("guest_game_start", { label: game.id });
+      } else {
+        await postJson("/api/games/start");
+        track("game_start");
+      }
       setPhase({ name: "play", seed: Date.now() % 1_000_000_000 });
     } catch (e) {
       if ((e as { status?: number }).status === 402) setBlocked(true);
@@ -107,11 +120,63 @@ export default function GamePlayer({ game }: { game: Game }) {
           <Play
             seed={phase.seed}
             onFinish={(result) => {
-              track("game_complete");
+              if (guest) track("guest_game_complete", { label: game.id });
+              else track("game_complete");
               setPhase({ name: "done", result });
             }}
           />
         </div>
+      </div>
+    );
+  }
+
+  if (phase.name === "done" && guest) {
+    const { result } = phase;
+    return (
+      <div className="space-y-5">
+        <section className="card space-y-3 p-5" aria-label="Your result">
+          <h2 className="section-title">{result.headline}</h2>
+          <dl className="grid gap-3 sm:grid-cols-2">
+            {result.stats.map((s) => (
+              <div key={s.label} className="rounded-xl bg-brand-50 p-3">
+                <dt className="text-xs uppercase tracking-wide text-muted">{s.label}</dt>
+                <dd className="text-lg font-bold tabular-nums">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            {result.reading.map((r) => (
+              <li key={r}>{r}</li>
+            ))}
+          </ul>
+          <p className="text-sm text-muted">
+            {game.kind === "traits"
+              ? "This style of task has no right or wrong answers: employers look at your pattern of choices, not a pass mark."
+              : "Employers do not publish pass marks for tasks like this, so use your numbers to compare your own attempts."}
+          </p>
+        </section>
+        <section className="card space-y-3 border-brand-600 p-5" aria-label="Create a free account to play again">
+          <h2 className="card-title">That was your free go. Want another?</h2>
+          <p className="text-sm">
+            Create a free account to play again and keep practising: an email and a password, no card. You also get {FREE_PRACTICE} free practice test, {FREE_REVIEWS} CV and
+            statement review and {FREE_INTERVIEWS} AI mock interview, marked against published behaviours, and your tracker saved across devices.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href={`/login?mode=signup&next=${encodeURIComponent(`/games/${game.id}`)}`}
+              className="btn btn-primary"
+              onClick={() => track("guest_game_signup_click", { label: game.id })}
+            >
+              Create a free account
+            </Link>
+            <Link href="/pricing" className="btn btn-secondary">
+              See Pro
+            </Link>
+          </div>
+          <p className="text-xs text-muted">
+            A free account includes {FREE_GAMES} game {FREE_GAMES === 1 ? "round" : "rounds"}. Pro ({PRO_PLAN.price}) adds unlimited practice games, practice tests and AI mock interviews. You must be 16 or over.
+          </p>
+        </section>
       </div>
     );
   }
@@ -149,6 +214,7 @@ export default function GamePlayer({ game }: { game: Game }) {
             </Link>
           </div>
         </section>
+        <FeedbackAsk />
         <InviteStrip placement="game" />
 
         <section className="space-y-2" aria-label="Try another game">

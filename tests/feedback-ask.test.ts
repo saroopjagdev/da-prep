@@ -6,9 +6,9 @@ const NOW = 1_800_000_000_000;
 const ready = (n = MIN_MOMENTS) => Array.from({ length: n }).reduce<typeof FRESH>((s) => afterMoment(s), FRESH);
 
 describe("when the in-site feedback ask appears", () => {
-  it("waits for a second useful result, so it is never the first thing someone meets", () => {
-    expect(shouldAsk(ready(1), NOW, false)).toBe(false);
-    expect(shouldAsk(ready(2), NOW, false)).toBe(true);
+  it("asks after the first useful result, and never before one", () => {
+    expect(shouldAsk(ready(0), NOW, false)).toBe(false);
+    expect(shouldAsk(ready(1), NOW, false)).toBe(true);
   });
 
   it("is never shown to an account that has already sent feedback", () => {
