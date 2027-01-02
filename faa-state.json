@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01",
+ "checked": "2027-01-02",
  "jobs": {
   "2000050834": {
    "id": "2000050834",
@@ -401,16 +401,6 @@
    "posted": "2026-11-02",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000061779"
   },
-  "2000061787": {
-   "id": "2000061787",
-   "employer": "ABACUS ARK LTD",
-   "title": "Early Years Initial Teacher Training (EYITT) –  Abacus Ark - Apprentice (Feb 2027 Cohort)",
-   "level": "6",
-   "location": "London SW11",
-   "deadline": "2027-01-01",
-   "posted": "2026-11-02",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000061787"
-  },
   "2000062213": {
    "id": "2000062213",
    "employer": "Higgs LLP",
@@ -630,26 +620,6 @@
    "deadline": "2027-01-24",
    "posted": "2026-11-16",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064161"
-  },
-  "2000064221": {
-   "id": "2000064221",
-   "employer": "HORSELL CHILDCARE LIMITED",
-   "title": "Early Years Initial Teacher Training (EYITT) –  Jiminy Cricket Apprenticeship",
-   "level": "6",
-   "location": "WOKING GU21",
-   "deadline": "2027-01-01",
-   "posted": "2026-11-16",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064221"
-  },
-  "2000064222": {
-   "id": "2000064222",
-   "employer": "LONDON & SURREY MONTESSORI SCHOOLS LTD",
-   "title": "Early Years Initial Teacher Training (EYITT) Dulwich Montessori Nursery Apprentice",
-   "level": "6",
-   "location": "22 Dulwich Wood Park SE19 +2 more",
-   "deadline": "2027-01-01",
-   "posted": "2026-11-16",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000064222"
   },
   "2000064228": {
    "id": "2000064228",
@@ -970,16 +940,6 @@
    "deadline": "2027-02-28",
    "posted": "2026-11-25",
    "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000065874"
-  },
-  "2000066240": {
-   "id": "2000066240",
-   "employer": "HASSOCKMOOR CHILDCARE & OUT OF SCHOOL CLUB",
-   "title": "Early Years Initial Teacher Training (EYITT) – Hassockmoor Childcare & Out of School Club Apprentice",
-   "level": "6",
-   "location": "Barrington TA19",
-   "deadline": "2027-01-01",
-   "posted": "2026-11-27",
-   "apply": "https://www.findapprenticeship.service.gov.uk/apprenticeship/reference/2000066240"
   },
   "2000066260": {
    "id": "2000066260",
